@@ -428,6 +428,15 @@ processResources {
     }
 }
 
+processAvoid_loaderResources {
+    inputs.property "version", project.version
+
+    filteringCharset "UTF-8"
+    filesMatching([".version"]) {
+        expand inputs.properties
+    }
+}
+
 //apply from: project.file('x_build/generation.gradle')
 
 def targetJavaVersion = Integer.parseInt((String) project.property("java_version"))
