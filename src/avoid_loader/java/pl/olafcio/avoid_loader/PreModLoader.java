@@ -12,6 +12,7 @@ import pl.olafcio.avoid_loader.interfaces.services.IModProcessor;
 import pl.olafcio.avoid_loader.interfaces.services.IModScanner;
 import pl.olafcio.avoid_loader.interfaces.services.stage.IPostLoader;
 import pl.olafcio.avoid_loader.subloaders.ITransformer;
+import pl.olafcio.avoid_loader.versioning.VersionSelector;
 import pl.olafcio.avoid_platform.PMLImpl;
 
 import java.io.IOException;

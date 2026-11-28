@@ -1,7 +1,7 @@
 package pl.olafcio.avoid_loader.interfaces.services;
 
 import org.jetbrains.annotations.NotNull;
-import pl.olafcio.avoid_loader.VersionSelector;
+import pl.olafcio.avoid_loader.versioning.VersionSelector;
 import pl.olafcio.avoid_loader.interfaces.IMod;
 import pl.olafcio.avoid_loader.interfaces.round.IRoundable;
 

@@ -3,7 +3,7 @@ package pl.olafcio.avoid_platform.loader_impl;
 import org.jetbrains.annotations.NotNull;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import pl.olafcio.avoid_loader.VersionSelector;
+import pl.olafcio.avoid_loader.versioning.VersionSelector;
 import pl.olafcio.avoid_loader.interfaces.IMod;
 import pl.olafcio.avoid_loader.interfaces.services.IModConflicter;
 

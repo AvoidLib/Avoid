@@ -107,6 +107,15 @@ public class ModYamlDescriber implements IAvoidModDescriber {
                 return output;
             }
 
+            @SuppressWarnings("unchecked")
+            @Override
+            public Map<String, String> dependencies() {
+                //TODO Check?
+                return yml.containsKey("dependencies")
+                            ? (Map<String,String>) yml.get("dependencies")
+                            : Map.of();
+            }
+
             @Override
             public List<String> libraries() {
                 return yml.containsKey("libraries")

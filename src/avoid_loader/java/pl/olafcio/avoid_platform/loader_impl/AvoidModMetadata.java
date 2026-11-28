@@ -5,10 +5,7 @@ import org.jetbrains.annotations.NotNull;
 import pl.olafcio.avoid.util.ModEnvironment;
 import pl.olafcio.avoid_loader.interfaces.standard.IAvoidModMetadata;
 
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 
 class AvoidModMetadata implements IAvoidModMetadata {
     private final JsonObject manifest;
@@ -57,6 +54,21 @@ class AvoidModMetadata implements IAvoidModMetadata {
                                                                         .map(JsonElement::getAsString)
                                                                         .toList()
                 : List.of();
+    }
+
+    @SuppressWarnings("unchecked")
+    @Override
+    public Map<String, String> dependencies() {
+        return manifest.has("dependencies")
+                ? Map.ofEntries(
+                      manifest.getAsJsonObject("dependencies")
+                              .asMap()
+                              .entrySet()
+                              .stream()
+                              .map(entry -> new AbstractMap.SimpleEntry<>(entry.getKey(), entry.getValue().getAsString()))
+                              .toArray(Map.Entry[]::new)
+                 )
+                : Map.of();
     }
 
     @Override
