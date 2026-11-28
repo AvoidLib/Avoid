@@ -1,0 +1,4 @@
+{
+    saveChatDrafts = new MCOption<>(AvoidLibClient.mc.options.saveChatDrafts());
+    saveChatDrafts = new NoopOptionDueToMisc<>();
+}
