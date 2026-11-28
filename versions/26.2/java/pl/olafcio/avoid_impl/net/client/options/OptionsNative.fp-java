@@ -1,0 +1,13 @@
+{
+    opt -> opt.hideGui,
+    opt -> AvoidLibClient.mc.gui.hud.isHidden(),
+}
+
+{
+    val -> AvoidLibClient.mc.options.hideGui = val
+    val -> {
+        if (AvoidLibClient.mc.gui.hud.isHidden() != val) {
+            AvoidLibClient.mc.gui.hud.toggle();
+        }
+    }
+}
