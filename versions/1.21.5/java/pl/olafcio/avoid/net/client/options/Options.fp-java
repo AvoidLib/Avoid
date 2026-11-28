@@ -1,0 +1,4 @@
+{
+    cloudRange = new MCOption<>(AvoidLibClient.mc.options.cloudRange());
+    cloudRange = new NoopOptionDueToMisc<>();
+}
