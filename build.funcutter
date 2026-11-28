@@ -61,6 +61,8 @@ publish=1
 ////////////////
 
 # 1.21.10
+apache_commons=3.17.0
+dsi_fastutil=8.5.15
 minecraft_version=1.21.10
 quilt_loader=0.31.0-beta.1
 loader_version=0.19.1
