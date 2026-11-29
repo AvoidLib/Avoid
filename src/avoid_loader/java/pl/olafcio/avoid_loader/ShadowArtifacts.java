@@ -27,7 +27,6 @@ public enum ShadowArtifacts {
     private static final boolean ASM = isLoaded("pl.olafcio.avoid.__shadow__.asm.ClassReader");
     private static final boolean YAML = isLoaded("pl.olafcio.avoid.__shadow__.snakeyaml.Yaml");
     private static final boolean COMMONS = isLoaded("pl.olafcio.avoid.__shadow__.apcommons.lang3.Strings");
-    private static final boolean FASTUTIL = isLoaded("pl.olafcio.avoid.__shadow__.fastutil.Arrays");
     private static final boolean JSPECIFY = isLoaded("pl.olafcio.avoid.__shadow__.jspecify.annotations.Nullable");
     private static final boolean MIXINEXTRAS = isLoaded("pl.olafcio.avoid.__shadow__.mixinextras.MixinExtrasBootstrap");
 
@@ -39,8 +38,6 @@ public enum ShadowArtifacts {
             name = "pl.olafcio.avoid.__shadow__.snakeyaml." + name.substring(19);
         else if (COMMONS && name.startsWith("org.apache." + __("commons.")))
             name = "pl.olafcio.avoid.__shadow__.apcommons." + name.substring(19);
-        else if (FASTUTIL && name.startsWith("it.unimi.dsi." + __("fastutil.")))
-            name = "pl.olafcio.avoid.__shadow__.fastutil." + name.substring(22);
         else if (JSPECIFY && name.startsWith("org." + __("jspecify.")))
             name = "pl.olafcio.avoid.__shadow__.jspecify." + name.substring(13);
         else if (MIXINEXTRAS && name.startsWith("com.llamalad7." + __("mixinextras.")))
@@ -65,11 +62,6 @@ public enum ShadowArtifacts {
         if (COMMONS) {
             name = name.replace("org/apache/" + __("commons/"), "pl/olafcio/avoid/__shadow__/apcommons/");
             name = name.replace("org.apache." + __("commons."), "pl.olafcio.avoid.__shadow__.apcommons.");
-        }
-
-        if (FASTUTIL) {
-            name = name.replace("it/unimi/dsi/" + __("fastutil/"), "pl/olafcio/avoid/__shadow__/fastutil/");
-            name = name.replace("it.unimi.dsi." + __("fastutil."), "pl.olafcio.avoid.__shadow__.fastutil.");
         }
 
         if (JSPECIFY) {

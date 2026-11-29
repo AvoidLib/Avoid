@@ -1,12 +1,13 @@
 package pl.olafcio.avoid_loader.versioning;
 
-import it.unimi.dsi.fastutil.longs.LongArrayList;
 import org.jetbrains.annotations.ApiStatus;
+
+import java.util.ArrayList;
 
 @ApiStatus.Experimental
 public class VersionParser {
-    public LongArrayList parseVersion(String text) {
-        var parts = new LongArrayList();
+    public long[] parseVersion(String text) {
+        var parts = new ArrayList<Long>();
         var value = new StringBuilder();
 
         text.codePoints().forEachOrdered(cp -> {
@@ -22,8 +23,8 @@ public class VersionParser {
         });
 
         if (!value.isEmpty())
-            parts.add(Integer.parseInt(value.toString(), 36));
+            parts.add(Long.parseLong(value.toString(), 36));
 
-        return parts;
+        return parts.stream().mapToLong(Long::longValue).toArray();
     }
 }

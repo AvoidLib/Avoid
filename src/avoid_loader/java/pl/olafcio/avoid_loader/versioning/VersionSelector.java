@@ -1,6 +1,5 @@
 package pl.olafcio.avoid_loader.versioning;
 
-import it.unimi.dsi.fastutil.longs.LongArrayList;
 import org.jetbrains.annotations.ApiStatus;
 
 @ApiStatus.Experimental
@@ -26,11 +25,11 @@ public class VersionSelector {
         return pickVersion(parsedA, parsedB);
     }
 
-    protected VersionSide pickVersion(LongArrayList parsedA, LongArrayList parsedB) {
+    protected VersionSide pickVersion(long[] parsedA, long[] parsedB) {
         int i = 0;
 
         for (var el : parsedA) {
-            if (parsedB.size() < i+1 || parsedB.getLong(i) < el)
+            if (parsedB.length < i+1 || parsedB[i] < el)
                 return VersionSide.A;
 
             i++;
@@ -48,13 +47,13 @@ public class VersionSelector {
         return compareVersion(parsedA, parsedB);
     }
 
-    protected VersionComparement compareVersion(LongArrayList parsedA, LongArrayList parsedB) {
+    protected VersionComparement compareVersion(long[] parsedA, long[] parsedB) {
         int i = 0;
 
         for (var el : parsedA) {
-            if (parsedB.size() < i+1 || parsedB.getLong(i) < el)
+            if (parsedB.length < i+1 || parsedB[i] < el)
                 return new VersionComparement(VersionSide.A, i);
-            else if (parsedB.getLong(i) > el)
+            else if (parsedB[i] > el)
                 return new VersionComparement(VersionSide.B, i);
 
             i++;

@@ -1,6 +1,5 @@
 package pl.olafcio.avoid_loader.versioning;
 
-import it.unimi.dsi.fastutil.longs.LongArrayList;
 import org.jetbrains.annotations.ApiStatus;
 
 @ApiStatus.Experimental
@@ -96,7 +95,7 @@ public class VersionMatcher {
         return false;
     }
 
-    private static boolean singleMatch(String version, String not, Operation op, VersionSelector.VersionComparement match, LongArrayList have) {
+    private static boolean singleMatch(String version, String not, Operation op, VersionSelector.VersionComparement match, long[] have) {
         if (op == Operation.SMALLER) {
             if (match.versionSide() == VersionSelector.VersionSide.B) {
                 return true;
@@ -114,7 +113,7 @@ public class VersionMatcher {
                 return true;
             }
         } else if (op == Operation.SIMILAR) {
-            if (match.wonOver() >= have.size()) {
+            if (match.wonOver() >= have.length) {
                 return true;
             }
         }

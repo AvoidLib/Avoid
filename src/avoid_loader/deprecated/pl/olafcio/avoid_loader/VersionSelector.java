@@ -1,6 +1,7 @@
 package pl.olafcio.avoid_loader;
 
 import it.unimi.dsi.fastutil.ints.IntArrayList;
+import it.unimi.dsi.fastutil.longs.LongArrayList;
 import pl.olafcio.avoid_loader.versioning.VersionParser;
 
 /**
@@ -13,9 +14,13 @@ public class VersionSelector {
 
     protected IntArrayList parseVersion(String text) {
         // Lovely stuff
-        return new IntArrayList(versionParser.parseVersion(text).stream()
-                                                                .mapToInt(Long::intValue)
-                                                                .toArray());
+        return new IntArrayList(
+                new LongArrayList(versionParser.parseVersion(text))
+
+                        .stream()
+                        .mapToInt(Long::intValue)
+                        .toArray()
+        );
     }
 
     public enum VersionSide {

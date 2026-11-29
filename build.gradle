@@ -283,7 +283,6 @@ shadow2 {
 
     if (!fabric) {
         relocate("org.apache.commons", "pl.olafcio.avoid.__shadow__.apcommons")
-        relocate("it.unimi.dsi.fastutil", "pl.olafcio.avoid.__shadow__.fastutil")
     }
 }
 
@@ -320,7 +319,6 @@ dependencies {
     implementation(shadow(github("Olafcio1/ReflectStorm", versionName: "0.2.1", suffix: "-j21", jarFinder: { fn -> fn.contains("-j21") })))
 
     shadow("org.apache.commons:commons-lang3:${project.apache_commons}")
-    shadow("it.unimi.dsi:fastutil:${project.dsi_fastutil}")
 
     if ("omit_mappings" !in project.getProperties()) {
         mappings loom.officialMojangMappings()
