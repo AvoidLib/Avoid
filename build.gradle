@@ -81,27 +81,52 @@ shadowJar.enabled = false
 
 var remap = "omit_mappings" !in project.getProperties()
 
-tasks.register("shadow2", ShadowJar) {
-    dependsOn (remap ? remapJar : jar)
-    mergeServiceFiles()
-
-    configurations = [project.configurations.shadow]
-    archiveClassifier = 'all'
-
-    exclude("META-INF/*.txt")
-    exclude("META-INF/versions/*/module-info.class")
-
-    doFirst {
-        if (remap) {
-            remapJar.workerExecutor.await()
-            shadow2.from(zipTree(remapJar.archiveFile))
-        } else {
-            shadow2.from(zipTree(jar.archiveFile))
-        }
-    }
+configurations {
+    shadow
 }
 
-build.dependsOn shadow2
+var shadowLoader = forge || neoforge
+if (shadowLoader) {
+    tasks.register('loader_jar', ShadowJar) {
+        mergeServiceFiles()
+
+        configurations = [project.configurations.shadow]
+        archiveClassifier = 'serviced'
+
+        exclude("META-INF/*.txt")
+        exclude("META-INF/versions/*/module-info.class")
+    }
+} else {
+    tasks.register("shadow2", ShadowJar) {
+        dependsOn (remap ? remapJar : jar)
+        mergeServiceFiles()
+
+        configurations = [project.configurations.shadow]
+        archiveClassifier = 'all'
+
+        exclude("META-INF/*.txt")
+        exclude("META-INF/versions/*/module-info.class")
+
+        doFirst {
+            if (remap) {
+                remapJar.workerExecutor.await()
+                shadow2.from(zipTree(remapJar.archiveFile))
+            } else {
+                shadow2.from(zipTree(jar.archiveFile))
+            }
+        }
+    }
+
+    build.dependsOn shadow2
+}
+
+org.gradle.api.Task.metaClass.call = { Closure closure ->
+    delegate.configure(closure)
+}
+
+/** Jar with the mod definition */ var mainJar = !shadowLoader ? tasks.shadow2 : jar
+/** Jar in the 'mods' folder    */ var userJar = forge ? loader_jar : mainJar
+/** Jar with dependencies       */ var shadow2 = !shadowLoader ? tasks.shadow2 : loader_jar
 
 def builtinExtensions = [
         "avoid_mod_yaml",
@@ -475,9 +500,7 @@ java {
 }
 
 if (neoforge) {
-    tasks.register('loader_jar', Jar) {
-        archiveClassifier = 'serviced'
-
+    loader_jar {
         from(sourceSets.avoid_loader.output)
     }
 
@@ -486,21 +509,13 @@ if (neoforge) {
             rename { "services.jar" }
         }
     }
-
-    shadow2 {
-        from(loader_jar) {
-            rename { "services.jar" }
-        }
-    }
 } else if (forge) {
-    tasks.register('loader_jar', Jar) {
-        archiveClassifier = 'serviced'
-
+    loader_jar {
         from(sourceSets.avoid_loader.output)
     }
 
     loader_jar {
-        from(shadow2) {
+        from(mainJar) {
             rename { "mod.jar" }
         }
     }
@@ -509,16 +524,18 @@ if (neoforge) {
 }
 
 jar {
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+
     from("LICENSE") {
         rename { "${it}_${project.archives_base_name}" }
     }
 
-    if (!neoforge && !forge && !sponge) {
+    if (!neoforge && !forge) {
         from sourceSets.main.output, sourceSets.avoid_loader.output
     }
 }
 
-shadow2 {
+mainJar {
     if (sponge) {
         manifest {
             from 'src/main_loader/sponge/resources/META-INF/MANIFEST.MF'
@@ -547,12 +564,12 @@ for (var n : builtinExtensions) {
         from(sourceSets.named(n).get().output)
     }
 
-    jar {
+    userJar {
         from(task.get())
     }
 }
 
-shadow2.manifest.attributes("Lowcode": "true")
+userJar.manifest.attributes("Lowcode": "true")
 
 var cajTask = tasks.register("createAvoidJSON") {
     group = "build"
@@ -585,8 +602,13 @@ var cajTask = tasks.register("createAvoidJSON") {
     }
 }
 
-if ("build" in gradle.startParameter.taskNames)
-    sourceSets.main.resources.srcDir(cajTask.map { it.temporaryDir })
+if ("build" in gradle.startParameter.taskNames) {
+    if (forge) {
+        sourceSets.avoid_loader.resources.srcDir(cajTask.map { it.temporaryDir })
+    } else {
+        sourceSets.main.resources.srcDir(cajTask.map { it.temporaryDir })
+    }
+}
 
 // configure the maven publication
 publishing {
@@ -653,7 +675,7 @@ Use with caution.&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nb
         main = (
                 "merge" in project.getProperties()
                         ? getMergeJAR()
-                        : shadow2.archiveFile.get().asFile
+                        : userJar.archiveFile.get().asFile
         ).toPath()
     }
 
@@ -732,7 +754,7 @@ tasks.register("publishGitHub") {
 
             client.uploadRelease(
                     name: "AvoidLib%2Bfabric-1.21.11.jar",
-                    file: shadow2.archiveFile.get().asFile.toPath(),
+                    file: userJar.archiveFile.get().asFile.toPath(),
                     release: id
             )
 
