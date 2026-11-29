@@ -543,6 +543,8 @@ if (forge) {
 for (var n : builtinExtensions) {
     var task = tasks.register("jar_" + n, Jar) {
         archiveClassifier = n
+        archiveVersion = ''
+        archiveBaseName = ''
 
         from(sourceSets.named(n).get().output)
     }
