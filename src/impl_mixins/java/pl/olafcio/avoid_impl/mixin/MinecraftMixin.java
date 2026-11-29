@@ -36,6 +36,11 @@ public class MinecraftMixin implements IMinecraft {
         AvoidLibClient.mc = (Minecraft) (Object) this;
     }
 
+    @Inject(at = @At("TAIL"), method = "<init>")
+    public void tail(GameConfig gameConfig, CallbackInfo ci) {
+        AvoidLibClient.onInitializeClient();
+    }
+
     @WrapMethod(method = "setScreen")
     public void setScreen(Screen screen, Operation<Void> original) {
         if (screen != null && OVERWRITES.containsKey(screen.getClass()))
