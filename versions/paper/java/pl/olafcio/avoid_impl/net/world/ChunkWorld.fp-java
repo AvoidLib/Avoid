@@ -1,0 +1,4 @@
+{
+    ClientStuff.
+    throw new ImproperEnvironment("[World#(un)highlight] This method can only be ran on client worlds!"); //
+}

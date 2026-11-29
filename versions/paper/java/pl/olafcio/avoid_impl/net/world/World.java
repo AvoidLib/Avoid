@@ -301,7 +301,7 @@ public final class World extends pl.olafcio.avoid.net.world.World {
     @ClientOnly
     @ApiStatus.Experimental
     public void unhighlight(BlockPos blockPos) {
-        throw new ImproperEnvironment("[World#highlight] This method can only be ran on client worlds!");
+        throw new ImproperEnvironment("[World#unhighlight] This method can only be ran on client worlds!");
     }
 
     /**
