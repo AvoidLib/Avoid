@@ -1,0 +1,11 @@
+import pl.olafcio.avoid_impl.mixininterface.IPermissionSet;
+
+{
+    public class AvoidBasePermissionSet<T extends PermissionSet> implements PermissionSet {
+    public class AvoidBasePermissionSet<T extends PermissionSet> implements PermissionSet, IPermissionSet {
+}
+
+{
+    return delegate.avoid$hasPermission(atom, level);
+    return ((IPermissionSet) delegate).avoid$hasPermission(atom, level);
+}
