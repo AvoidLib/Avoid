@@ -1,11 +1,7 @@
-package pl.olafcio.avoid_loader;
+package pl.olafcio.avoid_loader.shadow;
 
 import org.jetbrains.annotations.ApiStatus;
-import org.objectweb.asm.ClassReader;
-import org.objectweb.asm.ClassWriter;
 
-import java.io.IOException;
-import java.net.URISyntaxException;
 import java.net.URL;
 import java.net.URLClassLoader;
 import java.net.URLStreamHandlerFactory;
@@ -14,30 +10,35 @@ import java.util.ArrayList;
 @ApiStatus.Internal
 public class ShadowAwareClassLoader extends URLClassLoader {
     public ShadowAwareClassLoader(URL[] urls, ClassLoader parent) {
-        super(shadowArtifactsBytecodeCrimeHall(urls), parent);
+        super(shadowify(urls), parent);
     }
 
     public ShadowAwareClassLoader(URL[] urls) {
-        super(shadowArtifactsBytecodeCrimeHall(urls));
+        super(shadowify(urls));
     }
 
     public ShadowAwareClassLoader(URL[] urls, ClassLoader parent, URLStreamHandlerFactory factory) {
-        super(shadowArtifactsBytecodeCrimeHall(urls), parent, factory);
+        super(shadowify(urls), parent, factory);
     }
 
     public ShadowAwareClassLoader(String name, URL[] urls, ClassLoader parent) {
-        super(name, shadowArtifactsBytecodeCrimeHall(urls), parent);
+        super(name, shadowify(urls), parent);
     }
 
     public ShadowAwareClassLoader(String name, URL[] urls, ClassLoader parent, URLStreamHandlerFactory factory) {
-        super(name, shadowArtifactsBytecodeCrimeHall(urls), parent, factory);
+        super(name, shadowify(urls), parent, factory);
+    }
+
+    @Override
+    protected void addURL(URL url) {
+        super.addURL(Shadow.shadowify(url));
     }
 
     private static final ArrayList<URL> PASSED_URLS
                    = new ArrayList<>();
 
     /// Changes bytecode of all the array's URLs to be compliant with {@link ShadowArtifacts}.
-    private static URL[] shadowArtifactsBytecodeCrimeHall(URL[] urls) {
+    private static URL[] shadowify(URL[] urls) {
         final URL[] out = new URL[urls.length];
         int i = 0;
 
@@ -47,33 +48,10 @@ public class ShadowAwareClassLoader extends URLClassLoader {
                 continue;
             }
 
-            try (var patcher = ClassPatcher.create(url)) {
-                patcher.patch(is -> {
-                    var reader = new ClassReader(is) {
-                        @Override
-                        public String readUTF8(int offset, char[] charBuffer) {
-                            var val = super.readUTF8(offset, charBuffer);
-                            if (val == null)
-                                return null;
+            var url1 = Shadow.shadowify(url);
 
-                            return ShadowArtifacts.convertBytecode(val);
-                        }
-                    };
-
-                    var writer = new ClassWriter(0);
-
-                    reader.accept(writer, 0);
-
-                    return writer.toByteArray();
-                });
-
-                var url1 = patcher.getPath().toUri().toURL();
-
-                out[i++] = url1;
-                PASSED_URLS.add(url1);
-            } catch (IOException | URISyntaxException e) {
-                throw new RuntimeException("Failed to modify bytecode of Avoid mod '%s' for Shadow library fixes".formatted(url.toString()), e);
-            }
+            out[i++] = url1;
+            PASSED_URLS.add(url1);
         }
 
         return out;

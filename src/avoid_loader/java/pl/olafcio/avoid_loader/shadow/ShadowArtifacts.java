@@ -1,4 +1,4 @@
-package pl.olafcio.avoid_loader;
+package pl.olafcio.avoid_loader.shadow;
 
 import org.jetbrains.annotations.ApiStatus;
 
