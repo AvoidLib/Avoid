@@ -68,7 +68,13 @@ public final class PreModLoader {
             IListRoundable.runEach(
                     loaders, IModLoader.Stage.PROCESS, modFiles,
                     (proc, modFile) -> {
-                        MODS.addAll(proc.process(modFile));
+                        var val = proc.process(modFile);
+                        if (val == null) {
+                            LOGGER.warn("IModLoader '%s' returned null! Please use List.of() instead".formatted(proc.getClass().getName()));
+                            return;
+                        }
+
+                        MODS.addAll(val);
                     },
                     els -> (HashSet<IModFile>) els.clone(),
                     set -> new HashSet<>(Arrays.stream(set).toList())
