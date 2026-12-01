@@ -13,18 +13,13 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import pl.olafcio.avoid.mods.loader.AvoidModLoader;
 import pl.olafcio.avoid.net.client.event.ClientWindowTitleUpdateEvent;
-import pl.olafcio.avoid.net.screen.ScreenMarker;
-import pl.olafcio.avoid.net.screen.eventvalue.ScreenValue;
 import pl.olafcio.avoid_impl.client.AvoidLibClient;
+import pl.olafcio.avoid_impl.mixinclass.MyScreenValue;
 import pl.olafcio.avoid_impl.mixininterface.IMinecraft;
-import pl.olafcio.avoid_impl.mixininterface.IScreen;
 import pl.olafcio.avoid.mods.AvoidModMeta;
 import pl.olafcio.avoid.mods.event.EventManager;
 import pl.olafcio.avoid.net.client.event.ClientTickEvent;
 import pl.olafcio.avoid.net.screen.event.ScreenOpenEvent;
-import pl.olafcio.avoid_impl.net.screen.AvoidScreen;
-import pl.olafcio.avoid_impl.net.screen.NativeScreen;
-import pl.olafcio.avoid_impl.net.screen.NativeScreenNative;
 
 import java.util.HashMap;
 import java.util.function.Supplier;
@@ -47,32 +42,7 @@ public class MinecraftMixin implements IMinecraft {
             screen = OVERWRITES.get(screen.getClass()).get();
 
         final var scr = screen;
-        final var value = new ScreenValue() {
-            private Screen mc = scr;
-            private pl.olafcio.avoid.net.screen.Screen avoid;
-
-            @Override
-            public pl.olafcio.avoid.net.screen.Screen getScreen() {
-                if (avoid == null)
-                    avoid = NativeScreenNative.create((IScreen) mc);
-
-                return avoid;
-            }
-
-            @Override
-            public void setScreen(pl.olafcio.avoid.net.screen.Screen screen) {
-                avoid = screen;
-                mc = new AvoidScreen(screen);
-            }
-
-            @Override
-            public void setScreen(ScreenMarker screen) {
-                var in = (NativeScreen) screen.create();
-
-                avoid = in;
-                mc = in.realScreen;
-            }
-        };
+        final var value = new MyScreenValue(scr);
 
         ScreenOpenEvent event = new ScreenOpenEvent(value);
 
