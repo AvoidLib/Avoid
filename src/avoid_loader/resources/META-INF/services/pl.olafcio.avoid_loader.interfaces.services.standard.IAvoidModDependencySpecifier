@@ -1,2 +1,3 @@
 pl.olafcio.avoid_platform.loader_impl.AvoidModDependencySpecifier
 pl.olafcio.avoid_platform.loader_impl.AvoidDependencySpecifier
+pl.olafcio.avoid_platform.loader_impl.MinecraftDependencySpecifier
