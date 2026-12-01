@@ -650,7 +650,7 @@ release {
                     project.version.contains("-experimental-") ? VersionType.BETA  :
                                                                  VersionType.STABLE)
     environment    Environment.CLIENT_OR_SERVER_PREFERS_BOTH
-    changelog      Files.readString(rootProject.file("CHANGELOG").toPath())
+    changelog      Files.readString(rootProject.file("CHANGELOG.md").toPath())
 
     if ("snapshot" in project.minecraft_version) {
         changelog = """
@@ -750,14 +750,14 @@ tasks.register("publishGitHub") {
             client.createTag(
                     tag: "v${project.version}",
                     hash: new String(hashproc.in.readAllBytes(), StandardCharsets.UTF_8).substring(0, 40),
-                    message: Files.readString(rootProject.file("CHANGELOG").toPath(), StandardCharsets.UTF_8)
+                    message: Files.readString(rootProject.file("CHANGELOG.md").toPath(), StandardCharsets.UTF_8)
             )
 
             var id = client.createRelease(
                     tag: "v${project.version}",
                     branch: "main",
                     name: "v${project.version}",
-                    message: Files.readString(rootProject.file("CHANGELOG").toPath(), StandardCharsets.UTF_8)
+                    message: Files.readString(rootProject.file("CHANGELOG.md").toPath(), StandardCharsets.UTF_8)
             )
 
             client.uploadRelease(
