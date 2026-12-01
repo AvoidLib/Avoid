@@ -4,7 +4,7 @@
       <option name="executionName" value="Build" />
       <option name="externalProjectPath" value="$PROJECT_DIR$" />
       <option name="externalSystemIdString" value="GRADLE" />
-      <option name="scriptParameters" value="--offline --no-rebuild --build-cache" />
+      <option name="scriptParameters" value="--offline --no-rebuild" />
       <option name="taskDescriptions">
         <list />
       </option>
