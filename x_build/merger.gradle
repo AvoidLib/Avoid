@@ -20,6 +20,9 @@ void scheduleMerging() {
         var paths = [
                 "fabric":   rootProject.file("build/libs/avoidlib+" +     "${project.minecraft_version}-${project.version}-all.jar"),
                 "neoforge": rootProject.file("build/libs/avoidlib+neoforge-${project.minecraft_version}-${project.version}-all.jar"),
+                "forge":    rootProject.file("build/libs/avoidlib+forge-${project.minecraft_version}-${project.version}-serviced.jar"),
+                "sponge":   rootProject.file("build/libs/avoidlib+sponge-${project.minecraft_version}-${project.version}-all.jar"),
+                "paper":    rootProject.file("build/libs/avoidlib+paper-${project.minecraft_version}-${project.version}-all.jar"),
                 "quilt":    rootProject.file("build/libs/avoidlib+quilt-${project.minecraft_version}-${project.version}.jar")
         ]
 
