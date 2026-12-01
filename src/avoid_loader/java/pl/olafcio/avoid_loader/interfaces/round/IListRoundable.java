@@ -2,6 +2,7 @@ package pl.olafcio.avoid_loader.interfaces.round;
 
 import java.util.ArrayList;
 import java.util.Collection;
+import java.util.concurrent.atomic.AtomicReference;
 import java.util.function.BiConsumer;
 import java.util.function.Consumer;
 import java.util.function.Function;
@@ -40,14 +41,18 @@ public interface IListRoundable<
             var clone = cloner.apply(elements);
 
             for (var roundable : round) {
-                Consumer<Element[]> consumer = recall -> {
+                var consumer = new AtomicReference<Consumer<Element[]>>();
+
+                consumer.set(recall -> {
                     if (recall != null && recall.length > 0) {
                         runEach(roundables, stage, creator.apply(recall), callback, cloner, creator);
+
+                        recallers.put(roundable, consumer.get());
                     }
-                };
+                });
 
                 for (var element : clone) {
-                    recallers.put(roundable, consumer);
+                    recallers.put(roundable, consumer.get());
 
                     callback.accept(roundable, element);
                 }
