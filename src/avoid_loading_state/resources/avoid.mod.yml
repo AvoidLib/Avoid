@@ -12,6 +12,7 @@ description: Provides additional information in the loading screen.
 
 # Entrypoint
 main-class: re.avoidmc.loadingstate.LoadingStateAddon
+environment: client
 
 # Dependencies
 dependencies:
