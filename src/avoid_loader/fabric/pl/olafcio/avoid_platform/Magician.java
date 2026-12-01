@@ -1,18 +1,15 @@
 package pl.olafcio.avoid_platform;
 
 import com.google.gson.Gson;
-import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
 import net.fabricmc.loader.api.entrypoint.PreLaunchEntrypoint;
 import net.fabricmc.loader.impl.launch.FabricLauncherBase;
-import org.apache.commons.codec.digest.DigestUtils;
 import org.jetbrains.annotations.ApiStatus;
 import org.objectweb.asm.ClassReader;
 import org.objectweb.asm.tree.ClassNode;
 import org.spongepowered.asm.mixin.Mixins;
 import pl.olafcio.avoid_loader.AvoidModContainer;
 import pl.olafcio.avoid_loader.PreModLoader;
-import pl.olafcio.avoid_loader.interfaces.IModMetadata;
 
 import java.io.FileOutputStream;
 import java.io.IOException;

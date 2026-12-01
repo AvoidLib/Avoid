@@ -7,7 +7,7 @@ import cpw.mods.jarhandling.SecureJar;
 import cpw.mods.modlauncher.Launcher;
 import cpw.mods.modlauncher.ModuleLayerHandler;
 import cpw.mods.modlauncher.api.IModuleLayerManager;
-import org.apache.commons.codec.digest.DigestUtils;
+import pl.olafcio.avoid_platform.DigestUtils;
 import org.jetbrains.annotations.Nullable;
 import org.objectweb.asm.ClassReader;
 import org.objectweb.asm.tree.ClassNode;

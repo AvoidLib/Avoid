@@ -10,7 +10,7 @@ import net.neoforged.fml.jarcontents.JarFileContents;
 import net.neoforged.fml.loading.FMLLoader;
 import net.neoforged.fml.loading.mixin.FMLMixinService;
 import net.neoforged.neoforgespi.transformation.BytecodeProvider;
-import org.apache.commons.codec.digest.DigestUtils;
+import pl.olafcio.avoid_platform.DigestUtils;
 import org.jetbrains.annotations.ApiStatus;
 import org.jetbrains.annotations.Nullable;
 import org.objectweb.asm.ClassReader;

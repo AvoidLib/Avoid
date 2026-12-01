@@ -2,6 +2,7 @@ package pl.olafcio.avoid_platform;
 
 import java.io.IOException;
 import java.io.InputStream;
+import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
 import java.util.HexFormat;
@@ -34,6 +35,10 @@ public enum DigestUtils {
         }
 
         return sha1.digest();
+    }
+
+    public static String sha1Hex(String convertme) throws IOException {
+        return byteArray2Hex(sha1(convertme.getBytes(StandardCharsets.UTF_8)));
     }
 
     public static String sha1Hex(byte[] convertme) throws IOException {
