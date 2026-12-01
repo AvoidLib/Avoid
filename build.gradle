@@ -86,9 +86,40 @@ configurations {
 }
 
 var shadowLoader = forge || neoforge
+
+tasks.register("shadow2", ShadowJar) {
+    dependsOn (remap ? remapJar : jar)
+    mergeServiceFiles()
+
+    if (!shadowLoader) {
+        configurations = [project.configurations.shadow]
+    } else {
+        configurations = []
+    }
+
+    archiveClassifier = 'all'
+
+    exclude("META-INF/*.txt")
+    exclude("META-INF/versions/*/module-info.class")
+
+    doFirst {
+        if (remap) {
+            remapJar.workerExecutor.await()
+            shadow2.from(zipTree(remapJar.archiveFile))
+        } else {
+            shadow2.from(zipTree(jar.archiveFile))
+        }
+    }
+}
+
+build.dependsOn shadow2
+
+sourceSets.create("avoid_loader")
+
 if (shadowLoader) {
     tasks.register('loader_jar', ShadowJar) {
         mergeServiceFiles()
+        from(sourceSets.avoid_loader.output)
 
         configurations = [project.configurations.shadow]
         archiveClassifier = 'serviced'
@@ -96,37 +127,22 @@ if (shadowLoader) {
         exclude("META-INF/*.txt")
         exclude("META-INF/versions/*/module-info.class")
     }
-} else {
-    tasks.register("shadow2", ShadowJar) {
-        dependsOn (remap ? remapJar : jar)
-        mergeServiceFiles()
-
-        configurations = [project.configurations.shadow]
-        archiveClassifier = 'all'
-
-        exclude("META-INF/*.txt")
-        exclude("META-INF/versions/*/module-info.class")
-
-        doFirst {
-            if (remap) {
-                remapJar.workerExecutor.await()
-                shadow2.from(zipTree(remapJar.archiveFile))
-            } else {
-                shadow2.from(zipTree(jar.archiveFile))
-            }
-        }
-    }
-
-    build.dependsOn shadow2
 }
 
 org.gradle.api.Task.metaClass.call = { Closure closure ->
     delegate.configure(closure)
 }
 
-/** Jar with the mod definition */ var mainJar = !shadowLoader ? tasks.shadow2 : jar
+/** Jar with the mod definition */ var mainJar = tasks.shadow2
 /** Jar in the 'mods' folder    */ var userJar = forge ? loader_jar : mainJar
-/** Jar with dependencies       */ var shadow2 = !shadowLoader ? tasks.shadow2 : loader_jar
+
+void shadows(@DelegatesTo(ShadowJar.class) Closure closure) {
+    tasks.shadow2.configure(closure)
+
+    var shadowLoader = forge || neoforge
+    if (shadowLoader)
+        tasks.loader_jar.configure(closure)
+}
 
 def builtinExtensions = [
         "avoid_mod_yaml",
@@ -294,16 +310,16 @@ repositories {
 }
 
 if (sponge) {
-    shadow2 {
+    shadows {
         relocate("com.llamalad7.mixinextras", "pl.olafcio.avoid.__shadow__.mixinextras")
     }
 } else if (paper) {
-    shadow2 {
+    shadows {
         relocate("org.objectweb.asm", "pl.olafcio.avoid.__shadow__.asm")
     }
 }
 
-shadow2 {
+shadows {
     relocate("org.yaml.snakeyaml", "pl.olafcio.avoid.__shadow__.snakeyaml")
 
     if (!fabric) {
@@ -312,7 +328,7 @@ shadow2 {
 }
 
 if ("include_jspecify" in project.getProperties()) {
-    shadow2 {
+    shadows {
         // Not inherently Avoid-used library. But whatever.
         relocate("org.jspecify", "pl.olafcio.avoid.__shadow__.jspecify")
     }
@@ -500,20 +516,12 @@ java {
 }
 
 if (neoforge) {
-    loader_jar {
-        from(sourceSets.avoid_loader.output)
-    }
-
     jar {
         from(loader_jar) {
             rename { "services.jar" }
         }
     }
 } else if (forge) {
-    loader_jar {
-        from(sourceSets.avoid_loader.output)
-    }
-
     loader_jar {
         from(mainJar) {
             rename { "mod.jar" }
