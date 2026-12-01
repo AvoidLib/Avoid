@@ -49,12 +49,12 @@ public final class AvoidModLoader implements IModLoader {
                 if (env == ModEnvironment.CLIENT) {
                     if (AvoidWrappedLoader.getRunningEnvironment() != RunningEnv.CLIENT) {
                         LOGGER.warn("Skipping client-only mod: {} [{}]", manifest.name(), manifest.id());
-                        return null;
+                        return List.of();
                     }
                 } else if (env == ModEnvironment.SERVER) {
                     if (AvoidWrappedLoader.getRunningEnvironment() != RunningEnv.SERVER) {
                         LOGGER.warn("Skipping server-only mod: {} [{}]", manifest.name(), manifest.id());
-                        return null;
+                        return List.of();
                     }
                 }
 
