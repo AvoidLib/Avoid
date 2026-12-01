@@ -1,9 +1,13 @@
 package pl.olafcio.avoid_platform;
 
+import cpw.mods.modlauncher.ArgumentHandler;
+import cpw.mods.modlauncher.Launcher;
+import joptsimple.OptionParser;
 import net.minecraftforge.fml.loading.FMLEnvironment;
 import net.minecraftforge.fml.loading.FMLLoader;
 import net.minecraftforge.fml.loading.moddiscovery.ModFile;
 import net.minecraftforge.fml.loading.moddiscovery.ModFileInfo;
+import net.minecraftforge.fml.loading.targets.CommonLaunchHandler;
 import net.minecraftforge.forgespi.language.IModInfo;
 import org.jetbrains.annotations.ApiStatus;
 import pl.olafcio.avoid.platform.RunningEnv;
@@ -12,6 +16,7 @@ import pl.olafcio.avoid.platform.mod.PlatformContact;
 import pl.olafcio.avoid.platform.mod.PlatformContributor;
 import pl.olafcio.avoid.platform.mod.PlatformDependency;
 import pl.olafcio.avoid.platform.mod.PlatformMod;
+import pl.olafcio.reflectstorm.ReflectStorm;
 
 import java.nio.file.Path;
 import java.util.*;
@@ -89,9 +94,33 @@ public final class AvoidWrappedLoader {
                                             .collect(Collectors.toSet());
     }
 
+    private static final ReflectStorm.Field Launcher_argumentHandler
+                       = ReflectStorm.builder()
+                                     .klass(Launcher.class)
+                                     .field("argumentHandler", ArgumentHandler.class);
+
+    private static final ReflectStorm.Field ArgumentHandler_args
+                       = ReflectStorm.builder()
+                                     .klass(ArgumentHandler.class)
+                                     .field("args", String[].class);
+
     public static RunningEnv getRunningEnvironment() {
-        return FMLEnvironment.dist.isClient()
-                    ? RunningEnv.CLIENT
-                    : RunningEnv.SERVER;
+        if (FMLLoader.getDist() == null) {
+            // This is very early, get the launch target manually
+            var parser = new OptionParser();
+            parser.allowsUnrecognizedOptions();
+
+            var launchTarget = parser.accepts("launchTarget", "LauncherService target to launch").withRequiredArg();
+            var optionSet = parser.parse(ArgumentHandler_args.get(Launcher_argumentHandler.get(Launcher.INSTANCE)));
+
+            var launchHandlerRaw = optionSet.valueOf(launchTarget);
+            var launchHandler = (CommonLaunchHandler) Launcher.INSTANCE.environment().findLaunchHandler(launchHandlerRaw).orElseThrow();
+
+            return launchHandler.getDist().isClient() ? RunningEnv.CLIENT : RunningEnv.SERVER;
+        } else {
+            return FMLEnvironment.dist.isClient()
+                        ? RunningEnv.CLIENT
+                        : RunningEnv.SERVER;
+        }
     }
 }
