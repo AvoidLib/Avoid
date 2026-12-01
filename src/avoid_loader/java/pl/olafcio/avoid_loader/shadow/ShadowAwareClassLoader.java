@@ -44,7 +44,7 @@ public class ShadowAwareClassLoader extends URLClassLoader {
 
         for (var url : urls) {
             if (PASSED_URLS.contains(url)) {
-                out[i] = url;
+                out[i++] = url;
                 continue;
             }
 
