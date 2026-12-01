@@ -9,6 +9,7 @@ import pl.olafcio.avoid_loader.ClassPatcher;
 import java.io.IOException;
 import java.net.URISyntaxException;
 import java.net.URL;
+import java.nio.file.Path;
 import java.util.HashMap;
 
 @ApiStatus.Internal
@@ -25,6 +26,14 @@ public enum Shadow {
         if (patchedMap.containsKey(urlstr)) {
             return patchedMap.get(urlstr);
         } else {
+            try {
+                if (Path.of(url.toURI()).startsWith(ClassPatcher.getDirectory().toAbsolutePath())) {
+                    return url;
+                }
+            } catch (URISyntaxException ignored) {
+                // I hope it's not already patched, I guess
+            }
+
             var output = shadowify0(url);
 
             patchedMap.put(urlstr, output);

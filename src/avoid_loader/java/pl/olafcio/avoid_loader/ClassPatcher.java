@@ -35,6 +35,11 @@ public abstract sealed class ClassPatcher implements AutoCloseable permits Class
         }
     }
 
+    @ApiStatus.Internal
+    public static Path getDirectory() {
+        return PATCHED_JARS;
+    }
+
     public static ClassPatcher create(URL url) throws IOException, URISyntaxException {
         var path = Path.of(url.toURI());
 
