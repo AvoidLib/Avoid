@@ -1,7 +1,6 @@
 package pl.olafcio.avoid_impl.net.entity_renderer;
 
-import pl.olafcio.avoid.annotations.dist.Dist;
-import pl.olafcio.avoid.annotations.dist.OnlyIn;
+import pl.olafcio.avoid.annotations.dist.MCEnvironment;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
@@ -19,7 +18,7 @@ import java.util.function.Function;
 import java.util.function.Supplier;
 
 @NullMarked
-@OnlyIn(Dist.CLIENT)
+@MCEnvironment("client")
 @ApiStatus.Internal
 public final class EntityRenderersNative {
     @ApiStatus.Internal
