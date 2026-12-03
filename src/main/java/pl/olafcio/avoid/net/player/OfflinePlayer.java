@@ -5,6 +5,9 @@ import pl.olafcio.avoid.net.permission.PermissionHolder;
 
 import java.util.UUID;
 
+/**
+ * An offline player.
+ */
 public interface OfflinePlayer extends PermissionHolder {
     String getNick();
     UUID uuid();

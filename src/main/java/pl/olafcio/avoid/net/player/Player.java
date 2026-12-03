@@ -87,6 +87,10 @@ public class Player extends Entity implements Executor, OfflinePlayer {
         return OfflinePlayer.super.getName();
     }
 
+    /**
+     * Returns the raw nick of the player.<br/>
+     * May be {@code null}.
+     */
     public String getNick() {
         var gp = ((net.minecraft.world.entity.player.Player) underlyingEntity).getGameProfile();
         if (gp == null)
@@ -643,6 +647,12 @@ public class Player extends Entity implements Executor, OfflinePlayer {
         );  //at:raycast
     }
 
+    /**
+     * Sends a custom payload to this player.
+     * <p>
+     * This method may only be used on controllable players - server players and the local player.
+     * @param payload The custom payload to send.
+     */
     public void sendPacket(CustomPayload payload) {
         if (underlyingEntity instanceof ServerPlayer)
             __cast(ServerPlayer.class).connection.send(new ClientboundCustomPayloadPacket(getAvoidPayload(payload).make(payload)));
