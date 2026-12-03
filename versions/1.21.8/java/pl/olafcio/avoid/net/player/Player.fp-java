@@ -17,3 +17,8 @@
     return gp.name();
     return gp.getName();
 }
+
+{
+    return __cast(AbstractClientPlayer.class).showExtraEars();
+    return __cast(IAbstractClientPlayer.class).avoidlib$showExtraEars();
+}

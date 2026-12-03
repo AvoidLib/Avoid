@@ -1,0 +1,5 @@
+{
+    public interface IAbstractClientPlayer {
+    public interface IAbstractClientPlayer {
+        Boolean avoidlib$showExtraEars();
+}
