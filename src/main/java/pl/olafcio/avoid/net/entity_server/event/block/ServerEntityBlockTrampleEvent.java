@@ -1,6 +1,7 @@
 package pl.olafcio.avoid.net.entity_server.event.block;
 
 import org.jetbrains.annotations.ApiStatus;
+import pl.olafcio.avoid.annotations.ShowAs;
 import pl.olafcio.avoid.mods.event.Cancellable;
 import pl.olafcio.avoid.net.block.pos.BlockPos;
 import pl.olafcio.avoid.net.entity.Entity;
@@ -10,10 +11,10 @@ import pl.olafcio.avoid.net.world.World;
 
 @ApiStatus.Experimental
 public final class ServerEntityBlockTrampleEvent extends Cancellable implements EntityEvent {
-    public final Entity entity;
-    public final World world;
-    public final BlockData blockData;
-    public final BlockPos blockPos;
+    @ShowAs("private")public final Entity entity;
+    @ShowAs("private")public final World world;
+    @ShowAs("private")public final BlockData blockData;
+    @ShowAs("private")public final BlockPos blockPos;
 
     public ServerEntityBlockTrampleEvent(Entity entity, World world, BlockData blockData, BlockPos blockPos) {
         this.entity = entity;
@@ -25,5 +26,17 @@ public final class ServerEntityBlockTrampleEvent extends Cancellable implements 
     @Override
     public Entity getEntity() {
         return entity;
+    }
+
+    public World getWorld() {
+        return world;
+    }
+
+    public BlockPos getBlockPos() {
+        return blockPos;
+    }
+
+    public BlockData getBlockData() {
+        return blockData;
     }
 }
