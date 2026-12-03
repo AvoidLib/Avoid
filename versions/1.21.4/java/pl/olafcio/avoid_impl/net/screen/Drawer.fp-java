@@ -1,0 +1,16 @@
+{
+    import pl.olafcio.avoid_impl.mixinclass.RenderPipelineMap;
+    //import pl.olafcio.avoid_impl.mixinclass.RenderPipelineMap;
+
+    import com.mojang.blaze3d.vertex.PoseStack;
+}
+
+{
+    var poses = this.graphics.pose().poses;
+    var poses = this.graphics.pose().poseStack.toArray(PoseStack.Pose[]::new);
+}
+
+{
+    var stack = new Matrix3x2fStack(poses.size() + 1);
+    var stack = new Matrix3x2fStack(poses.length);
+}
