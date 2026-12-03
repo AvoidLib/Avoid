@@ -7,7 +7,10 @@ import com.llamalad7.mixinextras.sugar.ref.LocalFloatRef;
 import net.minecraft.client.entity.ClientAvatarState;
 import net.minecraft.client.player.AbstractClientPlayer;
 import net.minecraft.world.entity.player.Player;
+import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Mutable;
+import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
@@ -16,9 +19,10 @@ import pl.olafcio.avoid.mods.event.EventManager;
 import pl.olafcio.avoid.net.client.event.ClientFovEvent;
 import pl.olafcio.avoid.net.player.PlayerNative;
 import pl.olafcio.avoid.net.player_client.event.ClientPlayerBobEvent;
+import pl.olafcio.avoid_impl.mixininterface.IAbstractClientPlayer;
 
 @Mixin(AbstractClientPlayer.class)
-public class AbstractClientPlayerMixin {
+public class AbstractClientPlayerMixin implements IAbstractClientPlayer {
     @Inject(at = @At("TAIL"), method = "getFieldOfViewModifier")
     public void getFieldOfViewModifier(
             boolean bl,
@@ -45,5 +49,15 @@ public class AbstractClientPlayerMixin {
         EventManager.fire(event);
 
         original.call(instance, event.getBob());
+    }
+
+    @Shadow
+    @Final
+    @Mutable
+    private boolean showExtraEars;
+
+    @Override
+    public void avoidlib$setDeadmauEars(boolean value) {
+        this.showExtraEars = value;
     }
 }

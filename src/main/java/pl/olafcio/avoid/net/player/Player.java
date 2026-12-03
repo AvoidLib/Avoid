@@ -1,5 +1,6 @@
 package pl.olafcio.avoid.net.player;
 
+import net.minecraft.client.player.AbstractClientPlayer;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.network.protocol.common.ClientboundCustomPayloadPacket;
 import net.minecraft.network.protocol.common.ServerboundCustomPayloadPacket;
@@ -26,6 +27,7 @@ import pl.olafcio.avoid.annotations.env.ServerOnly;
 import pl.olafcio.avoid.annotations.refactor.NeverRemoval;
 import pl.olafcio.avoid_impl.client.AvoidLibClient;
 import pl.olafcio.avoid_impl.mixinclass.UnassignedAtom;
+import pl.olafcio.avoid_impl.mixininterface.IAbstractClientPlayer;
 import pl.olafcio.avoid_impl.mixininterface.IServerPlayer;
 import pl.olafcio.avoid.net.block.pos.BlockPos;
 import pl.olafcio.avoid_impl.net.block.pos.BlockPosNative;
@@ -686,5 +688,21 @@ public class Player extends Entity implements Executor, OfflinePlayer {
 
                 new Permission.HasCommandLevel(level.__get())
         );
+    }
+
+    @ClientOnly
+    public boolean isDeadmauEars() {
+        if (AvoidWrappedLoader.getRunningEnvironment() != RunningEnv.CLIENT)
+            throw new ImproperEnvironment("[Player#isDeadmauEars] Can only be called from the client");
+
+        return __cast(AbstractClientPlayer.class).showExtraEars();
+    }
+
+    @ClientOnly
+    public void setDeadmauEars(boolean value) {
+        if (AvoidWrappedLoader.getRunningEnvironment() != RunningEnv.CLIENT)
+            throw new ImproperEnvironment("[Player#setDeadmauEars] Can only be called from the client");
+
+        __cast(IAbstractClientPlayer.class).avoidlib$setDeadmauEars(value);
     }
 }
