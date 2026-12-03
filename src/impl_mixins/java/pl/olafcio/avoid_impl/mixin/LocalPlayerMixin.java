@@ -6,6 +6,9 @@ import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.player.LocalPlayer;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+import pl.olafcio.avoid.net.client.event.ClientRespawnEvent;
 import pl.olafcio.avoid_impl.mixininterface.IScreen;
 import pl.olafcio.avoid.mods.event.EventManager;
 import pl.olafcio.avoid.net.client.event.ClientScreenInPortalEvent;
@@ -23,5 +26,15 @@ public class LocalPlayerMixin {
         EventManager.fire(event);
 
         return event.allowed();
+    }
+
+    @Inject(at = @At("HEAD"), method = "respawn", cancellable = true)
+    public void respawn(CallbackInfo ci) {
+        var event = new ClientRespawnEvent();
+
+        EventManager.fire(event);
+
+        if (event.isCancelled())
+            ci.cancel();
     }
 }
