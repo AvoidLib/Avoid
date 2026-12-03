@@ -51,10 +51,7 @@ public class AbstractClientPlayerMixin implements IAbstractClientPlayer {
         original.call(instance, event.getBob());
     }
 
-    @Shadow
-    @Final
-    @Mutable
-    private boolean showExtraEars;
+    @Shadow@Final@Mutable private boolean showExtraEars;
 
     @Override
     public void avoidlib$setDeadmauEars(boolean value) {

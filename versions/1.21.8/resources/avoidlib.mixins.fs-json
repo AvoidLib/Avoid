@@ -1,0 +1,3 @@
+this['mixins'].append("Deadmau5EarsLayerMixin")
+this['mixins'].append("PlayerRendererMixin")
+this['mixins'].append("PlayerRenderStateMixin")

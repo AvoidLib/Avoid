@@ -1,0 +1,15 @@
+import org.spongepowered.asm.mixin.Unique;
+
+{
+    @Shadow@Final@Mutable private boolean showExtraEars;
+    @Unique private Boolean showExtraEars = null;
+}
+
+{
+    public class AbstractClientPlayerMixin implements IAbstractClientPlayer {
+    public class AbstractClientPlayerMixin implements IAbstractClientPlayer {
+        @Override
+        public Boolean avoidlib$showExtraEars() {
+            return showExtraEars;
+        }
+}
