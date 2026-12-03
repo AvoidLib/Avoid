@@ -652,7 +652,7 @@ release {
     environment    Environment.CLIENT_OR_SERVER_PREFERS_BOTH
     changelog      Files.readString(rootProject.file("CHANGELOG.md").toPath())
 
-    if ("snapshot" in project.minecraft_version) {
+    if (project.minecraft_version.contains("snapshot")) {
         changelog = """
 
 <details open>
