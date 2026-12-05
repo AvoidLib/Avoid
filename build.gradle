@@ -201,6 +201,9 @@ sourceSets {
         create(n) {
             compileClasspath += main.compileClasspath
             compileClasspath += main.output
+
+            java      { srcDirs = ["src/extensions/${n}/java"]      }
+            resources { srcDirs = ["src/extensions/${n}/resources"] }
         }
 
         main.runtimeClasspath += named(n).get().output
