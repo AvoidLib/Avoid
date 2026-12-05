@@ -39,6 +39,12 @@ public record SuspiciousStewEffects(Collection<Effect> effects) {
         }
     }
 
+    /**
+     * @deprecated Note this isn't actually going to get removed, but rather marked as {@code @ShowAs("private")}.
+     */
+    @Deprecated(forRemoval = true, since = "v2.3")
     public static final _value_type<SuspiciousStewEffects> TYPE
                   = new _value_type<>(net.minecraft.world.item.component.SuspiciousStewEffects.class, new Controller());
+
+    public static final _value_kind<SuspiciousStewEffects> KIND = TYPE;
 }

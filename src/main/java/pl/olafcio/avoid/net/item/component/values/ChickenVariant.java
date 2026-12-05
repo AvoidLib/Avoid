@@ -24,10 +24,16 @@ public record ChickenVariant(Identification id) {
         }
     }
 
+    /**
+     * @deprecated Note this isn't actually going to get removed, but rather marked as {@code @ShowAs("private")}.
+     */
+    @Deprecated(forRemoval = true, since = "v2.3")
     public static final _value_type<ChickenVariant> TYPE
                   = new _value_type<>(
                           net.minecraft.world.entity.animal.chicken.ChickenVariant.CODEC,
                           net.minecraft.world.entity.animal.chicken.ChickenVariant.STREAM_CODEC,
                           new Controller()
                     );
+
+    public static final _value_kind<ChickenVariant> KIND = TYPE;
 }

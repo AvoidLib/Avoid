@@ -17,6 +17,12 @@ public record Enchantable(int value) {
         }
     }
 
+    /**
+     * @deprecated Note this isn't actually going to get removed, but rather marked as {@code @ShowAs("private")}.
+     */
+    @Deprecated(forRemoval = true, since = "v2.3")
     public static final _value_type<Enchantable> TYPE
                   = new _value_type<>(net.minecraft.world.item.enchantment.Enchantable.class, new Controller());
+
+    public static final _value_kind<Enchantable> KIND = TYPE;
 }

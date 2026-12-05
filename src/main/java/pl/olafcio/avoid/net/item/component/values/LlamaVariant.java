@@ -52,6 +52,12 @@ public enum LlamaVariant {
         }
     }
 
+    /**
+     * @deprecated Note this isn't actually going to get removed, but rather marked as {@code @ShowAs("private")}.
+     */
+    @Deprecated(forRemoval = true, since = "v2.3")
     public static final _value_type<LlamaVariant> TYPE
                   = new _value_type<>(Variant.class, new Controller());
+
+    public static final _value_kind<LlamaVariant> KIND = TYPE;
 }

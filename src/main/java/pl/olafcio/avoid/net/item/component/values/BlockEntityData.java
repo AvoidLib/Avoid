@@ -32,10 +32,16 @@ public record BlockEntityData(Identification type, NbtCompound tag) {
         }
     }
 
+    /**
+     * @deprecated Note this isn't actually going to get removed, but rather marked as {@code @ShowAs("private")}.
+     */
+    @Deprecated(forRemoval = true, since = "v2.3")
     public static final _value_type<BlockEntityData> TYPE
                   = new _value_type<>(
                           TypedEntityData.codec(BuiltInRegistries.BLOCK_ENTITY_TYPE.byNameCodec()),
                           TypedEntityData.streamCodec(ByteBufCodecs.registry(Registries.BLOCK_ENTITY_TYPE)),
                           new Controller()
                     );
+
+    public static final _value_kind<BlockEntityData> KIND = TYPE;
 }

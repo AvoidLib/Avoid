@@ -17,6 +17,12 @@ public record MapItemColor(int rgb) {
         }
     }
 
+    /**
+     * @deprecated Note this isn't actually going to get removed, but rather marked as {@code @ShowAs("private")}.
+     */
+    @Deprecated(forRemoval = true, since = "v2.3")
     public static final _value_type<MapItemColor> TYPE
                   = new _value_type<>(net.minecraft.world.item.component.MapItemColor.class, new Controller());
+
+    public static final _value_kind<MapItemColor> KIND = TYPE;
 }

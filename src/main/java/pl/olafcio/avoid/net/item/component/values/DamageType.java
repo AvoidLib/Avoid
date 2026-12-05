@@ -23,10 +23,16 @@ public record DamageType(Identification id) {
         }
     }
 
+    /**
+     * @deprecated Note this isn't actually going to get removed, but rather marked as {@code @ShowAs("private")}.
+     */
+    @Deprecated(forRemoval = true, since = "v2.3")
     public static final _value_type<DamageType> TYPE
                   = new _value_type<>(
                           net.minecraft.world.damagesource.DamageType.CODEC,
                           net.minecraft.world.damagesource.DamageType.STREAM_CODEC,
                           new Controller()
                   );
+
+    public static final _value_kind<DamageType> KIND = TYPE;
 }

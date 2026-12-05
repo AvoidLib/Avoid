@@ -21,6 +21,12 @@ public record ChargedProjectiles(List<ItemStack> itemstacks) {
         }
     }
 
+    /**
+     * @deprecated Note this isn't actually going to get removed, but rather marked as {@code @ShowAs("private")}.
+     */
+    @Deprecated(forRemoval = true, since = "v2.3")
     public static final _value_type<ChargedProjectiles> TYPE
                   = new _value_type<>(net.minecraft.world.item.component.ChargedProjectiles.class, new Controller());
+
+    public static final _value_kind<ChargedProjectiles> KIND = TYPE;
 }

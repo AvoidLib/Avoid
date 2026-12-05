@@ -8,7 +8,11 @@ import java.lang.invoke.MethodHandles;
 import java.lang.reflect.Field;
 import java.util.Arrays;
 
-public final class _value_type<O> {
+/**
+ * @deprecated Note this isn't actually going to get removed, but rather marked as {@code @ApiStatus.Internal}.
+ */
+@Deprecated(forRemoval = true, since = "v2.3")
+public final class _value_type<O> implements _value_kind<O> {
     final Codec<?> codec;
     final StreamCodec<?, ?> streamCodec;
     final TransformingItemComponentValue<?, O> controller;

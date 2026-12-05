@@ -31,6 +31,12 @@ public record PotDecorations(Optional<Item> back, Optional<Item> left, Optional<
         }
     }
 
+    /**
+     * @deprecated Note this isn't actually going to get removed, but rather marked as {@code @ShowAs("private")}.
+     */
+    @Deprecated(forRemoval = true, since = "v2.3")
     public static final _value_type<PotDecorations> TYPE
                   = new _value_type<>(net.minecraft.world.level.block.entity.PotDecorations.class, new Controller());
+
+    public static final _value_kind<PotDecorations> KIND = TYPE;
 }

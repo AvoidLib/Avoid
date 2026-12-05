@@ -28,6 +28,12 @@ public record UseCooldown(float seconds, @Nullable Identification cooldownGroup)
         }
     }
 
+    /**
+     * @deprecated Note this isn't actually going to get removed, but rather marked as {@code @ShowAs("private")}.
+     */
+    @Deprecated(forRemoval = true, since = "v2.3")
     public static final _value_type<UseCooldown> TYPE
                   = new _value_type<>(net.minecraft.world.item.component.UseCooldown.class, new Controller());
+
+    public static final _value_kind<UseCooldown> KIND = TYPE;
 }

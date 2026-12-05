@@ -24,10 +24,16 @@ public record ZombieNautilusVariant(Identification id) {
         }
     }
 
+    /**
+     * @deprecated Note this isn't actually going to get removed, but rather marked as {@code @ShowAs("private")}.
+     */
+    @Deprecated(forRemoval = true, since = "v2.3")
     public static final _value_type<ZombieNautilusVariant> TYPE
                   = new _value_type<>(
                           net.minecraft.world.entity.animal.nautilus.ZombieNautilusVariant.CODEC,
                           net.minecraft.world.entity.animal.nautilus.ZombieNautilusVariant.STREAM_CODEC,
                           new Controller()
                     );
+
+    public static final _value_kind<ZombieNautilusVariant> KIND = TYPE;
 }

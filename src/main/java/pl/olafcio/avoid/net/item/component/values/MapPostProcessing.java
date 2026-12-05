@@ -30,6 +30,12 @@ public enum MapPostProcessing {
         }
     }
 
+    /**
+     * @deprecated Note this isn't actually going to get removed, but rather marked as {@code @ShowAs("private")}.
+     */
+    @Deprecated(forRemoval = true, since = "v2.3")
     public static final _value_type<MapPostProcessing> TYPE
                   = new _value_type<>(null, net.minecraft.world.item.component.MapPostProcessing.STREAM_CODEC, new Controller());
+
+    public static final _value_kind<MapPostProcessing> KIND = TYPE;
 }

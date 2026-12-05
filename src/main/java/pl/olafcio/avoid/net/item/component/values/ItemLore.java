@@ -41,6 +41,12 @@ public record ItemLore(List<? extends BaseComponent<?>> lines, List<? extends Ba
         }
     }
 
+    /**
+     * @deprecated Note this isn't actually going to get removed, but rather marked as {@code @ShowAs("private")}.
+     */
+    @Deprecated(forRemoval = true, since = "v2.3")
     public static final _value_type<ItemLore> TYPE
                   = new _value_type<>(net.minecraft.world.item.component.ItemLore.class, new Controller());
+
+    public static final _value_kind<ItemLore> KIND = TYPE;
 }

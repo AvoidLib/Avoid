@@ -32,6 +32,12 @@ public record LodestoneTracker(@Nullable BlockLocation target, boolean tracked) 
         }
     }
 
+    /**
+     * @deprecated Note this isn't actually going to get removed, but rather marked as {@code @ShowAs("private")}.
+     */
+    @Deprecated(forRemoval = true, since = "v2.3")
     public static final _value_type<LodestoneTracker> TYPE
                   = new _value_type<>(net.minecraft.world.item.component.LodestoneTracker.class, new Controller());
+
+    public static final _value_kind<LodestoneTracker> KIND = TYPE;
 }
