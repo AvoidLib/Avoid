@@ -208,6 +208,15 @@ sourceSets {
 
         main.runtimeClasspath += named(n).get().output
     }
+
+    test {
+        java { srcDirs = [] }
+    }
+}
+
+for (var sourceSet : sourceSets) {
+    if (sourceSet != sourceSets.test)
+        sourceSet.groovy { srcDirs = [] }
 }
 
 loom {
