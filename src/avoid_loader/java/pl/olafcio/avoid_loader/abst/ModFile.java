@@ -4,7 +4,7 @@ import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import pl.olafcio.avoid_loader.ModClassLoader;
 import pl.olafcio.avoid_loader.interfaces.IModFile;
-import pl.olafcio.avoid_loader.shadow.Shadow;
+import pl.olafcio.avoid_loader.refactor.Refactor;
 import pl.olafcio.reflectstorm.ReflectStorm;
 
 import java.io.FileInputStream;
@@ -71,7 +71,7 @@ public class ModFile implements IModFile {
             this.path = path;
             this.classLoader = classLoader;
             //TODO Make this code better
-            this.jar = new JarFile((actualPath = Path.of(Shadow.shadowify(path.toUri().toURL()).toURI())).toFile());
+            this.jar = new JarFile((actualPath = Path.of(Refactor.shadowify(path.toUri().toURL()).toURI())).toFile());
         } catch (IOException | URISyntaxException e) {
             throw new RuntimeException("[ModFile::constructor] Failed to create JarFile for: '%s'".formatted(path.toAbsolutePath()), e);
         }

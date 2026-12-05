@@ -2,7 +2,7 @@ package pl.olafcio.avoid_loader;
 
 import org.jetbrains.annotations.ApiStatus;
 import org.jetbrains.annotations.Nullable;
-import pl.olafcio.avoid_loader.shadow.ShadowAwareClassLoader;
+import pl.olafcio.avoid_loader.refactor.RefactorAwareClassLoader;
 
 import java.net.URL;
 import java.nio.file.Path;
@@ -17,7 +17,7 @@ import java.util.HashSet;
  * <u>loading parent</u> - the classloader to fallback to, if not already loaded.
  */
 @ApiStatus.Internal
-public class ModClassLoader extends ShadowAwareClassLoader {
+public class ModClassLoader extends RefactorAwareClassLoader {
     public ModClassLoader(URL[] urls, ClassLoader parent) {
         super(urls.length == 0 ? "avoid//?" : "avoid//'" + Path.of(urls[0].getPath().substring(1)).getFileName().toString() + "'", urls, parent);
     }
