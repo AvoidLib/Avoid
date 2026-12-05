@@ -1,4 +1,4 @@
-package pl.olafcio.avoid_loader.shadow;
+package pl.olafcio.avoid_loader.refactor;
 
 import org.jetbrains.annotations.ApiStatus;
 import org.jetbrains.annotations.NotNull;
@@ -13,7 +13,7 @@ import java.nio.file.Path;
 import java.util.HashMap;
 
 @ApiStatus.Internal
-public enum Shadow {
+public enum Refactor {
     ;
 
     private static final HashMap<String, URL> patchedMap
@@ -53,7 +53,7 @@ public enum Shadow {
                         if (val == null)
                             return null;
 
-                        return ShadowArtifacts.convertBytecode(val);
+                        return RefactorArtifacts.convertBytecode(val);
                     }
                 };
 

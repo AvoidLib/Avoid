@@ -1,19 +1,10 @@
-package pl.olafcio.avoid_loader.shadow;
+package pl.olafcio.avoid_loader.refactor.impl;
 
 import org.jetbrains.annotations.ApiStatus;
+import pl.olafcio.avoid_loader.refactor.IRefactor;
 
-// Public if yo ass does unclever classloader shit like me
-
-/**
- * If you need to use classloaders yourself, and you encounter errors related to Avoid's JIJ-ed libraries,<br/>
- * <b>don't hardcode the ifs.</b> <b><u>Use this namespace instead.</u></b>
- * <br/><br/>
- * This class contains the {@link #convert} method, used to runtimize classnames.
- */
 @ApiStatus.Internal
-public enum ShadowArtifacts {
-    ;
-
+public final class ShadowArtifacts implements IRefactor {
     private static boolean isLoaded(String cn) {
         try {
             Class.forName(cn);
@@ -30,7 +21,8 @@ public enum ShadowArtifacts {
     private static final boolean JSPECIFY = isLoaded("pl.olafcio.avoid.__shadow__.jspecify.annotations.Nullable");
     private static final boolean MIXINEXTRAS = isLoaded("pl.olafcio.avoid.__shadow__.mixinextras.MixinExtrasBootstrap");
 
-    public static String convert(String name) {
+    @Override
+    public String convert(String name) {
         // Unconstanted for Shadow
         if (ASM && name.startsWith("org.objectweb." + __("asm.")))
             name = "pl.olafcio.avoid.__shadow__.asm." + name.substring(18);
@@ -46,7 +38,8 @@ public enum ShadowArtifacts {
         return name;
     }
 
-    public static String convertBytecode(String name) {
+    @Override
+    public String convertBytecode(String name) {
         // Unconstanted for Shadow
 
         if (ASM) {
