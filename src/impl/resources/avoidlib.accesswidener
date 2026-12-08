@@ -33,6 +33,12 @@ transitive-accessible class net/minecraft/client/OptionInstance$ValueSet
 accessible field net/minecraft/client/Options useNativeTransport Z
 accessible field net/minecraft/client/OptionInstance caption Lnet/minecraft/network/chat/Component;
 
+accessible field net/minecraft/client/KeyMapping ALL Ljava/util/Map;
+accessible field net/minecraft/client/KeyMapping MAP Ljava/util/Map;
+
+mutable field net/minecraft/client/KeyMapping ALL Ljava/util/Map;
+mutable field net/minecraft/client/KeyMapping MAP Ljava/util/Map;
+
 # Entity Data
 accessible field net/minecraft/network/syncher/SynchedEntityData ID_REGISTRY Lnet/minecraft/util/ClassTreeIdRegistry;
 mutable field net/minecraft/world/entity/Entity entityData Lnet/minecraft/network/syncher/SynchedEntityData;
