@@ -7,7 +7,7 @@
 - 26.1.1 & 26.1.2
 - 26.2
 - 26.3
-- 26.4-pre-3 *[TS]*
+- 26.4-rc-1 *[TS]*
 
 **🔌 Supported ModLoaders:**
 - Fabric
