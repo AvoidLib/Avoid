@@ -64,7 +64,6 @@ publish=1
 apache_commons=3.17.0
 dsi_fastutil=8.5.15
 minecraft_version=1.21.10
-quilt_loader=0.31.0-beta.1
 loader_version=0.19.1
 fabric_version=0.135.0+1.21.10
 java_version=21
@@ -76,7 +75,6 @@ text_papi_version=2.8.2+1.21.10
 # 1.21.8
 : 1.21.10
 minecraft_version=1.21.8
-quilt_loader=0.31.0-beta.1
 loader_version=0.19.1
 fabric_version=0.136.1+1.21.8
 include_permapi=0.4.0
@@ -86,7 +84,6 @@ text_papi_version=2.7.2+1.21.8
 # 1.21.5
 ; 1.21.8
 minecraft_version=1.21.5
-quilt_loader=0.31.0-beta.1
 loader_version=0.19.1
 fabric_version=0.128.2+1.21.5
 include_permapi=0.3.3
@@ -98,7 +95,6 @@ text_papi_version=2.6.4+1.21.5
 <- paper
 <- forge
 minecraft_version=1.21.11
-quilt_loader=0.31.0-beta.1
 loader_version=0.19.1
 fabric_version=0.135.1+1.21.11
 java_version=21
@@ -111,7 +107,6 @@ publish=1
 minecraft_version=26.1
 minecraft_version_range=~26.1
 minecraft_version_list=["26.1", "26.1.1", "26.1.2"]
-quilt_loader=0.31.0-beta.1
 loader_version=0.19.3
 fabric_version=0.140.0+26.1
 java_version=25
@@ -125,7 +120,6 @@ text_papi_version=3.0.0+26.1
 minecraft_version=26.2
 minecraft_version_range=26.2
 minecraft_version_list=["26.2"]
-quilt_loader=0.31.0-beta.1
 loader_version=0.19.3
 fabric_version=0.154.0+26.2
 text_papi_version=3.1.0-beta.1+26.2
@@ -138,7 +132,6 @@ apache_commons=3.20.0
 minecraft_version=26.3
 minecraft_version_range=26.3
 minecraft_version_list=["26.3"]
-quilt_loader=0.31.0-beta.1
 loader_version=0.19.3
 fabric_version=0.159.1+26.3
 text_papi_version=3.2.0+26.3
