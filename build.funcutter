@@ -90,6 +90,19 @@ include_permapi=0.3.3
 publish=1
 text_papi_version=2.6.4+1.21.5
 
+// 1.21.4 snapshot
+
+# 25w10a
+; 1.21.5
+: no-placeholders
+! 1.21.4
+minecraft_version=25w10a
+minecraft_version_range=1.21.5-alpha.25.10.a
+loader_version=0.19.1
+fabric_version=0.128.2+1.21.5
+include_permapi=0.3.3
+publish=1
+
 # 1.21.11
 <- sponge
 <- paper

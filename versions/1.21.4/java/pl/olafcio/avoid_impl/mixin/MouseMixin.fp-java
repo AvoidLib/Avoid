@@ -1,0 +1,33 @@
+{
+    @Shadow public abstract double getScaledXPos(Window window);
+
+    @Shadow
+    private double xpos;
+
+    @Unique
+    public double getScaledXPos() {
+        return this.xpos * (double)this.minecraft.getWindow().getGuiScaledWidth() / (double)this.minecraft.getWindow().getScreenWidth();
+    }
+}
+
+{
+    @Shadow public abstract double getScaledYPos(Window window);
+
+    @Shadow
+    private double ypos;
+
+    @Unique
+    public double getScaledYPos() {
+        return this.ypos * (double)this.minecraft.getWindow().getGuiScaledHeight() / (double)this.minecraft.getWindow().getScreenHeight();
+    }
+}
+
+{
+    public void onButton(long l, int button, int modifiers, int i, CallbackInfo ci, @Local Window window) {
+    public void onButton(long l, int button, int modifiers, int i, CallbackInfo ci) {
+}
+
+{
+    Pos(window);
+    Pos();
+}

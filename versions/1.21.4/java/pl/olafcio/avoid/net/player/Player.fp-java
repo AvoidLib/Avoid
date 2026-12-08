@@ -1,0 +1,4 @@
+{
+    __cast(net.minecraft.world.entity.player.Player.class).gameMode()
+    __cast(ServerPlayer.class).gameMode.getGameModeForPlayer()
+}
