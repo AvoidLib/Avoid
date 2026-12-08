@@ -24,7 +24,7 @@ buildscript {
     }
 
     dependencies {
-        classpath 'net.fabricmc:fabric-loom:1.17-SNAPSHOT'
+        classpath "net.fabricmc:fabric-loom:${project.loom_version}"
         classpath 'com.gradleup.shadow:shadow-gradle-plugin:9.6.1'
 
         if (System.getProperty("ACTIONS_SKIP_PUBLISHING", null) != "1")
