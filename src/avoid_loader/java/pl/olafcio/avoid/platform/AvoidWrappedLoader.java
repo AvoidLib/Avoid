@@ -65,4 +65,11 @@ public final class AvoidWrappedLoader {
     public static RunningEnv getRunningEnvironment() {
         return pl.olafcio.avoid_platform.AvoidWrappedLoader.getRunningEnvironment();
     }
+
+    /**
+     * Returns the running Minecraft version.
+     */
+    public static String getMinecraftVersion() {
+        return pl.olafcio.avoid_platform.AvoidWrappedLoader.getMinecraftVersion();
+    }
 }
