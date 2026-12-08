@@ -39,6 +39,7 @@ public class AbstractClientPlayerMixin implements IAbstractClientPlayer {
         g.set(event.scale());
     }
 
+    //#region updatebob
     @WrapOperation(at = @At(value = "INVOKE", target = "Lnet/minecraft/client/entity/ClientAvatarState;updateBob(F)V"), method = "updateBob")
     private void updateBob__updateBob(ClientAvatarState instance, float f, Operation<Void> original) {
         var event = new ClientPlayerBobEvent(
@@ -50,6 +51,7 @@ public class AbstractClientPlayerMixin implements IAbstractClientPlayer {
 
         original.call(instance, event.getBob());
     }
+    //#regionEnd updatebob
 
     @Shadow@Final@Mutable private boolean showExtraEars;
 

@@ -13,3 +13,18 @@ import org.spongepowered.asm.mixin.Unique;
             return showExtraEars;
         }
 }
+
+{
+    import net.minecraft.client.entity.ClientAvatarState;
+    //import net.minecraft.client.entity.ClientAvatarState;
+}
+
+{
+    //#region updatebob
+    /*
+}
+
+{
+    //#regionEnd updatebob
+    */
+}
