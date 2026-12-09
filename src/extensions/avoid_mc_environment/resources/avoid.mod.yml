@@ -1,17 +1,17 @@
 __schema: 1
 
 # Metadata
-id: avoid-mc-environment
+id: avoid-dist
 version: 0.1
 version-system: semver
 
 # Less-processed metadata
-name: Avoid @MCEnvironment
+name: Avoid Annotations
 author: Olafcio
-description: Provides implementation for Avoid's `@MCEnvironment` annotation.
+description: Provides implementation for Avoid's `@MCEnvironment` and `@MinecraftVersion` annotations.
 
 # Entrypoint
-main-class: re.avoidmc.mcenvironment.MCEnvironmentAddon
+main-class: re.avoidmc.mcannotations.MCAnnotationsAddon
 
 # Dependencies
 dependencies:
