@@ -52,8 +52,7 @@ public final class PMLImpl {
                 }
 
                 private boolean skip(String name) {
-                    var transforms = FabricLoaderImpl.INSTANCE.getGameProvider().getBuiltinTransforms(name);
-                    return transforms.size() == 1 && transforms.contains(GameProvider.BuiltinTransform.STRIP_ENVIRONMENT);
+                    return false;
                 }
 
                 @Override

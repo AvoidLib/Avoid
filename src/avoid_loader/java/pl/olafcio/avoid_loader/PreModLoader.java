@@ -1,5 +1,6 @@
 package pl.olafcio.avoid_loader;
 
+import org.jetbrains.annotations.ApiStatus;
 import org.jetbrains.annotations.NotNull;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -187,6 +188,19 @@ public final class PreModLoader {
      */
     public static void addTransformer(ITransformer transformer) {
         PMLImpl.addTransformer(transformer);
+    }
+
+    /**
+     * Returns all the mod files (passed to constructor).
+     * <br/><br/>
+     * Please note that this shouldn't be used if there's another (helper) method
+     * to achieve your goal. This has been introduced to collect mods' classes
+     * to implement the {@link ITransformer} API on Forge.
+     * @since v2.3
+     */
+    @ApiStatus.Experimental
+    public Collection<IModFile> getModFiles() {
+        return MOD_FILES;
     }
 
     public <T> Collection<T> loadService(Class<T> service) {

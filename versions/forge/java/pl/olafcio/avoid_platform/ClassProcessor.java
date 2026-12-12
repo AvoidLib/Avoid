@@ -4,6 +4,7 @@ import net.minecraftforge.fml.loading.FMLLoader;
 import cpw.mods.modlauncher.api.*;
 import org.jetbrains.annotations.NotNull;
 import org.objectweb.asm.tree.ClassNode;
+import pl.olafcio.avoid_loader.PreModLoader;
 import pl.olafcio.avoid_platform.*;
 
 import java.io.IOException;
@@ -47,6 +48,19 @@ public class ClassProcessor implements ITransformer<ClassNode> {
             }
         } catch (IOException e) {
             throw new RuntimeException("Failed to iterate Minecraft classes for ClassProcessor", e);
+        }
+
+        var modfiles = PreModLoader.getInstance().getModFiles();
+        for (var mf : modfiles) {
+            try {
+                mf.collectResources(file -> {
+                    if (file.endsWith(".class"))
+                        targets.add(Target.targetClass(file.substring(0, file.length() - 6).replace("/", ".")));
+                });
+            } catch (IOException e) {
+                throw new RuntimeException("Failed to iterate through classes of mod '%s' for ClassProcessor".formatted(mf.getPath()), e);
+            } catch (UnsupportedOperationException ignored) {
+            }
         }
 
         return targets;

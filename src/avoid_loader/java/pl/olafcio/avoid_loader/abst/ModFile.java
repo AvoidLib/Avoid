@@ -16,12 +16,12 @@ import java.net.MalformedURLException;
 import java.net.URISyntaxException;
 import java.net.URL;
 import java.net.URLClassLoader;
-import java.nio.file.Files;
-import java.nio.file.Path;
-import java.nio.file.StandardCopyOption;
+import java.nio.file.*;
+import java.nio.file.attribute.BasicFileAttributes;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Objects;
+import java.util.function.Consumer;
 import java.util.jar.JarFile;
 import java.util.zip.ZipEntry;
 import java.util.zip.ZipOutputStream;
@@ -253,6 +253,46 @@ public class ModFile implements IModFile {
 
                 if (ex.getSuppressed().length != 0)
                     throw ex;
+            }
+        }
+    }
+
+    @Override
+    public void collectResources(Consumer<String> collector) throws IOException, UnsupportedOperationException {
+        //= Dir
+        if (jar == null) {
+            Files.walkFileTree(this.path, new FileVisitor<>() {
+                @Override
+                public @NotNull FileVisitResult preVisitDirectory(Path dir, @NotNull BasicFileAttributes attrs) throws IOException {
+                    return FileVisitResult.CONTINUE;
+                }
+
+                @Override
+                public @NotNull FileVisitResult visitFile(Path file, @NotNull BasicFileAttributes attrs) throws IOException {
+                    collector.accept(ModFile.this.path.relativize(file).toString());
+                    return FileVisitResult.CONTINUE;
+                }
+
+                @Override
+                public @NotNull FileVisitResult visitFileFailed(Path file, @NotNull IOException exc) throws IOException {
+                    return FileVisitResult.CONTINUE;
+                }
+
+                @Override
+                public @NotNull FileVisitResult postVisitDirectory(Path dir, @Nullable IOException exc) throws IOException {
+                    return FileVisitResult.CONTINUE;
+                }
+            });
+        }
+
+        //= Jar
+        if (jar != null) {
+            var entries = jar.entries();
+
+            while (entries.hasMoreElements()) {
+                var entry = entries.nextElement();
+
+                collector.accept(entry.getName());
             }
         }
     }

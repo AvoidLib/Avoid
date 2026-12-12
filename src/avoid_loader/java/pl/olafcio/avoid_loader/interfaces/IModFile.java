@@ -10,6 +10,7 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.function.Consumer;
 import java.util.jar.JarFile;
 
 public interface IModFile {
@@ -43,6 +44,16 @@ public interface IModFile {
 
     @ApiStatus.Experimental
     void addResource(String path, byte[] data) throws IOException;
+
+    /**
+     * Prefer this over {@linkplain #getJar()}.{@linkplain JarFile#entries() entries()}.
+     * @param collector Takes a filename inside the mod. For example:<br/>&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&nbsp;&nbsp;{@code package-info.class}, {@code README.md}, {@code pl/olafcio/abc/ABCMod.class} etc.
+     * @since v2.3
+     */
+    @ApiStatus.Experimental
+    default void collectResources(Consumer<String> collector) throws IOException, UnsupportedOperationException {
+        throw new UnsupportedOperationException("[IModFile#collectResources] Not implemented on " + this);
+    }
 
     @NotNull
     default String hash() {
