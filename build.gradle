@@ -575,6 +575,16 @@ if (forge) {
     }
 }
 
+if (forge || neoforge) {
+    tasks.build.doFirst {
+        // Fixed AT check (boo broken builds!)
+        if (Files.getLastModifiedTime(rootProject.file("versions/fml-${minecraft_version}_compat/resources/META-INF/accesstransformer.cfg").toPath()).toMillis() < Files.getLastModifiedTime(rootProject.file("src/impl/resources/avoidlib.accesswidener").toPath()).toMillis()) {
+            println "\nYou haven't fixed the AT for FML ${minecraft_version}! Please do so ASAP!\n"
+            System.exit(0)
+        }
+    }
+}
+
 for (var n : builtinExtensions) {
     var task = tasks.register("jar_" + n, Jar) {
         archiveClassifier = n
