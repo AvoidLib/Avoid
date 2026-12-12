@@ -29,6 +29,7 @@ import pl.olafcio.avoid_impl.mods.loader.mod_method.LXKeyHandler;
 import pl.olafcio.avoid.net.block.Block;
 import pl.olafcio.avoid.net.block.Blocks;
 import pl.olafcio.avoid.net.id.Identification;
+import pl.olafcio.avoid_loader.AvoidLoader;
 import pl.olafcio.avoid_loader.AvoidModContainer;
 import pl.olafcio.avoid_loader.interfaces.IMod;
 
@@ -132,6 +133,8 @@ public final class ModLoad
             List<String> skipClasses = metadata.skipClasses();
 
             var classLoader = container.classLoader();
+            if (AvoidLoader.getSettings().wrapAfterInit)
+                classLoader = classLoader.wrap(this.getClass().getClassLoader());
 
             var simpleJSON = new JsonObject();
 
@@ -143,20 +146,23 @@ public final class ModLoad
 
             if (!mod.getModFile().isLowcode()) {
                 String klassName = metadata.mainClass();
+                Class<? extends AvoidMod> klass = null;
 
-                if (skipClasses.contains(klassName))
-                    Avoid.LOGGER.warn("Main class of mod cannot be skipped; loading anyways");
+                if (klassName != null) {
+                    if (skipClasses.contains(klassName))
+                        Avoid.LOGGER.warn("Main class of mod cannot be skipped; loading anyways");
 
-                Class<?> klassUnc = classLoader.loadClass(klassName);
+                    Class<?> klassUnc = classLoader.loadClass(klassName);
 
-                if (!AvoidMod.class.isAssignableFrom(klassUnc)) {
-                    Avoid.LOGGER.error("Main class of mod must extend AvoidMod: {}", mod.getModFile().getPath().toAbsolutePath());
-                    return;
-                }
+                    if (!AvoidMod.class.isAssignableFrom(klassUnc)) {
+                        Avoid.LOGGER.error("Main class of mod must extend AvoidMod: {}", mod.getModFile().getPath().toAbsolutePath());
+                        return;
+                    }
 
-                //noinspection unchecked
-                var klass = (Class<? extends AvoidMod>)
+                    //noinspection unchecked
+                    klass = (Class<? extends AvoidMod>)
                             klassUnc;
+                }
 
                 var meta = new AvoidModMeta(id, version, versionSystem,
                                             name, author, description,
@@ -170,21 +176,29 @@ public final class ModLoad
                 AvoidModLoader.metadatas.put(id, meta);
                 AvoidModLoader.files.put(meta, mod);
 
-                var constructor = klass.getDeclaredConstructor();
-                constructor.setAccessible(true);
+                AvoidMod instance;
 
-                var instance = constructor.newInstance();
+                if (klass != null) {
+                    var constructor = klass.getDeclaredConstructor();
+                    constructor.setAccessible(true);
 
-                var metaField = AvoidModBase.class.getDeclaredField("meta");
-                metaField.setAccessible(true);
-                metaField.set(instance, meta);
+                    instance = constructor.newInstance();
 
-                AvoidModLoader.instances.put(meta, instance);
-                instance.onLoad();
+                    var metaField = AvoidModBase.class.getDeclaredField("meta");
+                    metaField.setAccessible(true);
+                    metaField.set(instance, meta);
+
+                    AvoidModLoader.instances.put(meta, instance);
+                    instance.onLoad();
+                } else {
+                    instance = null;
+                }
 
                 Avoid.INSTANCE.Schedule(() -> {
-                    EventManager.fire(new ModEnablingEvent(meta));
-                    instance.onEnable();
+                    EventManager.fire(new ModEnablingEvent(meta, mod));
+
+                    if (instance != null)
+                        instance.onEnable();
                 });
 
                 EventManager.fire(new ModLoadedEvent(meta));

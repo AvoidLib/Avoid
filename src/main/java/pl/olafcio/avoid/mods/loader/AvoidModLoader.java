@@ -39,7 +39,14 @@ public final class AvoidModLoader {
 
     /**
      * Gets the main class instance of an Avoid addon, under the given ID.<br/>
-     * If no addon was found (or the addon wasn't loaded yet), {@code null} is returned.
+     * If any of the following cases are true:
+     * <ul>
+     *     <li>no addon was found;</li>
+     *     <li>the addon wasn't loaded yet;</li>
+     *     <li>the addon doesn't have a main class;</li>
+     * </ul>
+     * <p>
+     * then {@code null} is returned.
      */
     @UnknownNullability
     public static AvoidMod getLoadedAddonClass(AvoidModMeta meta) {

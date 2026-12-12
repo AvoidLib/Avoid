@@ -1,0 +1,22 @@
+package pl.olafcio.avoid_platform;
+
+import pl.olafcio.avoid_loader.interfaces.services.IModLoader;
+import pl.olafcio.avoid_loader.interfaces.IMod;
+import pl.olafcio.avoid_loader.interfaces.IModFile;
+import pl.olafcio.avoid_loader.AvoidLoader;
+
+import java.util.Collection;
+import java.util.List;
+
+public final class ForgeSettingsCustomizer implements IModLoader {
+    @Override
+    public void load() {
+        AvoidLoader.getSettings().wrapAfterInit = true;
+    }
+
+    @Override
+    public Collection<IMod> process(IModFile modFile) {
+        // no-op
+        return List.of();
+    }
+}

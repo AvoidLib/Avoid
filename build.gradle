@@ -144,11 +144,33 @@ void shadows(@DelegatesTo(ShadowJar.class) Closure closure) {
         tasks.loader_jar.configure(closure)
 }
 
+record BuiltinExtension(String name, String location, String classifier) {
+    BuiltinExtension(Map args, String name) {
+        this(name, (String) args.getOrDefault("location", "extensions/" + name), (String) args.getOrDefault("classifier", name))
+    }
+
+    BuiltinExtension(String name) {
+        this(name, location: "extensions/" + name)
+    }
+}
+
 def builtinExtensions = [
-        "avoid_mod_yaml",
-        "avoid_mc_environment",
-        "avoid_loading_state"
+        new BuiltinExtension("avoid_mod_yaml"),
+        new BuiltinExtension("avoid_mc_environment"),
+        new BuiltinExtension("avoid_loading_state")
 ]
+
+if (forge) {
+    builtinExtensions.add(new BuiltinExtension("forge_addon", location: "main_loader/forge_addon", classifier: "forge-support"))
+} else if (neoforge) {
+    builtinExtensions.add(new BuiltinExtension("neoforge_addon", location: "main_loader/neoforge_addon", classifier: "neoforge-support"))
+} else if (paper) {
+    builtinExtensions.add(new BuiltinExtension("paper_addon", location: "main_loader/paper_addon", classifier: "paper-support"))
+} else if (fabric) {
+    builtinExtensions.add(new BuiltinExtension("fabric_addon", location: "main_loader/fabric_addon", classifier: "fabric-support"))
+} else if (sponge) {
+    builtinExtensions.add(new BuiltinExtension("sponge_addon", location: "main_loader/sponge_addon", classifier: "sponge-support"))
+}
 
 sourceSets {
     avoid_loader {
@@ -198,15 +220,15 @@ sourceSets {
     }
 
     for (var n : builtinExtensions) {
-        create(n) {
+        create(n.name()) {
             compileClasspath += main.compileClasspath
             compileClasspath += main.output
 
-            java      { srcDirs = ["src/extensions/${n}/java"]      }
-            resources { srcDirs = ["src/extensions/${n}/resources"] }
+            java      { srcDirs = ["src/${n.location()}/java"]      }
+            resources { srcDirs = ["src/${n.location()}/resources"] }
         }
 
-        main.runtimeClasspath += named(n).get().output
+        main.runtimeClasspath += named(n.name()).get().output
     }
 
     test {
@@ -250,8 +272,8 @@ loom {
         }
 
         for (var n : builtinExtensions)
-            create(n) {
-                sourceSet sourceSets.named(n).get()
+            create(n.name()) {
+                sourceSet sourceSets.named(n.name()).get()
             }
     }
 }
@@ -586,12 +608,12 @@ if (forge || neoforge) {
 }
 
 for (var n : builtinExtensions) {
-    var task = tasks.register("jar_" + n, Jar) {
-        archiveClassifier = n
+    var task = tasks.register("jar_" + n.name(), Jar) {
+        archiveClassifier = n.classifier()
         archiveVersion = ''
         archiveBaseName = ''
 
-        from(sourceSets.named(n).get().output)
+        from(sourceSets.named(n.name()).get().output)
     }
 
     userJar {
@@ -626,7 +648,7 @@ var cajTask = tasks.register("createAvoidJSON") {
                 "description": "Core of Avoid Framework",
 
                 // Misc
-                "jars": builtinExtensions.collect { tasks.named("jar_" + it).get().archiveFile.get().asFile.toPath().fileName.toString() }
+                "jars": builtinExtensions.collect { tasks.named("jar_" + it.name()).get().archiveFile.get().asFile.toPath().fileName.toString() }
                                          .toList()
         ]))
     }
