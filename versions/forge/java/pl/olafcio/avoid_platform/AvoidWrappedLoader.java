@@ -123,4 +123,10 @@ public final class AvoidWrappedLoader {
                         : RunningEnv.SERVER;
         }
     }
+
+    /**
+     * Returns the running Minecraft version.
+     */    public static String getMinecraftVersion() {
+        return EarlyMinecraft.getVersion();
+    }
 }
