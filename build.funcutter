@@ -161,3 +161,11 @@ minecraft_version_list=["26.4"]
 loader_version=0.19.3
 loom_version=1.19-SNAPSHOT
 publish=1
+
+# 26.4.1
+; 26.4
+minecraft_version=26.4.1-rc-2
+minecraft_version_range=26.4.1-rc.2
+minecraft_version_list=["26.4.1-rc-2"]
+loader_version=0.20.1
+loom_version=1.19-SNAPSHOT
