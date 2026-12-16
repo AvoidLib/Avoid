@@ -131,7 +131,9 @@ class SpecFiles implements ITransformer {
 
                             for (var line : contentLines) {
                                 if (line.startsWith("import ")) {
-                                    var pkg = line.substring(7, line.length() - 2)
+                                    var pkg = line.substring(7, line.length() - 1)
+                                    if (pkg.endsWith(";"))
+                                        pkg = pkg.substring(0, pkg.length() - 1)
 
                                     if (imports.contains(pkg)) {
                                         packaged[pkg.substring(pkg.lastIndexOf("\\.") + 1)] = pkg
