@@ -49,7 +49,11 @@ public final class Blocks {
      * Creates a default instance of the given block ID.
      */
     public static BlockData create(Identification id) {
-        return BlockDataNative.convertFrom(BuiltInRegistries.BLOCK.getValue(IdentificationNative.convert(id)).defaultBlockState());
+        return BlockDataNative.convertFrom(get(id).defaultBlockState());
+    }
+
+    public static Block get(Identification id) {
+        return BuiltInRegistries.BLOCK.getValue(IdentificationNative.convert(id));
     }
 
     public static void register(Identification blockID, Supplier<? extends pl.olafcio.avoid.net.block.Block> constructor, AnnotatedElement config) {

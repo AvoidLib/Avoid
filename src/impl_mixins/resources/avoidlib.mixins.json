@@ -53,6 +53,7 @@
   ],
   "client": [
     "AbstractClientPlayerMixin",
+    "BlockColorsMixin",
     "BlockOutlineRenderStateMixin",
     "BlocksMixin",
     "BuiltInPackSourceMixin",
