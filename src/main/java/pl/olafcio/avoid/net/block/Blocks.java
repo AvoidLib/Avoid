@@ -2,6 +2,7 @@ package pl.olafcio.avoid.net.block;
 
 import net.minecraft.world.level.block.Block;
 import org.jetbrains.annotations.ApiStatus;
+import pl.olafcio.avoid.annotations.refactor.NeverRemoval;
 import pl.olafcio.avoid_impl.mods.loader.AvoidPackageOnly;
 import pl.olafcio.avoid.net.id.Identification;
 import pl.olafcio.avoid.net.world.block_data.BlockData;
@@ -15,7 +16,7 @@ import java.util.function.Supplier;
  * To create an instance of a blockstate, see {@link #create(Identification) create([Identification] id)}.<br/>
  * To register a new block type, see: {@link #register(Identification, Supplier) register([Identification] id, [Supplier<? extends Block>] constructor)}
  */
-@ApiStatus.Experimental
+@NeverRemoval
 public final class Blocks {
     @ApiStatus.Internal
     private Blocks() {}
