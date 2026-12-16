@@ -46,7 +46,7 @@ jobs:
       uses: actions/upload-artifact@v4
       with:
         name: ${{ env.jarPath }}.jar
-        path: build/libs/${{ env.jarPath }}.jar
+        path: build/libs/${{ env.jarPath }}-all.jar
         if-no-files-found: error
         retention-days: 5
 

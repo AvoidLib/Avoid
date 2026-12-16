@@ -18,8 +18,8 @@ func main() {
     }
 
     for _, name := range names {
-        if !strings.Contains(name, "-sources") {
-            fmt.Print(name[:len(name) - 4])
+        if !strings.Contains(name, "-sources") && strings.Contains(name, "-all") {
+            fmt.Print(name[:len(name) - 8])
             return
         }
     }
