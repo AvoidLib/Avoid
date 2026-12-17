@@ -33,7 +33,20 @@ public final class DebugHUD {
     }
 
     /**
-     * Registers a panel for the debug HUD.
+     * Registers a category for debug HUD customization <i>(F3+F6)</i>.
+     * @param id A unique ID. If a category under the same ID was already registered, it is overwritten.
+     * @param category The category to add.
+     * @see DebugCategory
+     */
+    public static void addCategory(Identification id, DebugCategory category) {
+        if (AvoidWrappedLoader.getRunningEnvironment() != RunningEnv.CLIENT)
+            return;
+
+        pl.olafcio.avoid_impl.net.debug_f3.DebugHUD.addCategory(id, category);
+    }
+
+    /**
+     * Returns an array of panels for the debug HUD.
      * <br/><br/>
      * If invoked from the server, {@link ImproperEnvironment} is thrown.
      * @see Panel
@@ -45,5 +58,20 @@ public final class DebugHUD {
             throw new ImproperEnvironment("[DebugHUD#getPanels] This cannot be done from the server");
 
         return pl.olafcio.avoid_impl.net.debug_f3.DebugHUD.getPanels();
+    }
+
+    /**
+     * Returns an array of categories for the debug HUD.
+     * <br/><br/>
+     * If invoked from the server, {@link ImproperEnvironment} is thrown.
+     * @see DebugCategory
+     */
+    public static DebugCategory[] getCategories()
+            throws ImproperEnvironment
+    {
+        if (AvoidWrappedLoader.getRunningEnvironment() != RunningEnv.CLIENT)
+            throw new ImproperEnvironment("[DebugHUD#getCategories] This cannot be done from the server");
+
+        return pl.olafcio.avoid_impl.net.debug_f3.DebugHUD.getCategories();
     }
 }

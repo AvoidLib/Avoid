@@ -1,7 +1,9 @@
 package pl.olafcio.avoid.net.debug_f3.panel;
 
 import org.jetbrains.annotations.ApiStatus;
+import pl.olafcio.avoid.net.debug_f3.DebugCategory;
 import pl.olafcio.avoid.net.debug_f3.DebugHUD;
+import pl.olafcio.avoid.net.id.Identification;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -18,6 +20,7 @@ public final class Panel {
     private final int color;
     private final List<ElementGroup> groups;
     private final Side side;
+    private final Identification category;
 
     /**
      * Constructs a panel for the Debug HUD (F3).
@@ -26,12 +29,14 @@ public final class Panel {
      * @param title The panel title. <b>Only shown in MC >=26.4.</b>
      * @param color The panel accent color. <b>Only shown in MC >=26.4.</b>
      * @param side The panel self-alignment ({@linkplain Side#LEFT left} / {@linkplain Side#RIGHT right}).
+     * @param category The ID of a {@link DebugCategory}.
      * @param groups The panel elements.
      */
-    public Panel(String title, int color, Side side, ElementGroup... groups) {
+    public Panel(String title, int color, Side side, Identification category, ElementGroup... groups) {
         this.title = title;
         this.color = color;
         this.side = side;
+        this.category = category;
         this.groups = new ArrayList<>(List.of(groups));
     }
 
@@ -47,6 +52,10 @@ public final class Panel {
         return groups;
     }
 
+    public Identification category() {
+        return category;
+    }
+
     public Side side() {
         return side;
     }
@@ -57,6 +66,7 @@ public final class Panel {
                 "title=" + title + ", " +
                 "color=" + color + ", " +
                 "align=" + side + ", " +
+                "category=" + category + ", " +
                 "groups=" + groups + ']';
     }
 
