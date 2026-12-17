@@ -25,7 +25,9 @@ public final class DebugHUD {
      * @param panel The panel to add.
      * @see Panel
      */
-    public static void addPanel(Identification id, Panel panel) {
+    public static void addPanel(Identification id, Panel panel)
+           throws ProfileNotFoundException
+    {
         if (AvoidWrappedLoader.getRunningEnvironment() != RunningEnv.CLIENT)
             return;
 

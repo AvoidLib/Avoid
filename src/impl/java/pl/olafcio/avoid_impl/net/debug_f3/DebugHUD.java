@@ -2,7 +2,11 @@ package pl.olafcio.avoid_impl.net.debug_f3;
 
 import net.minecraft.client.gui.components.debug.DebugEntryCategory;
 import net.minecraft.client.gui.components.debug.DebugScreenEntries;
+import net.minecraft.client.gui.components.debug.DebugScreenEntryStatus;
+import net.minecraft.client.gui.components.debug.DebugScreenProfile;
 import pl.olafcio.avoid.net.debug_f3.DebugCategory;
+import pl.olafcio.avoid.net.debug_f3.ProfileNotFoundException;
+import pl.olafcio.avoid.net.debug_f3.annotations.InProfile;
 import pl.olafcio.avoid.net.debug_f3.panel.Panel;
 import pl.olafcio.avoid.net.id.Identification;
 import pl.olafcio.avoid_impl.net.chat.converter.COFromNative;
@@ -32,10 +36,36 @@ public final class DebugHUD {
         map.put(id, panel);
 
         var idnt = IdentificationNative.convert(id);
+        var profiles = DebugScreenProfile.values();  // Can't put into a constant, because god knows what mixins are on it
+                                                     // Storing in a variable because Enum#values() clones on call
 
         for (var group : panel.groups()) {
             DebugScreenEntries.register(idnt, new AvoidDebugScreenEntry(idnt, group, panel));
+
+            var inProfiles = group.getClass().getDeclaredAnnotationsByType(InProfile.class);
+            for (var inProfile : inProfiles) {
+                var prof = findProfile(profiles, inProfile.value());
+                if (prof == null) {
+                    if (inProfile.fail())
+                        throw new ProfileNotFoundException("Debug profile under the name '%s' was not found".formatted(inProfile.value()));
+
+                    continue;
+                }
+
+                DebugScreenEntries.PROFILES.get(prof).put(idnt, inProfile.status().equals("always_on") ? DebugScreenEntryStatus.ALWAYS_ON :
+                                                                                                         DebugScreenEntryStatus.IN_OVERLAY);
+            }
         }
+    }
+
+    private static DebugScreenProfile findProfile(DebugScreenProfile[] profiles, String profile) {
+        for (var prof : profiles) {
+            if (prof.getSerializedName().equals(profile)) {
+                return prof;
+            }
+        }
+
+        return null;
     }
 
     public static Panel[] getPanels() {
