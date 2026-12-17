@@ -57,6 +57,14 @@ public record Identification(String namespace, String path) {
         return 31 * this.namespace.hashCode() + this.path.hashCode();
     }
 
+    @Override
+    public boolean equals(Object obj) {
+        if (!(obj instanceof Identification id))
+            return false;
+
+        return id.namespace.equals(namespace) && id.path.equals(path);
+    }
+
     @ApiStatus.Experimental
     public boolean is(String id) {
         return Identification.of(id).equals(this);
