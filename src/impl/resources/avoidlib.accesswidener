@@ -26,6 +26,7 @@ accessible method net/minecraft/world/item/context/UseOnContext <init> (Lnet/min
 extendable class net/minecraft/advancements/Advancement
 transitive-inject-interface net/minecraft/server/permissions/PermissionSet pl/olafcio/avoid_impl/mixininterface/IPermissionSet
 extendable class net/minecraft/server/permissions/Permission$Atom
+accessible method net/minecraft/client/gui/components/debug/DebugScreenEntries register (Lnet/minecraft/resources/Identifier;Lnet/minecraft/client/gui/components/debug/DebugScreenEntry;)Lnet/minecraft/resources/Identifier;
 
 # Options
 transitive-accessible field net/minecraft/client/OptionInstance initialValue Ljava/lang/Object;
