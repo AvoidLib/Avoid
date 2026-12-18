@@ -1,6 +1,7 @@
 package pl.olafcio.avoid.net.debug_f3.panel;
 
 import org.jetbrains.annotations.ApiStatus;
+import pl.olafcio.avoid.net.id.Identification;
 
 /**
  * A group of elements.
@@ -23,6 +24,16 @@ import org.jetbrains.annotations.ApiStatus;
  */
 @ApiStatus.Experimental
 public abstract class ElementGroup {
+    private final Identification id;
+
+    protected ElementGroup(Identification id) {
+        this.id = id;
+    }
+
+    public final Identification id() {
+        return id;
+    }
+
     /**
      * Returns the elements to render.
      * <br/><br/>

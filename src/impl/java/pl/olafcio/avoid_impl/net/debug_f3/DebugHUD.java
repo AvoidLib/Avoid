@@ -35,12 +35,14 @@ public final class DebugHUD {
     public static void addPanel(Identification id, Panel panel) {
         map.put(id, panel);
 
-        var idnt = IdentificationNative.convert(id);
+        var panelIdnt = IdentificationNative.convert(id);
         var profiles = DebugScreenProfile.values();  // Can't put into a constant, because god knows what mixins are on it
                                                      // Storing in a variable because Enum#values() clones on call
 
         for (var group : panel.groups()) {
-            DebugScreenEntries.register(idnt, new AvoidDebugScreenEntry(idnt, group, panel));
+            var idnt = IdentificationNative.convert(group.id());
+
+            DebugScreenEntries.register(idnt, new AvoidDebugScreenEntry(panelIdnt, group, panel));
 
             var inProfiles = group.getClass().getDeclaredAnnotationsByType(InProfile.class);
             for (var inProfile : inProfiles) {
