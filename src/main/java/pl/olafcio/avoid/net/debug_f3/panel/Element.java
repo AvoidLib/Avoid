@@ -12,7 +12,7 @@ import pl.olafcio.avoid.net.chat.component.Components;
  */
 @ApiStatus.Experimental
 @NullMarked
-public final class Element {
+public class Element {
     private       BaseComponent<?> text;
     private final Align align;
 
@@ -37,12 +37,12 @@ public final class Element {
         this.text = text;
     }
 
-    public Align getAlign() {
+    public final Align getAlign() {
         return align;
     }
 
     @Override
-    public String toString() {
+    public final String toString() {
         return "Element[" +
                 "text=" + text + ", " +
                 "align=" + align + ']';
