@@ -1,0 +1,6 @@
+import java.util.List;
+
+{
+    entrypoint.register(entry.getKey(), entry.getValue());
+    entrypoint.register(List.of(entry.getKey()), entry.getValue());
+}
