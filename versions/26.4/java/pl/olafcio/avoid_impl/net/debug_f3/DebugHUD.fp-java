@@ -1,0 +1,26 @@
+import net.minecraft.client.core.registries.BuiltInClientRegistries;
+import net.minecraft.client.core.registries.ClientRegistries;
+import net.minecraft.client.gui.components.debug.*;
+import net.minecraft.core.Registry;
+import net.minecraft.resources.ResourceKey;
+
+{
+    var idnt = IdentificationNative.convert(group.id());
+    var idnt = ResourceKey.create(ClientRegistries.DEBUG_SCREEN_ENTRY, IdentificationNative.convert(group.id()));
+}
+
+{
+    DebugScreenEntries.register(idnt, new AvoidDebugScreenEntry(panelIdnt, group, panel));
+    Registry.register(BuiltInClientRegistries.DEBUG_SCREEN_ENTRY, idnt, new AvoidDebugScreenEntry(dbg, group, panel));
+}
+
+{
+    var panelIdnt = IdentificationNative.convert(id);
+
+    var dbg = DebugGroup.Builder.titled(panel.title())
+                                .withAccentColor(panel.color())
+                                .withPreferredColumn(panel.side() == Panel.Side.LEFT
+                                                            ? DebugColumn.Side.LEFT
+                                                            : DebugColumn.Side.RIGHT)
+                                .build();
+}
