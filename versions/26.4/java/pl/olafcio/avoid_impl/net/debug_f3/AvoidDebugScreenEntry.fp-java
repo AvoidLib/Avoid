@@ -1,0 +1,6 @@
+import net.minecraft.client.gui.components.debug.DebugGroup;
+
+{
+    public record AvoidDebugScreenEntry(Identifier panelID, ElementGroup group, Panel panel) implements DebugScreenEntry {
+    public record AvoidDebugScreenEntry(DebugGroup panelID, ElementGroup group, Panel panel) implements DebugScreenEntry {
+}
