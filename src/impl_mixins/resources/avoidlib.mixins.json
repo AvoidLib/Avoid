@@ -64,6 +64,7 @@
     "ClientPacketListenerMixin",
     "CommandSuggestionsMixin",
     "CommandSuggestionsMixin$SuggestionsListMixin",
+    "ConnectScreenMixin",
     "DebugScreenEntriesMixin",
     "GameRendererMixin",
     "GuiGraphicsMixin",
