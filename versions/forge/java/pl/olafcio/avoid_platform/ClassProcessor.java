@@ -5,6 +5,7 @@ import cpw.mods.modlauncher.api.*;
 import org.jetbrains.annotations.NotNull;
 import org.objectweb.asm.tree.ClassNode;
 import pl.olafcio.avoid_loader.PreModLoader;
+import pl.olafcio.avoid_loader.subloaders.SpecificTransformer;
 import pl.olafcio.avoid_platform.*;
 
 import java.io.IOException;
@@ -33,33 +34,64 @@ public class ClassProcessor implements ITransformer<ClassNode> {
 
     @Override
     public Set<Target> targets() {
-        var minecraft_jar = FMLLoader.getLoadingModList().getModFileById("minecraft").getFile().getFilePath().toFile();
+        PMLImpl.late = true;
+
         var targets = new HashSet<Target>();
 
-        try (var zip = new ZipFile(minecraft_jar)) {
-            var entries = zip.entries();
+        var lookThroughMC = false;
+        var lookThroughMods = false;
 
-            while (entries.hasMoreElements()) {
-                var entry = entries.nextElement();
+        for (var transformer : PMLImpl.latetransformers) {
+            if (transformer.getClass().getAnnotation(TransformsMinecraft.class)) {
+                lookThroughMC = true;
 
-                if (entry.getName().endsWith(".class")) {
-                    targets.add(Target.targetClass(entry.getName().substring(0, entry.getName().length() - 6).replace("/", ".")));
+                if (transformer.getClass().getAnnotation(TransformsMods.class)) {
+                    lookThroughMods = true;
+                    break;
                 }
+            } else if (transformer.getClass().getAnnotation(TransformsMods.class)) {
+                lookThroughMods = true;
+            } else if (transformer instanceof SpecificTransformer spec) {
+                for (var kln : spec.classesToTransform())
+                    targets.add(Target.targetClass(kln));
+            } else {
+                lookThroughMC = true;
+                lookThroughMods = true;
+
+                break;
             }
-        } catch (IOException e) {
-            throw new RuntimeException("Failed to iterate Minecraft classes for ClassProcessor", e);
         }
 
-        var modfiles = PreModLoader.getInstance().getModFiles();
-        for (var mf : modfiles) {
-            try {
-                mf.collectResources(file -> {
-                    if (file.endsWith(".class"))
-                        targets.add(Target.targetClass(file.substring(0, file.length() - 6).replace("/", ".")));
-                });
+        if (lookThroughMC) {
+            var minecraft_jar = FMLLoader.getLoadingModList().getModFileById("minecraft").getFile().getFilePath().toFile();
+
+            try (var zip = new ZipFile(minecraft_jar)) {
+                var entries = zip.entries();
+
+                while (entries.hasMoreElements()) {
+                    var entry = entries.nextElement();
+
+                    if (entry.getName().endsWith(".class")) {
+                        targets.add(Target.targetClass(entry.getName().substring(0, entry.getName().length() - 6).replace("/", ".")));
+                    }
+                }
             } catch (IOException e) {
-                throw new RuntimeException("Failed to iterate through classes of mod '%s' for ClassProcessor".formatted(mf.getPath()), e);
-            } catch (UnsupportedOperationException ignored) {
+                throw new RuntimeException("Failed to iterate Minecraft classes for ClassProcessor", e);
+            }
+        }
+
+        if (lookThroughMods) {
+            var modfiles = PreModLoader.getInstance().getModFiles();
+            for (var mf : modfiles) {
+                try {
+                    mf.collectResources(file -> {
+                        if (file.endsWith(".class"))
+                            targets.add(Target.targetClass(file.substring(0, file.length() - 6).replace("/", ".")));
+                    });
+                } catch (IOException e) {
+                    throw new RuntimeException("Failed to iterate through classes of mod '%s' for ClassProcessor".formatted(mf.getPath()), e);
+                } catch (UnsupportedOperationException ignored) {
+                }
             }
         }
 

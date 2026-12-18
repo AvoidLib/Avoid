@@ -185,9 +185,26 @@ public final class PreModLoader {
 
     /**
      * Adds a class transformer.
+     * <br/><br/>
+     * Please note that if you're using this late (after pre-mod-loading),
+     * you should use {@link #noteLateTransformer} <b><u>during</u> pre-mod-loading</b>
+     * to make the modloader ready for this transformer.
      */
     public static void addTransformer(ITransformer transformer) {
         PMLImpl.addTransformer(transformer);
+    }
+
+    /**
+     * <p>Notes a class transformer as possible to be added in the future.
+     * <p><hr/><p>
+     * This has been introduced to optimize the transformation system.
+     * <br/><br/>
+     * Although you might not have to do this (depending on your platform),<br/>
+     * you still should if you're registering a transformer late (after pre-mod-loading).
+     * @since v2.3
+     */
+    public static void noteLateTransformer(ITransformer transformer) {
+        PMLImpl.noteLateTransformer(transformer);
     }
 
     /**

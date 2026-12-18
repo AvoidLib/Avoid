@@ -138,4 +138,8 @@ public final class PMLImpl {
             throw new RuntimeException("Failed to add transformer to PreModLoader  /IllegalAccessException", e);
         }
     }
+
+    public static void noteLateTransformer(ITransformer transformer) {
+        // no-op
+    }
 }
