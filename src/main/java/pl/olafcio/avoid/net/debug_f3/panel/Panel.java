@@ -15,7 +15,7 @@ import java.util.List;
  */
 @SuppressWarnings("ClassCanBeRecord")
 @ApiStatus.Experimental
-public final class Panel {
+public class Panel {
     private final String title;
     private final int color;
     private final List<ElementGroup> groups;
@@ -40,28 +40,28 @@ public final class Panel {
         this.groups = new ArrayList<>(List.of(groups));
     }
 
-    public String title() {
+    public final String title() {
         return title;
     }
 
-    public int color() {
+    public final int color() {
         return color;
     }
 
-    public List<ElementGroup> groups() {
+    public final List<ElementGroup> groups() {
         return groups;
     }
 
-    public Identification category() {
+    public final Identification category() {
         return category;
     }
 
-    public Side side() {
+    public final Side side() {
         return side;
     }
 
     @Override
-    public String toString() {
+    public final String toString() {
         return "Panel[" +
                 "title=" + title + ", " +
                 "color=" + color + ", " +
