@@ -37,6 +37,7 @@
     "ServerLevelMixin",
     "ServerPlayerMixin",
     "SmithingMenuMixin",
+    "StructureMixin",
     "SynchedEntityDataBuilderMixin",
     "SynchedEntityDataItemMixin",
     "SynchedEntityDataMixin",
