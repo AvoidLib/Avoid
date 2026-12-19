@@ -13,14 +13,14 @@ If you want to do it in private, make a ticket. Those can only be seen by me and
 ### Using Google Translate
 Always choose the classic translation method!
 
-![img.png](./docs/gtranslate.png)
+![img.png](https://raw.githubusercontent.com/AvoidLib/Avoid/main/docs/gtranslate.png)
 
 This removes the stupid AI.
 
 ---
 
 Finally, when you're ready to make the issue.<br/>
-Go to the [Issues](https://github.com/AvoidLib/Avoid/issues) tab, click `New issue`, and select your issue type.
+Go to [Community-Issues](https://github.com/AvoidLib/Community-Issues/issues), click `New issue`, and select your issue type.
 
 ## Making... pull..... requests......
 Don't.
