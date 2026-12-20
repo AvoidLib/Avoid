@@ -26,4 +26,8 @@ public final class PMLImpl {
     public static void addTransformer(ITransformer transformer) {
         throw new RuntimeException("[PreModLoader#addTransformer] Not implemented on Sponge");
     }
+
+    public static void noteLateTransformer(ITransformer transformer) {
+        throw new RuntimeException("[PreModLoader#noteLateTransformer] Not implemented on Sponge");
+    }
 }

@@ -35,4 +35,8 @@ public final class PMLImpl {
     public static void addTransformer(ITransformer transformer) {
         transformers.add(transformer);
     }
+
+    public static void noteLateTransformer(ITransformer transformer) {
+        //no-op
+    }
 }
