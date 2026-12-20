@@ -15,10 +15,10 @@ public class AvoidLibClient {
     @ApiStatus.Internal
     public static Minecraft mc;
 
-//    private static final ReflectStorm.Field KeyMapping_map
-//                       = ReflectStorm.builder()
-//                                     .klass(KeyMapping.class)
-//                                     .field("MAP", KeyMappingLookup.class);
+    private static final ReflectStorm.Field KeyMapping_map
+                       = ReflectStorm.builder()
+                                     .klass(KeyMapping.class)
+                                     .field("MAP", KeyMappingLookup.class);
 
     private static final ReflectStorm.Field KeyMappingLookup_map
                        = ReflectStorm.builder()
@@ -27,11 +27,12 @@ public class AvoidLibClient {
 
     public static void onInitializeClient() {
         var all = new HashMap<>(KeyMapping.ALL);
-        var map = new HashMap<>((Map<?, ?>) KeyMappingLookup_map.get(null));
+        var lookup = KeyMapping_map.get(null);
+        var map = new EnumMap((Map<?, ?>) KeyMappingLookup_map.get(lookup));
 
         Options.clinit();
 
         KeyMapping.ALL = all;
-        KeyMappingLookup_map.set(null, map);
+        KeyMappingLookup_map.set(lookup, map);
     }
 }
