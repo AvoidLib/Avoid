@@ -1,0 +1,6 @@
+import net.minecraft.world.level.biome.Climate;
+
+{
+    ChunkGenerator chunkGenerator, BiomeSource biomeSource, RandomState randomState,
+    ChunkGenerator chunkGenerator, BiomeSource biomeSource, Climate.Sampler climateSampler, RandomState randomState,
+}
