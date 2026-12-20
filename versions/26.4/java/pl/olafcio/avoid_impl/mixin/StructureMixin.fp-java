@@ -1,0 +1,16 @@
+import net.minecraft.core.HolderGetter;
+
+{
+    RegistryAccess registryAccess
+    HolderGetter.Provider registryAccess
+}
+
+{
+    ChunkPos chunkPos, int i,
+    ChunkPos chunkPos,
+}
+
+{
+    cir.setReturnValue(StructureStart.INVALID_START);
+    cir.setReturnValue(null);
+}
