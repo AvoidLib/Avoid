@@ -1,0 +1,39 @@
+{
+    net.minecraft.world.entity.player.PlayerSkin
+    net.minecraft.client.resources.PlayerSkin
+}
+
+{
+    convertTexture(skin.
+    null,//
+}
+
+{
+    private static PlayerTexture convertTexture(ClientAsset.Texture texture) {
+    /*private static PlayerTexture convertTexture(ClientAsset.Texture texture) {
+}
+
+{
+    private static Map<Identification, byte[]> convertCookies(Map<Identifier, byte[]> cookies) {
+    */private static Map<Identification, byte[]> convertCookies(Map<net.minecraft.resources.ResourceLocation, byte[]> cookies) {
+}
+
+{
+    PlayerModelType.
+    net.minecraft.client.resources.PlayerSkin.Model.
+}
+
+{
+    import net.minecraft.world.entity.player.PlayerModelType;
+    //import net.minecraft.world.entity.player.PlayerModelType;
+}
+
+{
+    getSeenPlayers(transferState.seenPlayers())
+    Map.of()
+}
+
+{
+    transferState.seenInsecureChatWarning()
+    false
+}

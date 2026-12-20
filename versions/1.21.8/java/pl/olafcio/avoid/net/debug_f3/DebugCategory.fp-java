@@ -1,0 +1,4 @@
+{
+    import net.minecraft.client.gui.components.debug.DebugEntryCategory;
+    //import net.minecraft.client.gui.components.debug.DebugEntryCategory;
+}
