@@ -7,6 +7,7 @@ import pl.olafcio.avoid.platform.AvoidWrappedLoader;
 import pl.olafcio.avoid_loader.subloaders.ITransformer;
 import pl.olafcio.avoid_loader.subloaders.annotations.TransformsMods;
 
+import java.util.ArrayList;
 import java.util.List;
 
 @TransformsMods
@@ -28,27 +29,27 @@ class MCEnvironmentTransformer implements ITransformer {
 
         var b = new boolean[]{false};
 
-        node.methods = node.methods.stream()
-                                   .filter(m -> {
-                                        if (isMismatch(m.invisibleAnnotations)) {
-                                            b[0] = true;
-                                            return false;
-                                        } else {
-                                            return true;
-                                        }
-                                   })
-                                   .toList();
+        node.methods = new ArrayList<>(node.methods.stream()
+                                                   .filter(m -> {
+                                                        if (isMismatch(m.invisibleAnnotations)) {
+                                                            b[0] = true;
+                                                            return false;
+                                                        } else {
+                                                            return true;
+                                                        }
+                                                   })
+                                                   .toList());
 
-        node.fields = node.fields.stream()
-                                 .filter(m -> {
-                                      if (isMismatch(m.invisibleAnnotations)) {
-                                          b[0] = true;
-                                          return false;
-                                      } else {
-                                          return true;
-                                      }
-                                 })
-                                 .toList();
+        node.fields = new ArrayList<>(node.fields.stream()
+                                                 .filter(m -> {
+                                                      if (isMismatch(m.invisibleAnnotations)) {
+                                                          b[0] = true;
+                                                          return false;
+                                                      } else {
+                                                          return true;
+                                                      }
+                                                 })
+                                                 .toList());
 
         return b[0];
     }
