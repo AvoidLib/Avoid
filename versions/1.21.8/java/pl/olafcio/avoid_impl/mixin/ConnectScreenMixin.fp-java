@@ -14,7 +14,7 @@
 }
 
 {
-    private static Map<Identification, byte[]> convertCookies(Map<Identifier, byte[]> cookies) {
+    private static Map<Identification, byte[]> convertCookies(Map<net.minecraft.resources.ResourceLocation, byte[]> cookies) {
     */private static Map<Identification, byte[]> convertCookies(Map<net.minecraft.resources.ResourceLocation, byte[]> cookies) {
 }
 
