@@ -1,3 +1,3 @@
 this['mixins'].append("BlockSoundSetsMixin")
-this['mixins'].append("FogRendererMixin")
-this['mixins'].append("GuiPipelineMixin")
+this['client'].append("FogRendererMixin")
+this['client'].append("GuiPipelineMixin")
