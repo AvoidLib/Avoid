@@ -43,14 +43,14 @@ public class ClassProcessor implements ITransformer<ClassNode> {
         var lookThroughMods = false;
 
         for (var transformer : PMLImpl.latetransformers) {
-            if (transformer.getClass().getAnnotation(TransformsMinecraft.class)) {
+            if (transformer.getClass().getAnnotation(TransformsMinecraft.class) != null) {
                 lookThroughMC = true;
 
-                if (transformer.getClass().getAnnotation(TransformsMods.class) || transformer.getClass().getAnnotation(TransformsAllMods.class)) {
+                if (transformer.getClass().getAnnotation(TransformsMods.class) != null || transformer.getClass().getAnnotation(TransformsAllMods.class) != null) {
                     lookThroughMods = true;
                     break;
                 }
-            } else if (transformer.getClass().getAnnotation(TransformsMods.class) || transformer.getClass().getAnnotation(TransformsAllMods.class)) {
+            } else if (transformer.getClass().getAnnotation(TransformsMods.class) != null || transformer.getClass().getAnnotation(TransformsAllMods.class) != null) {
                 lookThroughMods = true;
             } else if (transformer instanceof SpecificTransformer spec) {
                 for (var kln : spec.classesToTransform())

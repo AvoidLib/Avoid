@@ -12,7 +12,7 @@ public abstract class SpecificTransformer implements ITransformer {
     /**
      * Returns a list of classnames to transform.
      */
-    protected abstract String[] classesToTransform();
+    public abstract String[] classesToTransform();
 
     private final String[] transforms = classesToTransform();
              { Arrays.sort(transforms); }

@@ -27,7 +27,7 @@ public class AvoidLibClient {
 
     public static void onInitializeClient() {
         var all = new HashMap<>(KeyMapping.ALL);
-        var map = new HashMap<>((Map<?, ?>) KeyMappingLookup_map.get(null));
+        var map = new EnumMap((Map<?, ?>) KeyMappingLookup_map.get(null));
 
         Options.clinit();
 
