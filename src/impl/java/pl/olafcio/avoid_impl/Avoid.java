@@ -8,7 +8,6 @@ import pl.olafcio.avoid.mods.events_loader.AllModsLoadingEvent;
 import pl.olafcio.avoid.platform.mod.PlatformMod;
 import pl.olafcio.avoid_impl.net.block.values.NoteBlockInstrumentNative;
 import pl.olafcio.avoid_impl.mods.loader.ModLoad;
-import pl.olafcio.avoid_loader.AvoidLoader;
 import pl.olafcio.avoid_loader.AvoidModContainer;
 import pl.olafcio.avoid_loader.PreModLoader;
 import pl.olafcio.avoid_platform.AvoidWrappedLoader;
@@ -49,9 +48,7 @@ public class Avoid {
         var loadedMods = new HashSet<String>();
 
         loadedMods.addAll(PreModLoader.getMods().stream().map(mod -> mod.metadata().id()).toList());
-
-        if (AvoidLoader.getSettings().collectPlatformDependents)
-            loadedMods.addAll(AvoidWrappedLoader.getMods().stream().map(PlatformMod::id).toList());
+        loadedMods.addAll(AvoidWrappedLoader.getMods().stream().map(PlatformMod::id).toList());
 
         PreModLoader.getMods().forEach(mod -> {
             if (mod instanceof AvoidModContainer avoid)

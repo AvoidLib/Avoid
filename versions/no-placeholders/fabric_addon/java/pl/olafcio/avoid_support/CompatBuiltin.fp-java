@@ -1,4 +1,0 @@
-{
-    PlaceholderAPI.Service.setInstance(new Impl_TextPlaceholderAPI());
-    return;
-}

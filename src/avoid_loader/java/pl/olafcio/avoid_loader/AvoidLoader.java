@@ -9,16 +9,12 @@ import java.nio.charset.StandardCharsets;
 public final class AvoidLoader {
     private static final String BRAND = "MetaAvoid";
     private static final String VERSION;
-    private static final AvoidLoaderSettings SETTINGS = new AvoidLoaderSettings();
 
     public static String getBrand() {
         return BRAND;
     }
     public static String getVersion() {
         return VERSION;
-    }
-    public static AvoidLoaderSettings getSettings() {
-        return SETTINGS;
     }
 
     static {

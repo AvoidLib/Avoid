@@ -8,7 +8,7 @@ import pl.olafcio.avoid.errors.ImproperEnvironment;
 import pl.olafcio.avoid.annotations.env.ServerOnly;
 import pl.olafcio.avoid.net.chat.component.BaseComponent;
 import pl.olafcio.avoid.net.player.Player;
-import pl.olafcio.avoid_impl.net.placeholder.Impl_Dummy;
+import pl.olafcio.avoid_impl.net.placeholder.DefaultPlaceholders;
 
 import java.util.*;
 
@@ -48,7 +48,8 @@ public final class PlaceholderAPI {
     @ApiStatus.Internal
     private PlaceholderAPI() {}
 
-    private static PlaceholderProvider instance = new Impl_Dummy();
+    private static PlaceholderProvider instance
+                 = DefaultPlaceholders.get();
 
     private static final Collection<PlaceholderProvider> instances
                    = new HashSet<>();

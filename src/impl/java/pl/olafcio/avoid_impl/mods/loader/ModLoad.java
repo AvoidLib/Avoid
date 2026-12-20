@@ -133,8 +133,6 @@ public final class ModLoad
             List<String> skipClasses = metadata.skipClasses();
 
             var classLoader = container.classLoader();
-            if (AvoidLoader.getSettings().wrapAfterInit)
-                classLoader = classLoader.wrap(this.getClass().getClassLoader());
 
             var simpleJSON = new JsonObject();
 
@@ -197,8 +195,9 @@ public final class ModLoad
                 Avoid.INSTANCE.Schedule(() -> {
                     EventManager.fire(new ModEnablingEvent(meta, mod));
 
-                    if (instance != null)
+                    if (instance != null) {
                         instance.onEnable();
+                    }
                 });
 
                 EventManager.fire(new ModLoadedEvent(meta));
