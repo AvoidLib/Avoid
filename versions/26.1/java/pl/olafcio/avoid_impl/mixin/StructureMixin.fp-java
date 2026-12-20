@@ -1,0 +1,4 @@
+{
+    new pl.olafcio.avoid.net.world.chunk_pos.ChunkPos(chunkPos.x, chunkPos.z)
+    new pl.olafcio.avoid.net.world.chunk_pos.ChunkPos(chunkPos.x(), chunkPos.z())
+}
