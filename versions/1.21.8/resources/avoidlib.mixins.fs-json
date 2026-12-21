@@ -1,5 +1,5 @@
 this['client'].append("Deadmau5EarsLayerMixin")
 this['client'].append("PlayerRendererMixin")
 this['client'].append("PlayerRenderStateMixin")
-this['client'].append("DebugScreenOverlayMixin")
 this['client'].remove("DebugScreenEntriesMixin")
+this['client'].remove("DebugScreenOverlayMixin$DebugScreenDisplayerMixin")
