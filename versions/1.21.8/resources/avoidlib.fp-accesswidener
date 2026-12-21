@@ -45,3 +45,8 @@
     accessible method net/minecraft/client/gui/components/debug/DebugScreenEntries register (Lnet/minecraft/resources/ResourceLocation;Lnet/minecraft/client/gui/components/debug/DebugScreenEntry;)Lnet/minecraft/resources/ResourceLocation;
     #accessible method net/minecraft/client/gui/components/debug/DebugScreenEntries register (Lnet/minecraft/resources/ResourceLocation;Lnet/minecraft/client/gui/components/debug/DebugScreenEntry;)Lnet/minecraft/resources/ResourceLocation;
 }
+
+{
+    accessible field net/minecraft/client/gui/components/debug/DebugScreenEntries ENTRIES_BY_LOCATION Ljava/util/Map;
+    #accessible field net/minecraft/client/gui/components/debug/DebugScreenEntries ENTRIES_BY_LOCATION Ljava/util/Map;
+}
