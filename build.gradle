@@ -82,7 +82,7 @@ shadowJar.enabled = false
 var remap = "omit_mappings" !in project.getProperties()
 
 configurations {
-    shadow
+    shadowfy
 }
 
 var shadowLoader = forge || neoforge
@@ -92,7 +92,7 @@ tasks.register("shadow2", ShadowJar) {
     mergeServiceFiles()
 
     if (!shadowLoader) {
-        configurations = [project.configurations.shadow]
+        configurations = [project.configurations.shadowfy]
     } else {
         configurations = []
     }
@@ -121,7 +121,7 @@ if (shadowLoader) {
         mergeServiceFiles()
         from(sourceSets.avoid_loader.output)
 
-        configurations = [project.configurations.shadow]
+        configurations = [project.configurations.shadowfy]
         archiveClassifier = 'serviced'
 
         exclude("META-INF/*.txt")
@@ -245,7 +245,7 @@ loom {
         "avoid" {
             sourceSet sourceSets.main
             sourceSet sourceSets.avoid_loader {
-                configuration configurations.shadow
+                configuration configurations.shadowfy
             }
         }
 
@@ -359,19 +359,19 @@ dependencies {
     // To change the versions see the gradle.properties file
     minecraft "com.mojang:minecraft:${project.minecraft_version}"
 
-    final var append = obj -> (fabric) ? include(obj) : shadow(obj)
+    final var append = obj -> (fabric) ? include(obj) : shadowfy(obj)
     final var mod = obj -> ("omit_mappings" !in project.getProperties()) ? modImplementation(obj) : implementation(obj)
 
     if ("include_jspecify" in project.getProperties()) {
-        implementation(shadow("org.jspecify:jspecify:1.0.1"))
+        implementation(shadowfy("org.jspecify:jspecify:1.0.1"))
     }
 
-    implementation(shadow("org.yaml:snakeyaml:2.7"))
+    implementation(shadowfy("org.yaml:snakeyaml:2.7"))
 
-    implementation(shadow(github("Olafcio1/ReflectStorm", versionName: "0.2.1")))
-    implementation(shadow(github("Olafcio1/ReflectStorm", versionName: "0.2.1", suffix: "-j21", jarFinder: { fn -> fn.contains("-j21") })))
+    implementation(shadowfy(github("Olafcio1/ReflectStorm", versionName: "0.2.1")))
+    implementation(shadowfy(github("Olafcio1/ReflectStorm", versionName: "0.2.1", suffix: "-j21", jarFinder: { fn -> fn.contains("-j21") })))
 
-    shadow("org.apache.commons:commons-lang3:${project.apache_commons}")
+    shadowfy("org.apache.commons:commons-lang3:${project.apache_commons}")
 
     if ("omit_mappings" !in project.getProperties()) {
         mappings loom.officialMojangMappings()
@@ -387,7 +387,7 @@ dependencies {
         compileOnly "org.ow2.asm:asm:9.8"
         compileOnly "org.ow2.asm:asm-tree:9.8"
 
-        shadow(annotationProcessor("io.github.llamalad7:mixinextras-common:0.5.4"))
+        shadowfy(annotationProcessor("io.github.llamalad7:mixinextras-common:0.5.4"))
     } else if (neoforge) {
         compileOnly fileTree(rootProject.file("libs/neoforge"))
         compileOnly 'net.neoforged.fancymodloader:loader:12.0.3'
@@ -410,8 +410,8 @@ dependencies {
         // TODO Why not download this at runtime with Spigot library-downloader?
         //      Are they inherited into Paper?
 
-        shadow(compileOnly("org.ow2.asm:asm:9.8"))       // Used in API
-        shadow(compileOnly("org.ow2.asm:asm-tree:9.8"))  // Used in API
+        shadowfy(compileOnly("org.ow2.asm:asm:9.8"))       // Used in API
+        shadowfy(compileOnly("org.ow2.asm:asm-tree:9.8"))  // Used in API
     } else if (quilt) {
         implementation "net.fabricmc:sponge-mixin:0.17.3+mixin.0.8.7"
         implementation "io.github.llamalad7:mixinextras-fabric:0.5.4"
