@@ -1,0 +1,11 @@
+{
+    ENTRIES_BY_ID
+    ENTRIES_BY_LOCATION
+}
+
+import net.minecraft.resources.ResourceLocation;
+
+{
+    Identifier
+    ResourceLocation
+}
