@@ -1,0 +1,6 @@
+import net.minecraft.client.gui.components.debug.DebugGroup;
+
+{
+    void avoid$addToGroup(Identifier identifier, Collection<BaseComponent<?>> components)
+    void avoid$addToGroup(DebugGroup identifier, Collection<BaseComponent<?>> components)
+}

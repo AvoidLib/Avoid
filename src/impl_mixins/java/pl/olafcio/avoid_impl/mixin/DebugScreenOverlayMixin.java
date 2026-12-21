@@ -168,7 +168,7 @@ public class DebugScreenOverlayMixin {
         @Override
         public void avoid$addToGroup(Identifier identifier, Collection<BaseComponent<?>> components) {
             groups.put(identifier, components);
-            owners.computeIfAbsent(identifier, z -> new ArrayList<>()).add(debugEntry);
+            owners.computeIfAbsent(identifier, y -> new ArrayList<>()).add(debugEntry);
         }
 
         @Inject(at = @At("HEAD"), method = "addToGroup(Lnet/minecraft/resources/Identifier;Ljava/lang/String;)V")

@@ -1,0 +1,12 @@
+import net.minecraft.client.gui.components.debug.DebugGroup;
+import net.minecraft.client.gui.components.debug.DebugGroupContents;
+
+{
+    public static final HashMap<Identifier, ArrayList<DebugScreenEntry>> owners
+    public static final HashMap<DebugGroup, ArrayList<DebugScreenEntry>> owners
+}
+
+{
+    public static Map<Identifier, Collection<?>> groups;
+    public static Map<DebugGroup, DebugGroupContents> groups;
+}

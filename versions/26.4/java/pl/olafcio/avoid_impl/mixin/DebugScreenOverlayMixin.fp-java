@@ -1,0 +1,94 @@
+import net.minecraft.client.core.registries.BuiltInClientRegistries;
+
+{
+    DebugScreenEntries.ENTRIES_BY_ID
+    BuiltInClientRegistries.DEBUG_SCREEN_ENTRY
+}
+
+{
+    return ElementGroupNative.convert(mentry.getKey(), screenEntry_);
+    return ElementGroupNative.convert(VResourceKey.identifier(mentry.getKey()), screenEntry_);
+}
+
+{
+    @Inject(at = @At("HEAD"), method = "addToGroup(Lnet/minecraft/resources/Identifier;
+    /*
+}
+
+{
+    owners.computeIfAbsent(identifier, z -> new ArrayList<>()).add(debugEntry);
+    */{
+}
+
+import net.minecraft.client.gui.components.debug.DebugGroupContents;
+
+{
+    Map<Identifier, Collection<Object>>
+    Map<DebugGroup, DebugGroupContents>
+}
+
+import net.minecraft.client.gui.components.debug.DebugGroup;
+import net.minecraft.client.gui.components.debug.DebugFact;
+import java.util.function.Consumer;
+
+{
+    static abstract class DebugScreenDisplayerMixin implements IRichDebugScreen {
+    static abstract class DebugScreenDisplayerMixin implements IRichDebugScreen {
+
+        @Inject(at = @At("HEAD"), method = "addToGroup(Lnet/minecraft/client/gui/components/debug/DebugGroup;Ljava/lang/String;)V")
+        public void addToGroup(DebugGroup group, String lines, CallbackInfo ci) {
+            owners.computeIfAbsent(group, z -> new ArrayList<>()).add(debugEntry);
+        }
+
+        @Inject(at = @At("HEAD"), method = "addToGroup(Lnet/minecraft/client/gui/components/debug/DebugGroup;Ljava/util/Collection;)V")
+        public void addToGroup_col(DebugGroup group, Collection<String> lines, CallbackInfo ci) {
+            owners.computeIfAbsent(group, z -> new ArrayList<>()).add(debugEntry);
+        }
+
+        @Inject(at = @At(value = "INVOKE", target = "Ljava/util/function/Consumer;accept(Ljava/lang/Object;)V", shift = At.Shift.AFTER), method = "addFactToGroup")
+        public void addFactToGroup(DebugGroup group, String name, Consumer<DebugFact> builder, CallbackInfo ci) {
+            owners.computeIfAbsent(group, z -> new ArrayList<>()).add(debugEntry);
+        }
+}
+
+{
+    Arrays.stream(entry.getKey().getPath()
+    entry.getKey().title().getString()/*
+}
+
+{
+    .collect(Collectors.joining(" "))
+    */
+}
+
+{
+    var lines = (List<Object>) entry.getValue()
+    var lines = (List<Object>) (List<?>) entry.getValue().lines()
+}
+
+{
+    public void avoid$addToGroup(Identifier identifier, Collection<BaseComponent<?>> components)
+    public void avoid$addToGroup(DebugGroup identifier, Collection<BaseComponent<?>> components)
+}
+
+import pl.olafcio.avoid_impl.internal.VResourceKey;
+
+{
+    groups = (Map<Identifier, Collection<?>>) val;
+    groups = (Map<DebugGroup, DebugGroupContents>) val;
+}
+
+{
+    groups.put(identifier, components);
+    groups.put(identifier, new DebugGroupContents(identifier, (List<String>) (List<?>) components, List.of(), List.of()));
+}
+
+{
+    var removed = new AtomicReference<List<Identifier>>();
+    var removed = new AtomicReference<List<DebugGroup>>();
+}
+
+{
+    var list = new ArrayList<Identifier>();
+    var list = new ArrayList<DebugGroup>();
+}
