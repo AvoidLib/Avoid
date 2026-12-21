@@ -105,6 +105,11 @@ tasks.register("shadow2", ShadowJar) {
     doFirst {
         if (remap) {
             remapJar.workerExecutor.await()
+
+            shadow2.manifest.from {
+                zipTree(remapJar.archiveFile).find{ it.name=='MANIFEST.MF'}
+            }
+
             shadow2.from(zipTree(remapJar.archiveFile))
         } else {
             shadow2.from(zipTree(jar.archiveFile))
