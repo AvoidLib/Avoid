@@ -4,9 +4,11 @@ import net.minecraft.client.gui.components.debug.DebugEntryCategory;
 import net.minecraft.client.gui.components.debug.DebugScreenEntries;
 import net.minecraft.client.gui.components.debug.DebugScreenEntryStatus;
 import net.minecraft.client.gui.components.debug.DebugScreenProfile;
+import pl.olafcio.avoid.mods.event.EventManager;
 import pl.olafcio.avoid.net.debug_f3.DebugCategory;
 import pl.olafcio.avoid.net.debug_f3.ProfileNotFoundException;
 import pl.olafcio.avoid.net.debug_f3.annotations.InProfile;
+import pl.olafcio.avoid.net.debug_f3.event.DebugHUDPanelAddEvent;
 import pl.olafcio.avoid.net.debug_f3.panel.Panel;
 import pl.olafcio.avoid.net.id.Identification;
 import pl.olafcio.avoid_impl.net.chat.converter.COFromNative;
@@ -33,6 +35,11 @@ public final class DebugHUD {
     }
 
     public static void addPanel(Identification id, Panel panel) {
+        var event = new DebugHUDPanelAddEvent(id, panel);
+        EventManager.fire(event);
+        if (event.isCancelled())
+            return;
+
         map.put(id, panel);
 
         var panelIdnt = IdentificationNative.convert(id);

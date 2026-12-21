@@ -1,0 +1,20 @@
+import net.minecraft.client.gui.components.debug.DebugGroup;
+
+{
+    public final Identifier id;
+    public final DebugGroup id;
+}
+
+{
+    public NativeRenderPanel(Identifier id, List<BaseComponent<?>> lines) {
+    public NativeRenderPanel(DebugGroup id, List<BaseComponent<?>> lines) {
+}
+
+import pl.olafcio.avoid.net.id.Identification;
+import java.util.Arrays;
+import java.util.stream.Collectors;
+
+{
+    super(IdentificationNative.convertFrom(id), lines);
+    super(new Identification(Arrays.stream(id.title().getString().toLowerCase().split(" ")).filter("qwertyuiopasdfghjklzxcvbnm"::contains).collect(Collectors.joining("_"))), lines);
+}

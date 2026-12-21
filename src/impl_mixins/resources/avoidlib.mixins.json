@@ -67,6 +67,8 @@
     "CommandSuggestionsMixin$SuggestionsListMixin",
     "ConnectScreenMixin",
     "DebugScreenEntriesMixin",
+    "DebugScreenOverlayMixin",
+    "DebugScreenOverlayMixin$DebugScreenDisplayerMixin",
     "GameRendererMixin",
     "GuiGraphicsMixin",
     "GuiMixin",

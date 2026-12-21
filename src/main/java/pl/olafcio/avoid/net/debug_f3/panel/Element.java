@@ -29,6 +29,11 @@ public class Element {
         this.align = align;
     }
 
+    public Element(String text) {
+        this.text = Components.literal(text);
+        this.align = Align.LEFT;
+    }
+
     public BaseComponent<?> getText() {
         return text;
     }
