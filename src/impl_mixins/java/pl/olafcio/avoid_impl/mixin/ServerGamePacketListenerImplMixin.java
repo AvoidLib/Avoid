@@ -39,6 +39,9 @@ public abstract class ServerGamePacketListenerImplMixin extends ServerCommonPack
     @Shadow
     public abstract ServerPlayer getPlayer();
 
+    @Shadow
+    public ServerPlayer player;
+
     public ServerGamePacketListenerImplMixin(MinecraftServer minecraftServer, Connection connection, CommonListenerCookie commonListenerCookie) {
         super(minecraftServer, connection, commonListenerCookie);
     }
@@ -111,7 +114,7 @@ public abstract class ServerGamePacketListenerImplMixin extends ServerCommonPack
     public void handleCustomPayload(ServerboundCustomPayloadPacket serverboundCustomPayloadPacket, CallbackInfo ci) {
         if (serverboundCustomPayloadPacket.payload() instanceof AvoidPayload.Payload payload) {
             ci.cancel();  // Cancelling so that Fabric doesn't kick for invalid packet
-            payload.payload.acceptServer();
+            payload.payload.acceptServer(PlayerNative.convertFrom(player));
         }
     }
 }

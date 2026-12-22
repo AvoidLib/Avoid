@@ -2,6 +2,7 @@ package pl.olafcio.avoid.net.payload;
 
 import org.jetbrains.annotations.ApiStatus;
 import pl.olafcio.avoid.errors.NotImplementedException;
+import pl.olafcio.avoid.net.player.Player;
 
 @ApiStatus.Experimental
 public abstract class CustomPayload {
@@ -38,10 +39,21 @@ public abstract class CustomPayload {
     }
 
     /**
+     * The player sending the packet.<br/>
+     * May be {@code null}.
+     */
+    protected Player player;
+
+    /**
      * Handles the packet on the server.<br/>
      * Cannot be used on S2C (clientbound) packets.
      */
     public void acceptServer() {
         throw new NotImplementedException("'acceptServer' method not implemented on custom-payload: '%s'".formatted(this.getClass().getName()));
+    }
+
+    public final void acceptServer(Player player) {
+        this.player = player;
+        this.acceptServer();
     }
 }
