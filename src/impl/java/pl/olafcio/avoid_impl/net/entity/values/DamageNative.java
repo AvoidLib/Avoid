@@ -21,9 +21,9 @@ public final class DamageNative {
         return new Damage(
                 IdentificationNative.convertFrom(registryAccess.lookupOrThrow(Registries.DAMAGE_TYPE)
                                                                .getKey(damageSource.type())),
-                EntityNative.convertFromTry(damageSource.getEntity()),
-                EntityNative.convertFromTry(damageSource.getDirectEntity()),
-                Vect3Native.convert(damageSource.getSourcePosition())
+                damageSource.getEntity()       == null ? null : EntityNative.convertFromTry(damageSource.getEntity()),
+                damageSource.getDirectEntity() == null ? null : EntityNative.convertFromTry(damageSource.getDirectEntity()),
+                damageSource.getSourcePosition() == null ? null : Vect3Native.convert(damageSource.getSourcePosition())
         );
     }
 
