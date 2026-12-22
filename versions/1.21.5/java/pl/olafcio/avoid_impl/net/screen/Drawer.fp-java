@@ -172,7 +172,62 @@
     //== replacement ==//
 
     var poses = this.graphics.pose().poses;
-    var stack = new Matrix3x2fStack(poses.size() + 1);
+    var stack = new Matrix3x2fStack(poses.size() + 4) {
+        public boolean ready = false;
+
+        public Matrix3x2fStack pushMatrix() {
+            var val = super.pushMatrix();
+            if (ready)
+                graphics.pose().pushPose();
+            return val;
+        }
+
+        public Matrix3x2fStack popMatrix() {
+            var val = super.pushMatrix();
+            if (ready)
+                graphics.pose().popPose();
+            return val;
+        }
+
+        public Matrix3x2f scale(float x, float y, Matrix3x2f dest) {
+            var val = super.scale(x, y, dest);
+
+            if (ready)
+                if (dest == this) {
+                    graphics.pose().scale(x, y, 1f);
+                }
+
+            return val;
+        }
+
+        public Matrix3x2f scaling(float x, float y) {
+            var val = super.scaling(x, y);
+            if (ready)
+                poses.getLast().pose.scaling(x, y, 1f);
+            return val;
+        }
+
+        public Matrix3x2f translate(float x, float y) {
+            var val = super.translate(x, y);
+            if (ready)
+                graphics.pose().translate(x, y, 0f);
+            return val;
+        }
+
+        public Matrix3x2f rotation(float angle) {
+            var val = super.rotation(angle);
+
+            if (ready) {
+                poses.getLast().pose.rotationX(angle);
+                poses.getLast().pose.rotationY(angle);
+
+                poses.getLast().normal().rotationX(angle);
+                poses.getLast().normal().rotationY(angle);
+            }
+
+            return val;
+        }
+    };
 
     for (var pose : poses) {
         // damn I don't have the useless Z what do i do
@@ -182,6 +237,8 @@
 
         stack.pushMatrix();
     }
+
+    stack.ready = true;
 
     return stack;
 }
