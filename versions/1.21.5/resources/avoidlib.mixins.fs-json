@@ -1,2 +1,3 @@
 this['client'].append("FogRendererMixin")
 this['client'].append("RenderTypeMixin")
+this['client'].append("RenderPipelineMixin")

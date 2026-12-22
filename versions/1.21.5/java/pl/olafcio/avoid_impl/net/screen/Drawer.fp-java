@@ -13,7 +13,15 @@
     package pl.olafcio.avoid_impl.net.screen;
 
     import pl.olafcio.avoid_impl.mixinclass.RenderPipelineMap;
+    import pl.olafcio.avoid_impl.mixininterface.IRenderPipeline;
     import net.minecraft.client.gui.Font.DisplayMode;
+    import net.minecraft.client.renderer.RenderStateShard;
+    import net.minecraft.client.renderer.RenderType;
+    import net.minecraft.client.renderer.texture.ReloadableTexture;
+    import net.minecraft.resources.ResourceLocation;
+    import com.mojang.blaze3d.systems.RenderSystem;
+    import net.minecraft.util.TriState;
+    import java.util.Optional;
 }
 
 {
@@ -84,12 +92,52 @@
     }
 
     private void drawShiiBlitFor(
+        AbstractTexture abstractTexture,
         com.mojang.blaze3d.pipeline.RenderPipeline renderLayer,
         org.joml.Matrix4f matrix4f,
         int x0, int y0, int x1, int y1, float u0, float u1, float v0, float v1, int color,
         Void nothing
     ) {
-        var vertexConsumer = this.graphics.bufferSource.getBuffer(RenderPipelineMap.MAP.get(renderLayer));
+        final RenderType renderType;
+
+        if (abstractTexture instanceof ReloadableTexture rt) {
+            var map = ((IRenderPipeline) renderLayer).avoid$cache();
+            renderType = map.computeIfAbsent(rt.resourceId(), z -> this.computeRenderType(abstractTexture, renderLayer));
+        } else {
+            renderType = this.computeRenderType(abstractTexture, renderLayer);
+        }
+
+        drawShiiBlitFor(renderType, matrix4f, x0,y0,x1,y1,u0,u1,v0,v1,color,nothing);
+    }
+
+    private RenderType computeRenderType(
+            AbstractTexture abstractTexture,
+            com.mojang.blaze3d.pipeline.RenderPipeline renderLayer
+    ) {
+        return RenderType.create(
+            renderLayer.getLocation().toShortLanguageKey(), 786432, renderLayer,
+            RenderType.CompositeState.builder()
+                                     .setTextureState(new RenderStateShard.EmptyTextureStateShard(() -> {
+                                                                                                      //abstractTexture.setFilter(TriState.FALSE, false);  // TODO Make these customizable!!! Blur and that stuff, it's good stuff!
+                                                                                                      RenderSystem.setShaderTexture(0, abstractTexture.getTexture());
+                                                                                                  }, () -> {
+                                                                                                  })
+                                     {
+                                            protected Optional<ResourceLocation> cutoutTexture() {
+                                                return abstractTexture instanceof ReloadableTexture rt ? Optional.of(rt.resourceId()) : Optional.empty();
+                                            }
+                                     })
+                                     .createCompositeState(false)
+        );
+    }
+
+    private void drawShiiBlitFor(
+        RenderType renderType,
+        org.joml.Matrix4f matrix4f,
+        int x0, int y0, int x1, int y1, float u0, float u1, float v0, float v1, int color,
+        Void nothing
+    ) {
+        var vertexConsumer = this.graphics.bufferSource.getBuffer(renderType);
 
         vertexConsumer.addVertex(matrix4f, (float)x0, (float)y0, 0.0F).setUv(u0, v0).setColor(color);
         vertexConsumer.addVertex(matrix4f, (float)x0, (float)y1, 0.0F).setUv(u0, v1).setColor(color);
@@ -145,10 +193,20 @@
 
 {
     this.graphics.guiRenderState.submitGuiElement(new BlitRenderState(
-    this.drawShiiBlitFor(
+    this.drawShiiBlitFor(abstractTexture,
 }
 
 {
     TextureSetup.noTexture(),
     /*TextureSetup.noTexture(),*/
+}
+
+{
+    private void submitBlit(RenderLayer renderLayer, GpuTexture gpuTextureView,                        int x0, int y0, int x1, int y1, float u0, float u1, float v0, float v1, int color) {
+    private void submitBlit(RenderLayer renderLayer, AbstractTexture abstractTexture, int x0, int y0, int x1, int y1, float u0, float u1, float v0, float v1, int color) {
+}
+
+{
+    this.submitBlit(renderLayer, abstractTexture.getTexture(),                               x0, y0, x1, y1, u0, u1, v0, v1, color);
+    this.submitBlit(renderLayer, abstractTexture, x0, y0, x1, y1, u0, u1, v0, v1, color);
 }
