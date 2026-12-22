@@ -11,7 +11,6 @@ import org.jetbrains.annotations.ApiStatus;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import org.jetbrains.annotations.UnknownNullability;
-import pl.olafcio.avoid.annotations.ShowAs;
 import pl.olafcio.avoid.net.attribute.AttributeValue;
 import pl.olafcio.avoid.net.entity.values.Anchor;
 import pl.olafcio.avoid.net.sound.SoundEvent;
@@ -771,6 +770,21 @@ public abstract class Entity {
      */
     public void jumpFromGround() {
         __cast(LivingEntity.class).jumpFromGround();
+    }
+
+    /**
+     * Makes the entity jump <b>if</b> it is on the ground.
+     */
+    public void jump() {
+        if (isOnGround())
+            jumpFromGround();
+    }
+
+    /**
+     * Returns whether the entity is on a block.
+     */
+    public boolean isOnGround() {
+        return underlyingEntity.onGround();
     }
 
     /**

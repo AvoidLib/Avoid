@@ -537,6 +537,16 @@ public abstract class Entity extends pl.olafcio.avoid.net.entity.Entity {
     }
 
     @Override
+    public final void jump() {
+        super.jump();
+    }
+
+    @Override
+    public final boolean isOnGround() {
+        return super.isOnGround();
+    }
+
+    @Override
     public final boolean isPersistenceRequired() {
         return super.isPersistenceRequired();
     }
