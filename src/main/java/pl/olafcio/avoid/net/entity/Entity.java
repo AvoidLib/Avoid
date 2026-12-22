@@ -1,5 +1,6 @@
 package pl.olafcio.avoid.net.entity;
 
+import net.minecraft.commands.arguments.EntityAnchorArgument;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.server.level.ServerLevel;
@@ -10,6 +11,7 @@ import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import org.jetbrains.annotations.UnknownNullability;
 import pl.olafcio.avoid.net.attribute.AttributeValue;
+import pl.olafcio.avoid.net.entity.values.Anchor;
 import pl.olafcio.avoid.net.sound.SoundEvent;
 import pl.olafcio.avoid_impl.AvoidInternal;
 import pl.olafcio.avoid.platform.AvoidWrappedLoader;
@@ -992,5 +994,17 @@ public abstract class Entity {
         var val = __cast(ILivingEntity.class).avoid$getDeathSound();
 
         return val == null ? null : SoundEventNative.convertFrom(val);
+    }
+
+    public void lookAt(IVect3 position) {
+        underlyingEntity.lookAt(EntityAnchorArgument.Anchor.EYES, Vect3Native.convertFrom(position));
+    }
+
+    public void lookAt(Anchor anchor, IVect3 position) {
+        underlyingEntity.lookAt(anchor == Anchor.EYES ? EntityAnchorArgument.Anchor.EYES : EntityAnchorArgument.Anchor.FEET, Vect3Native.convertFrom(position));
+    }
+
+    public void lookAt(Entity entity) {
+        lookAt(Anchor.FEET, entity.position());
     }
 }
