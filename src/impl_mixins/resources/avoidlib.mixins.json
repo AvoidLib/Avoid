@@ -84,6 +84,7 @@
     "OptionsMixin",
     "ScreenMixin",
     "SoundEngineMixin",
+    "SplashManagerMixin",
     "ToastManagerMixin",
     "accessors.IFogRenderer",
     "screen.MultiplayerScreenMixin",

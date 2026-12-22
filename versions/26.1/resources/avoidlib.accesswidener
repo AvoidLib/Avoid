@@ -33,6 +33,7 @@ transitive-inject-interface net/minecraft/server/permissions/PermissionSet pl/ol
 extendable class net/minecraft/server/permissions/Permission$Atom
 accessible method net/minecraft/client/gui/components/debug/DebugScreenEntries register (Lnet/minecraft/resources/Identifier;Lnet/minecraft/client/gui/components/debug/DebugScreenEntry;)Lnet/minecraft/resources/Identifier;
 accessible field net/minecraft/client/gui/components/debug/DebugScreenEntries ENTRIES_BY_ID Ljava/util/Map;
+accessible field net/minecraft/client/gui/components/SplashRenderer splash Lnet/minecraft/network/chat/Component;
 
 # Options
 transitive-accessible field net/minecraft/client/OptionInstance initialValue Ljava/lang/Object;
