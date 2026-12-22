@@ -1,5 +1,8 @@
 name: Rerun gradle fails
 
+permissions:
+  actions: write
+
 on:
   workflow_dispatch:
     inputs:
