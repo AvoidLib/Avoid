@@ -4,6 +4,7 @@ import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import net.minecraft.core.Holder;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.effect.MobEffect;
@@ -201,5 +202,18 @@ public abstract class LivingEntityMixin extends Entity {
             cancel = true;
 
         return instance;
+    }
+
+    @Inject(at = @At("HEAD"), method = "hurtServer", cancellable = true)
+    public void hurtServer(ServerLevel serverLevel, DamageSource damageSource, float f, CallbackInfoReturnable<Boolean> cir) {
+        var event = new ServerEntityDamageEvent(
+                EntityNative.convertFrom(this),
+                DamageNative.convert(damageSource, AvoidInternal.getServer().registryAccess())
+        );
+
+        EventManager.fire(event);
+
+        if (event.isCancelled())
+            cir.setReturnValue(false);
     }
 }
