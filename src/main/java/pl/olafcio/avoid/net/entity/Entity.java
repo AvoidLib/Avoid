@@ -1029,6 +1029,10 @@ public abstract class Entity {
         underlyingEntity.move(MoverType.SELF, Vect3Native.convertFrom(offset));
     }
 
+    public void teleport(IVect3 position) {
+        underlyingEntity.teleportTo(position.x(), position.y(), position.z());
+    }
+
     //========================//
     //==== One-time tasks ====//
     //========================//
