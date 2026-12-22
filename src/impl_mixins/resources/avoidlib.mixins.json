@@ -17,6 +17,7 @@
     "EnderDragonMixin",
     "EnderDragonPhaseManagerMixin",
     "EntityMixin",
+    "EntityMixin2",
     "EntitySelectorParserMixin",
     "FarmBlockMixin",
     "FoodDataMixin",

@@ -27,6 +27,7 @@ import pl.olafcio.avoid_impl.internal.VResourceKey;
 import pl.olafcio.avoid_impl.mixin.accessors.ILivingEntity;
 import pl.olafcio.avoid_impl.mixinclass.EntityUtil;
 import pl.olafcio.avoid.net.block.pos.BlockPos;
+import pl.olafcio.avoid_impl.mixininterface.ITaskContainer;
 import pl.olafcio.avoid_impl.net.block.pos.BlockPosNative;
 import pl.olafcio.avoid.net.chat.component.BaseComponent;
 import pl.olafcio.avoid_impl.net.chat.converter.COFromNative;
@@ -50,10 +51,8 @@ import pl.olafcio.avoid.net.world.vect3.IVect3;
 import pl.olafcio.avoid.net.world.vect3.Vect3;
 import pl.olafcio.avoid_impl.net.world.vect3.Vect3Native;
 
-import java.util.HashMap;
-import java.util.List;
-import java.util.Set;
-import java.util.UUID;
+import java.util.*;
+import java.util.function.Supplier;
 
 /**
  * A Minecraft Entity object.
@@ -1015,5 +1014,66 @@ public abstract class Entity {
 
     public void lookAt(Entity entity) {
         lookAt(Anchor.FEET, entity.position());
+    }
+
+    //========================//
+    //==== One-time tasks ====//
+    //========================//
+    @ApiStatus.Experimental
+    public void execute(Runnable task) {
+        addTask(() -> {
+            task.run();
+            return EntityTask.Status.FINISH;
+        }, EntityTask.Time.TICK);
+    }
+
+    @ApiStatus.Experimental
+    public void execute(Runnable task, EntityTask.Time executionTime) {
+        addTask(() -> {
+            task.run();
+            return EntityTask.Status.FINISH;
+        }, executionTime);
+    }
+
+    //==========================//
+    //==== Multi-time tasks ====//
+    //==========================//
+    @ApiStatus.Experimental
+    public void addTask(Runnable task) {
+        addTask(() -> {
+            task.run();
+            return EntityTask.Status.CONTINUE;
+        }, EntityTask.Time.TICK);
+    }
+
+    @ApiStatus.Experimental
+    public void addTask(Runnable task, EntityTask.Time executionTime) {
+        addTask(() -> {
+            task.run();
+            return EntityTask.Status.CONTINUE;
+        }, executionTime);
+    }
+
+    @ApiStatus.Experimental
+    public void addTask(Supplier<EntityTask.Status> task) {
+        addTask(task, EntityTask.Time.TICK);
+    }
+
+    @ApiStatus.Experimental
+    public void addTask(Supplier<EntityTask.Status> task, EntityTask.Time executionTime) {
+        __cast(ITaskContainer.class).avoid$addTask(task, executionTime);
+    }
+
+    //===================//
+    //==== Task info ====//
+    //===================//
+    @ApiStatus.Experimental
+    public Collection<EntityTask> getPreTasks() {
+        return __cast(ITaskContainer.class).avoid$getPreTasks();
+    }
+
+    @ApiStatus.Experimental
+    public Collection<EntityTask> getPostTasks() {
+        return __cast(ITaskContainer.class).avoid$getPostTasks();
     }
 }
