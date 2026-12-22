@@ -55,12 +55,17 @@ public final class NetworkControllers {
             var klass = field.getType();
 
             ret = convert(klass);
+            ret = clone(ret);
         }
 
         ret.field = field;
         ret.name = field.getName();
 
         return ret;
+    }
+
+    private static <Avoid, Native> NetworkController<Avoid, Native> clone(NetworkController<Avoid, Native> ret) {
+        return new NetworkController<>(ret.reader, ret.writer, ret.converterTo, ret.converterFrom);
     }
 
     public static NetworkController<?, ?> convert(Class<?> klass) {
