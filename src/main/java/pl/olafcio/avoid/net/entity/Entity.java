@@ -1118,7 +1118,7 @@ public abstract class Entity {
     }
 
     //===================//
-    //==== Task info ====//
+    //==== Task misc ====//
     //===================//
     @ApiStatus.Experimental
     public Collection<EntityTask> getPreTasks() {
@@ -1128,5 +1128,10 @@ public abstract class Entity {
     @ApiStatus.Experimental
     public Collection<EntityTask> getPostTasks() {
         return __cast(ITaskContainer.class).avoid$getPostTasks();
+    }
+
+    @ApiStatus.Experimental
+    public void removeAllTasks() {
+        __cast(ITaskContainer.class).avoid$removeAllTasks();
     }
 }

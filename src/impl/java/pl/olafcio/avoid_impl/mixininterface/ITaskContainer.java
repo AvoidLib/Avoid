@@ -7,6 +7,7 @@ import java.util.function.Supplier;
 
 public interface ITaskContainer {
     void avoid$addTask(Supplier<EntityTask.Status> task, EntityTask.Time executionTime);
+    void avoid$removeAllTasks();
 
     Collection<EntityTask> avoid$getPreTasks();
     Collection<EntityTask> avoid$getPostTasks();

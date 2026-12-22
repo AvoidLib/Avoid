@@ -76,6 +76,19 @@ public class EntityMixin2 implements ITaskContainer {
     }
 
     @Override
+    public void avoid$removeAllTasks() {
+        if (pre != null)
+            synchronized (pre) {
+                pre.clear();
+            }
+
+        if (post != null)
+            synchronized (post) {
+                post.clear();
+            }
+    }
+
+    @Override
     public Collection<EntityTask> avoid$getPreTasks() {
         if (pre == null)
             return List.of();
