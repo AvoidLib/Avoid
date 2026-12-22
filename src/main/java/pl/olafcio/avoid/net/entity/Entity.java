@@ -203,6 +203,14 @@ public abstract class Entity {
             le.setSpeed(speed);
     }
 
+    public Float getSpeed() {
+        var val = __cast(LivingEntity.class).getSpeed();
+        if (val == 0)
+            return null;  // Otherwise, someone's gonna divide by this and get infinity.
+
+        return val;
+    }
+
     public float getAbsorptionAmount() {
         if (underlyingEntity instanceof LivingEntity le)
             return le.getAbsorptionAmount();

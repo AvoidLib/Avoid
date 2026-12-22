@@ -127,6 +127,11 @@ public abstract class Entity extends pl.olafcio.avoid.net.entity.Entity {
     }
 
     @Override
+    public final Float getSpeed() {
+        return super.getSpeed();
+    }
+
+    @Override
     public final float getAbsorptionAmount() {
         return super.getAbsorptionAmount();
     }

@@ -129,6 +129,11 @@ public abstract class Merchant extends pl.olafcio.avoid.net.entity.type.Merchant
     }
 
     @Override
+    public final Float getSpeed() {
+        return super.getSpeed();
+    }
+
+    @Override
     public final float getAbsorptionAmount() {
         return super.getAbsorptionAmount();
     }
