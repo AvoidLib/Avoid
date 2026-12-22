@@ -7,12 +7,15 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.MoverType;
+import net.minecraft.world.phys.EntityHitResult;
+import net.minecraft.world.phys.HitResult;
 import org.jetbrains.annotations.ApiStatus;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import org.jetbrains.annotations.UnknownNullability;
 import pl.olafcio.avoid.net.attribute.AttributeValue;
 import pl.olafcio.avoid.net.entity.values.Anchor;
+import pl.olafcio.avoid.net.player.Raycast;
 import pl.olafcio.avoid.net.sound.SoundEvent;
 import pl.olafcio.avoid_impl.AvoidInternal;
 import pl.olafcio.avoid.platform.AvoidWrappedLoader;
@@ -1045,6 +1048,25 @@ public abstract class Entity {
 
     public void teleport(IVect3 position) {
         underlyingEntity.teleportTo(position.x(), position.y(), position.z());
+    }
+
+    public Raycast raycast(float distance) {
+        var result = underlyingEntity.pick(distance, 0, false);
+
+        return new Raycast(
+                result.getType() == HitResult.Type.ENTITY ? Raycast.Type.ENTITY :
+                result.getType() == HitResult.Type.BLOCK  ? Raycast.Type.BLOCK  :
+                                                            Raycast.Type.MISS,
+
+                Vect3Native.convert(result.getLocation()),
+
+                (
+                        result instanceof EntityHitResult ehr &&
+                        ehr.getEntity() instanceof net.minecraft.world.entity.Entity e
+                )
+                        ? EntityNative.convertFrom(e)
+                        : null
+        );  //at:raycast
     }
 
     //========================//
