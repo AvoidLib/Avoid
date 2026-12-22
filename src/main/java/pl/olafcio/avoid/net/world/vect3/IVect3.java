@@ -1,5 +1,7 @@
 package pl.olafcio.avoid.net.world.vect3;
 
+import pl.olafcio.avoid.net.block.pos.BlockPos;
+
 public sealed interface IVect3 permits Vect3, Vect3o {
     double x();
     double y();
@@ -20,4 +22,8 @@ public sealed interface IVect3 permits Vect3, Vect3o {
     IVect3 floor();
     IVect3 round();
     IVect3 ceil();
+
+    default BlockPos toBlockPos() {
+        return new BlockPos((int) x(), (int) y(), (int) z());
+    }
 }
