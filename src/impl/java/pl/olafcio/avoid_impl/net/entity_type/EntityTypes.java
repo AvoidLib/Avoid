@@ -25,7 +25,7 @@ import pl.olafcio.avoid.net.entity.save.Saved;
 import pl.olafcio.avoid_impl.net.entity.custom_internal.AvoidEntity;
 import pl.olafcio.avoid_impl.net.entity.custom_internal.AvoidLivingEntity;
 import pl.olafcio.avoid_impl.net.entity.custom_internal.AvoidMerchant;
-import pl.olafcio.avoid_impl.net.entity.custom_internal.EntityConstructor;
+import pl.olafcio.avoid.net.entity_type.EntityConstructor;
 import pl.olafcio.avoid.net.entity_type.properties.*;
 import pl.olafcio.avoid.net.entity_type.properties.attachment.AttachmentOperation;
 import pl.olafcio.avoid.net.entity_type.properties.attribute.AttributeBase;

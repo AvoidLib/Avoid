@@ -15,6 +15,7 @@ import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 import org.jetbrains.annotations.ApiStatus;
 import org.slf4j.Logger;
+import pl.olafcio.avoid.net.entity_type.EntityConstructor;
 import pl.olafcio.avoid_impl.mixin.accessors.IVillager;
 import pl.olafcio.avoid.net.chat.component.BaseComponent;
 import pl.olafcio.avoid_impl.net.chat.converter.COFromNative;

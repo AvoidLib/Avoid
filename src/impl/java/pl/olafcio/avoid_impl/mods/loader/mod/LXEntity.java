@@ -7,6 +7,7 @@ import pl.olafcio.avoid.mods.annotation_processor.AutoEntity;
 import pl.olafcio.avoid.mods.annotation_processor.AutoID;
 import pl.olafcio.avoid.net.entity.custom.Entity;
 import pl.olafcio.avoid.net.entity.custom.Merchant;
+import pl.olafcio.avoid.net.entity_type.EntityConstructor;
 import pl.olafcio.avoid.net.entity_type.EntityTypes;
 import pl.olafcio.avoid.net.id.Identification;
 import pl.olafcio.avoid_impl.mods.loader.ModLoad;
@@ -49,7 +50,7 @@ public interface LXEntity {
 
             Avoid.LOGGER.debug("Registering entity '{}'", idstr);
 
-            EntityTypes.register(Identification.of(idstr), (Class<? extends pl.olafcio.avoid.net.entity.Entity>) klass, (arg1, args) -> {
+            EntityTypes.register(Identification.of(idstr), (Class<? extends pl.olafcio.avoid.net.entity.Entity>) klass, (EntityConstructor<pl.olafcio.avoid.net.entity.Entity>) (arg1, args) -> {
                 try {
                     return (pl.olafcio.avoid.net.entity.Entity) constructor.newInstance(arg1, args);
                 } catch (InstantiationException | IllegalAccessException e) {
