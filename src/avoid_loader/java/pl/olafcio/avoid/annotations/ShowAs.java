@@ -10,7 +10,7 @@ import java.lang.annotation.*;
  */
 @Documented
 @Retention(RetentionPolicy.CLASS)
-@Target(ElementType.FIELD)
+@Target({ ElementType.FIELD, ElementType.METHOD })
 @ApiStatus.Internal
 public @interface ShowAs {
     @MagicConstant(stringValues = {"protected", "private"})

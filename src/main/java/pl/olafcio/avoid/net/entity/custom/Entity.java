@@ -82,8 +82,8 @@ public abstract class Entity extends pl.olafcio.avoid.net.entity.Entity {
     }
 
     @Override
-    public final String uuidString() {
-        return super.uuidString();
+    public final String uuidstr() {
+        return super.uuidstr();
     }
 
     @Override

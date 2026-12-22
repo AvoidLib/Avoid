@@ -10,6 +10,7 @@ import org.jetbrains.annotations.ApiStatus;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import org.jetbrains.annotations.UnknownNullability;
+import pl.olafcio.avoid.annotations.ShowAs;
 import pl.olafcio.avoid.net.attribute.AttributeValue;
 import pl.olafcio.avoid.net.entity.values.Anchor;
 import pl.olafcio.avoid.net.sound.SoundEvent;
@@ -144,8 +145,16 @@ public abstract class Entity {
     public UUID uuid() {
         return uuid;
     }
-    public String uuidString() {
+    public String uuidstr() {
         return uuidString;
+    }
+
+    /**
+     * @deprecated Use {@link #uuidstr()} instead.
+     */
+    @Deprecated(forRemoval = true, since = "v2.4")
+    public final String uuidString() {
+        return uuidstr();
     }
 
     @Nullable

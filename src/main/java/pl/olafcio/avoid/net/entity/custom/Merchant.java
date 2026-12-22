@@ -84,8 +84,8 @@ public abstract class Merchant extends pl.olafcio.avoid.net.entity.type.Merchant
     }
 
     @Override
-    public final String uuidString() {
-        return super.uuidString();
+    public final String uuidstr() {
+        return super.uuidstr();
     }
 
     @Override
