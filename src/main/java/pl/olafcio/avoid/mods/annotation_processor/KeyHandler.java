@@ -2,6 +2,7 @@ package pl.olafcio.avoid.mods.annotation_processor;
 
 import org.intellij.lang.annotations.MagicConstant;
 import org.jetbrains.annotations.ApiStatus;
+import pl.olafcio.avoid.annotations.refactor.NeverRemoval;
 import pl.olafcio.avoid.mods.event.EventManager;
 import pl.olafcio.avoid.net.keyboard.Keyboard;
 import pl.olafcio.avoid.net.keyboard.event.ClientKeyPressEvent;
@@ -21,7 +22,7 @@ import java.lang.annotation.Target;
  */
 @Target(ElementType.METHOD)
 @Retention(RetentionPolicy.RUNTIME)
-@ApiStatus.Experimental
+@NeverRemoval
 public @interface KeyHandler {
     @MagicConstant(valuesFromClass = Keyboard.class)
     int value();
