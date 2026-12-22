@@ -164,6 +164,11 @@ public abstract class Merchant extends pl.olafcio.avoid.net.entity.type.Merchant
     }
 
     @Override
+    public final boolean hasTag(String tag) {
+        return super.hasTag(tag);
+    }
+
+    @Override
     public final void removeTag(String tag) {
         super.removeTag(tag);
     }

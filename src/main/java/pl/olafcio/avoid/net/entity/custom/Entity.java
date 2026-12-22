@@ -162,6 +162,11 @@ public abstract class Entity extends pl.olafcio.avoid.net.entity.Entity {
     }
 
     @Override
+    public final boolean hasTag(String tag) {
+        return super.hasTag(tag);
+    }
+
+    @Override
     public final void removeTag(String tag) {
         super.removeTag(tag);
     }

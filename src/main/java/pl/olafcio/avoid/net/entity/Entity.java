@@ -238,6 +238,16 @@ public abstract class Entity {
     }
 
     /**
+     * Returns whether a scoreboard tag is present on the entity.
+     * <br/><br/>
+     * This is equivalent to {@code .getTags().contains(tag)}.
+     * @since v2.4
+     */
+    public boolean hasTag(String tag) {
+        return getTags().contains(tag);
+    }
+
+    /**
      * Removes a scoreboard tag from the entity.
      */
     public void removeTag(String tag) {
