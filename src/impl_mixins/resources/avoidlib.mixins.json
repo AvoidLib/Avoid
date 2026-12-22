@@ -47,6 +47,7 @@
     "accessors.IFlowingFluid",
     "accessors.IFluid",
     "accessors.ILevel",
+    "accessors.ILivingEntity",
     "accessors.IMushroomCow$Variant",
     "accessors.ISalmon$Variant",
     "accessors.ITropicalFish$Base",

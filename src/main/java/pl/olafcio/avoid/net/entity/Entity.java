@@ -2,10 +2,7 @@ package pl.olafcio.avoid.net.entity;
 
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import org.jetbrains.annotations.ApiStatus;
@@ -13,6 +10,7 @@ import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import org.jetbrains.annotations.UnknownNullability;
 import pl.olafcio.avoid.net.attribute.AttributeValue;
+import pl.olafcio.avoid.net.sound.SoundEvent;
 import pl.olafcio.avoid_impl.AvoidInternal;
 import pl.olafcio.avoid.platform.AvoidWrappedLoader;
 import pl.olafcio.avoid.errors.ImproperEnvironment;
@@ -23,6 +21,7 @@ import pl.olafcio.avoid.annotations.refactor.IncompatibleChange;
 import pl.olafcio.avoid.annotations.refactor.NeverRemoval;
 import pl.olafcio.avoid_impl.client.AvoidLibClient;
 import pl.olafcio.avoid_impl.internal.VResourceKey;
+import pl.olafcio.avoid_impl.mixin.accessors.ILivingEntity;
 import pl.olafcio.avoid_impl.mixinclass.EntityUtil;
 import pl.olafcio.avoid.net.block.pos.BlockPos;
 import pl.olafcio.avoid_impl.net.block.pos.BlockPosNative;
@@ -33,12 +32,14 @@ import pl.olafcio.avoid_impl.net.effect.instance.EffectInstanceNative;
 import pl.olafcio.avoid.net.entity.values.Damage;
 import pl.olafcio.avoid.net.entity.values.Hand;
 import pl.olafcio.avoid_impl.net.entity.EntityNative;
+import pl.olafcio.avoid_impl.net.entity.values.DamageNative;
 import pl.olafcio.avoid_impl.net.entity.values.HandNative;
 import pl.olafcio.avoid.net.entity_type.EntityType;
 import pl.olafcio.avoid.net.id.Identification;
 import pl.olafcio.avoid_impl.net.id.IdentificationNative;
 import pl.olafcio.avoid.net.player.Player;
 import pl.olafcio.avoid.net.world.World;
+import pl.olafcio.avoid_impl.net.sound.SoundEventNative;
 import pl.olafcio.avoid_impl.net.world.WorldNative;
 import pl.olafcio.avoid.net.world.block_data.BlockData;
 import pl.olafcio.avoid_impl.net.world.block_data.BlockDataNative;
@@ -692,23 +693,11 @@ public abstract class Entity {
     public void damage(float amount, Damage damage) {
         //at:damage
         if (isClient())
-            underlyingEntity.hurtClient(new DamageSource(
-                    AvoidLibClient.mc.player.registryAccess().lookupOrThrow(Registries.DAMAGE_TYPE)
-                                                             .getOrThrow(ResourceKey.create(Registries.DAMAGE_TYPE, IdentificationNative.convert(damage.source()))),
-                    damage.directEntity() == null ? null : EntityNative.convert(damage.directEntity()),
-                    damage.causingEntity() == null ? null : EntityNative.convert(damage.causingEntity()),
-                    damage.damageSourcePosition() == null ? null : Vect3Native.convertFrom(damage.damageSourcePosition())
-            ));
+            underlyingEntity.hurtClient(DamageNative.convertFrom(damage, AvoidLibClient.mc.player.registryAccess()));
         else if (isServer())
             underlyingEntity.hurtServer(
                     (ServerLevel) underlyingEntity.level(),
-                    new DamageSource(
-                            AvoidInternal.getServer().registryAccess().lookupOrThrow(Registries.DAMAGE_TYPE)
-                                                                      .getOrThrow(ResourceKey.create(Registries.DAMAGE_TYPE, IdentificationNative.convert(damage.source()))),
-                            damage.directEntity() == null ? null : EntityNative.convert(damage.directEntity()),
-                            damage.causingEntity() == null ? null : EntityNative.convert(damage.causingEntity()),
-                            damage.damageSourcePosition() == null ? null : Vect3Native.convertFrom(damage.damageSourcePosition())
-                    ),
+                    DamageNative.convertFrom(damage, AvoidInternal.getServer().registryAccess()),
                     amount
             );
         //at:dmgend
@@ -979,5 +968,19 @@ public abstract class Entity {
 
         attribute.setValue(value);
         attribute.clearModifiers();
+    }
+
+    public SoundEvent getHurtSound(Damage damage) {
+        var val = __cast(ILivingEntity.class).avoid$getHurtSound(DamageNative.convertFrom(damage, isClient()
+                                                                                                        ? AvoidLibClient.mc.player.registryAccess()
+                                                                                                        : AvoidInternal.getServer().registryAccess()));
+
+        return val == null ? null : SoundEventNative.convertFrom(val);
+    }
+
+    public SoundEvent getDeathSound() {
+        var val = __cast(ILivingEntity.class).avoid$getDeathSound();
+
+        return val == null ? null : SoundEventNative.convertFrom(val);
     }
 }
