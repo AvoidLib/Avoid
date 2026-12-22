@@ -6,6 +6,7 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.MoverType;
 import org.jetbrains.annotations.ApiStatus;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
@@ -1014,6 +1015,10 @@ public abstract class Entity {
 
     public void lookAt(Entity entity) {
         lookAt(Anchor.FEET, entity.position());
+    }
+
+    public void move(IVect3 offset) {
+        underlyingEntity.move(MoverType.SELF, Vect3Native.convertFrom(offset));
     }
 
     //========================//
