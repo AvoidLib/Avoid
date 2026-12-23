@@ -53,7 +53,11 @@ public record ConfigInstance<T>(
     @SuppressWarnings("unchecked")
     private <A, N> void unsafeRead(ConfigController<A, N, ?> controller, Map<String, ?> content, Object instance) {
         try {
-            controller.set(instance, controller.converterFrom.apply((N) content.get(controller.name)));
+            var typed = (N) content.get(controller.name);
+            if (typed == null)
+                return;
+
+            controller.set(instance, controller.converterFrom.apply(typed));
         } catch (IllegalAccessException e) {
             throw new RuntimeException("Unable to read configuration key '%s' from '%s'".formatted(controller.name, path.toAbsolutePath()), e);
         }
