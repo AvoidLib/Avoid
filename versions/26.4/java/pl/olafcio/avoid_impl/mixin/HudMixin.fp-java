@@ -1,0 +1,24 @@
+{
+    @Inject(at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/components/spectator/SpectatorGui;extractHotbar(Lnet/minecraft/client/gui/GuiGraphicsExtractor;)V"), method = "extractHotbarAndDecorations", cancellable = true)
+    @Inject(at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/components/spectator/SpectatorGui;extractRenderState(Lnet/minecraft/client/gui/GuiGraphicsExtractor;)V"), method = "extractHotbarAndDecorations", cancellable = true)
+}
+
+{
+    public void extractHotbar__spectator(GuiGraphicsExtractor guiGraphics, DeltaTracker deltaTracker, CallbackInfo ci) {
+    public void extractHotbar__spectator(GuiGraphicsExtractor guiGraphics, CallbackInfo ci) {
+}
+
+{
+    @Inject(at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/Hud;extractItemHotbar(Lnet/minecraft/client/gui/GuiGraphicsExtractor;Lnet/minecraft/client/DeltaTracker;)V"), method = "extractHotbarAndDecorations", cancellable = true)
+    @Inject(at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/Hud;extractItemHotbar(Lnet/minecraft/client/gui/GuiGraphicsExtractor;)V"), method = "extractHotbarAndDecorations", cancellable = true)
+}
+
+{
+    public void extractHotbar(GuiGraphicsExtractor guiGraphics, DeltaTracker deltaTracker, CallbackInfo ci) {
+    public void extractHotbar(GuiGraphicsExtractor guiGraphics, CallbackInfo ci) {
+}
+
+{
+    deltaTracker
+    guiGraphics.deltaTracker()
+}
