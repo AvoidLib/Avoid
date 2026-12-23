@@ -95,9 +95,15 @@ public record ConfigInstance<T>(
             tab();
 
             output.append(controller.name);
-            output.append(": ");
+            output.append(":");
 
-            var value = controller.converterTo.apply((A) controller.varHandle.get(instance));
+            var typed = (A) controller.varHandle.get(instance);
+            if (typed == null)
+                return;
+
+            output.append(" ");
+
+            var value = controller.converterTo.apply(typed);
             if (value instanceof String str && (str.contains("\n") || controller.fieldYAML.multiline())) {
                 output.append("|-");
                 output.append("\n");
