@@ -9,6 +9,7 @@ import java.util.function.Function;
 public class ConfigController<Avoid, Native, Export> {
     public final Function<Native, Avoid> converterFrom;
     public final Function<Avoid, Export> converterTo;
+    public boolean unquoted = false;
 
     public ConfigController(
             Function<Native, Avoid> converterFrom,
@@ -20,6 +21,12 @@ public class ConfigController<Avoid, Native, Export> {
 
     public static <T, E> ConfigController<T, T, E> create(Function<T, E> writer) {
         return new ConfigController<>(Function.identity(), writer);
+    }
+
+    public static <T, E> ConfigController<T, T, E> createUnquoted(Function<T, E> writer) {
+        return new ConfigController<>(Function.identity(), writer) {{
+            unquoted = true;
+        }};
     }
 
     public Field field;

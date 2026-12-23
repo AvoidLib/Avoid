@@ -124,7 +124,7 @@ public record ConfigInstance<T>(
                 }
 
                 tab--;
-            } else if (value instanceof String str) {
+            } else if (value instanceof String str && !controller.unquoted) {
                 output.append('"');
                 output.append(str.replace("\"", "\\\"")
                                  .replace("\n", "\\n")
