@@ -108,7 +108,13 @@ public record ConfigInstance<T>(
             output.append(" ");
 
             var value = controller.converterTo.apply(typed);
-            if (value instanceof String str && (str.contains("\n") || controller.fieldYAML.multiline())) {
+            if (value instanceof String str && controller.unquoted) {
+                output.append(str.replace("\"", "\\\"")
+                                 .replace("\n", "\\n")
+                                 .replace("\r", "\\r")
+                                 .replace("\b", "\\b")
+                                 .replace("\f", "\\f"));
+            } else if (value instanceof String str && (str.contains("\n") || controller.fieldYAML.multiline())) {
                 output.append("|-");
                 output.append("\n");
 

@@ -43,12 +43,12 @@ public final class ConfigControllers {
         Function<?, String> x;
 
              if (klass == String.class)                            x = Function.identity();
-        else if (klass == int.class     || klass == Integer.class) return ConfigController.create((Integer i) -> i.toString());
-        else if (klass == float.class   || klass == Float.class)   return ConfigController.create((Float f) -> f.toString());
-        else if (klass == long.class    || klass == Long.class)    return ConfigController.create((Long l) -> l.toString());
-        else if (klass == short.class   || klass == Short.class)   return ConfigController.create((Short s) -> s.toString());
-        else if (klass == double.class  || klass == Double.class)  return ConfigController.create((Double d) -> d.toString());
-        else if (klass == boolean.class || klass == Boolean.class) return ConfigController.create((Boolean bl) -> bl == true ? "true" : "false");
+        else if (klass == int.class     || klass == Integer.class) return ConfigController.createUnquoted((Integer i) -> i.toString());
+        else if (klass == float.class   || klass == Float.class)   return ConfigController.createUnquoted((Float f) -> f.toString());
+        else if (klass == long.class    || klass == Long.class)    return ConfigController.createUnquoted((Long l) -> l.toString());
+        else if (klass == short.class   || klass == Short.class)   return ConfigController.createUnquoted((Short s) -> s.toString());
+        else if (klass == double.class  || klass == Double.class)  return ConfigController.createUnquoted((Double d) -> d.toString());
+        else if (klass == boolean.class || klass == Boolean.class) return ConfigController.createUnquoted((Boolean bl) -> bl == true ? "true" : "false");
         else if (klass == UUID.class)                              return new ConfigController<>(UUID::fromString, Object::toString);
         else if (klass == BlockPos.class)                          return new CCBlockPos().controller;
         else if (klass == BlockLocation.class)                     return new CCBlockLocation().controller;
