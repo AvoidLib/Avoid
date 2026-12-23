@@ -1,0 +1,4 @@
+{
+    @Mixin(Font.PreparedTextBuilder.class)
+    @Mixin(Font.StringRenderOutput.class)
+}

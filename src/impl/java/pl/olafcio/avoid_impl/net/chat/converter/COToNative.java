@@ -14,6 +14,7 @@ import pl.olafcio.avoid.net.chat.component.event.Click;
 import pl.olafcio.avoid.net.chat.component.event.Hover;
 import pl.olafcio.avoid.net.chat.component.type.*;
 import pl.olafcio.avoid.net.chat.component.type.TextComponent;
+import pl.olafcio.avoid_impl.mixininterface.IStyle;
 import pl.olafcio.avoid_impl.net.entity_type.EntityTypeNative;
 import pl.olafcio.avoid.net.id.Identification;
 import pl.olafcio.avoid_impl.net.id.IdentificationNative;
@@ -81,6 +82,7 @@ public final class COToNative {
 
         if (src.color != null) dest = dest.withColor(src.color.getRGB());
         if (src.shadow != null) dest = dest.withShadowColor(src.shadow.getRGB());
+        if (src.shadowOffset != null) ((IStyle) (Object) dest).avoid$shadowoffset(src.shadowOffset);
 
         if (src.bold != null) dest = dest.withBold(src.bold);
         if (src.italic != null) dest = dest.withItalic(src.italic);

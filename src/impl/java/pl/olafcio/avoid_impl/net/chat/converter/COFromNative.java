@@ -21,6 +21,7 @@ import pl.olafcio.avoid.net.chat.component.event.Click;
 import pl.olafcio.avoid.net.chat.component.event.Hover;
 import pl.olafcio.avoid.net.chat.component.type.*;
 import pl.olafcio.avoid.net.chat.component.type.TextComponent;
+import pl.olafcio.avoid_impl.mixininterface.IStyle;
 import pl.olafcio.avoid_impl.net.entity_type.EntityTypeNative;
 import pl.olafcio.avoid_impl.net.id.IdentificationNative;
 import pl.olafcio.avoid_impl.net.item.stack.ItemStackNative;
@@ -59,6 +60,7 @@ public final class COFromNative {
 
         if (input.getStyle().getColor() != null) comp.color(new Color(input.getStyle().getColor().getValue()));
         if (input.getStyle().getShadowColor() != null) comp.shadow(new Color(input.getStyle().getShadowColor()));
+        if (((IStyle) (Object) input.getStyle()).avoid$shadowoffset() != null) comp.shadowOffset(((IStyle) (Object) input.getStyle()).avoid$shadowoffset());
 
         if (input.getStyle().isBold()) comp.bold(input.getStyle().isBold());
         if (input.getStyle().isItalic()) comp.italic(input.getStyle().isItalic());

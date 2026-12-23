@@ -38,6 +38,7 @@ import java.util.function.Function;
 public final class ChatStyle implements Cloneable {
     public Color color = null;
     public Color shadow = null;
+    public Float shadowOffset = null;
 
     public Boolean bold = null;
     public Boolean italic = null;
@@ -89,6 +90,11 @@ public final class ChatStyle implements Cloneable {
 
         public fun withShadow(Colors shadow) {
             ChatStyle.this.shadow = shadow.getColor();
+            return this;
+        }
+
+        public fun withShadowOffset(Float value) {
+            ChatStyle.this.shadowOffset = value;
             return this;
         }
 
@@ -158,6 +164,7 @@ public final class ChatStyle implements Cloneable {
         public merge clear() {
             ChatStyle.this.color = null;
             ChatStyle.this.shadow = null;
+            ChatStyle.this.shadowOffset = null;
 
             ChatStyle.this.bold = null;
             ChatStyle.this.italic = null;
@@ -176,6 +183,7 @@ public final class ChatStyle implements Cloneable {
         public merge override(ChatStyle from) {
             if (from.color != null) ChatStyle.this.color = from.color;
             if (from.shadow != null) ChatStyle.this.shadow = from.shadow;
+            if (from.shadowOffset != null) ChatStyle.this.shadowOffset = from.shadowOffset;
 
             if (from.bold != null) ChatStyle.this.bold = from.bold;
             if (from.italic != null) ChatStyle.this.italic = from.italic;

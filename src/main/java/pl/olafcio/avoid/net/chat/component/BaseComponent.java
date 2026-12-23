@@ -73,6 +73,13 @@ public abstract class BaseComponent<T extends BaseComponent<T>> {
         return (T) this;
     }
 
+    @ApiStatus.Experimental
+    @SuppressWarnings("unchecked")
+    public T shadowOffset(Float value) {
+        this.style.shadowOffset = value;
+        return (T) this;
+    }
+
     private static final Color INVISIBLE
                    = new Color(0, true);
 
