@@ -29,6 +29,11 @@ public abstract class World {
     public abstract BlockData getBlock(BlockPos pos);
 
     @NeverRemoval
+    public boolean isSolid(BlockPos pos) {
+        return getBlock(pos).isFullSolid(this, pos);
+    }
+
+    @NeverRemoval
     public abstract Entity getEntity(int id);
 
     @ApiStatus.Experimental
