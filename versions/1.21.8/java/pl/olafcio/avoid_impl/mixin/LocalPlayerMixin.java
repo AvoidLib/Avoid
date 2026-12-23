@@ -17,6 +17,9 @@ import pl.olafcio.avoid_impl.mixininterface.IScreen;
 import pl.olafcio.avoid.mods.event.EventManager;
 import pl.olafcio.avoid.net.client.event.ClientScreenInPortalEvent;
 import pl.olafcio.avoid_impl.net.screen.NativeScreenNative;
+import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+import pl.olafcio.avoid.net.client.event.ClientRespawnEvent;
 
 @Mixin(LocalPlayer.class)
 public class LocalPlayerMixin {
@@ -42,5 +45,15 @@ public class LocalPlayerMixin {
     }, method = "handlePortalTransitionEffect")
     public Class<?> handlePortalTransitionEffect__uselessConstant(Object instance, Class<?> type) {
         return Void.class;
+    }
+
+    @Inject(at = @At("HEAD"), method = "respawn", cancellable = true)
+    public void respawn(CallbackInfo ci) {
+        var event = new ClientRespawnEvent();
+
+        EventManager.fire(event);
+
+        if (event.isCancelled())
+            ci.cancel();
     }
 }
