@@ -10,6 +10,7 @@ import pl.olafcio.avoid.net.random.RandomProvider;
 import pl.olafcio.avoid_impl.net.random.RandomProviderNative;
 import pl.olafcio.avoid.net.world.World;
 import pl.olafcio.avoid_impl.net._3d.DirectionNative;
+import pl.olafcio.avoid_impl.net.world.ChunkWorld;
 import pl.olafcio.avoid_impl.net.world.WorldNative;
 import pl.olafcio.avoid_impl.net.block.pos.BlockPosNative;
 
@@ -74,11 +75,11 @@ public final class BlockData extends pl.olafcio.avoid.net.world.block_data.Block
 
     @Override
     public boolean isFullSolid(World world, BlockPos blockPos) {
-        return state.isCollisionShapeFullBlock(WorldNative.convert(world), BlockPosNative.convertFrom(blockPos));
+        return state.isCollisionShapeFullBlock(world instanceof ChunkWorld cw? cw.level:WorldNative.convert(world), BlockPosNative.convertFrom(blockPos));
     }
 
     @Override
     public boolean isFaceSturdy(World world, BlockPos blockPos, Direction direction) {
-        return state.isFaceSturdy(WorldNative.convert(world), BlockPosNative.convertFrom(blockPos), DirectionNative.convertFrom(direction));
+        return state.isFaceSturdy(world instanceof ChunkWorld cw? cw.level: WorldNative.convert(world), BlockPosNative.convertFrom(blockPos), DirectionNative.convertFrom(direction));
     }
 }

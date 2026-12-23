@@ -30,7 +30,7 @@ import java.util.function.Consumer;
 import java.util.function.Predicate;
 
 public final class ChunkWorld extends pl.olafcio.avoid.net.world.World {
-    final BlockGetter level;
+    public final BlockGetter level;
 
     ChunkWorld(BlockGetter level) {
         this.level = level;
