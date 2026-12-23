@@ -7,3 +7,13 @@
     "render"
     "extractRenderState"
 }
+
+{
+    renderHotbar
+    extractHotbar
+}
+
+{
+    renderItemHotbar
+    extractItemHotbar
+}
