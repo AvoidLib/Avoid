@@ -90,6 +90,7 @@
     "SplashManagerMixin",
     "ToastManagerMixin",
     "accessors.IFogRenderer",
+    "accessors.ISpectatorGui",
     "screen.MultiplayerScreenMixin",
     "screen.OptionsScreenMixin",
     "screen.PauseScreenMixin",

@@ -1,1 +1,2 @@
 this['client'].append("GuiMixin")
+this['client'].append("HudMixin")
