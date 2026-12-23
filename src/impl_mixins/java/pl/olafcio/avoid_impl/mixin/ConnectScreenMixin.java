@@ -39,7 +39,7 @@ import java.util.UUID;
 @Mixin(ConnectScreen.class)
 public class ConnectScreenMixin {
     @Inject(
-            at = @At(value = "FIELD", target = "Lnet/minecraft/network/chat/CommonComponents;TRANSFER_CONNECT_FAILED:Lnet/minecraft/network/chat/Component;", opcode = Opcodes.GETSTATIC),
+            at = @At(value = "NEW", target = "(Lnet/minecraft/client/gui/screens/Screen;Lnet/minecraft/network/chat/Component;)Lnet/minecraft/client/gui/screens/ConnectScreen;"),
             method = "startConnecting",
             cancellable = true
     )
