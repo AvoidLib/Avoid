@@ -13,6 +13,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.network.CommonListenerCookie;
 import net.minecraft.server.network.ServerCommonPacketListenerImpl;
 import net.minecraft.server.network.ServerGamePacketListenerImpl;
+import net.minecraft.server.players.PlayerList;
 import net.minecraft.world.entity.player.Abilities;
 import org.objectweb.asm.Opcodes;
 import org.spongepowered.asm.mixin.Mixin;
@@ -21,6 +22,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import pl.olafcio.avoid.mods.event.EventManager;
+import pl.olafcio.avoid.net.player_server.event.ServerPlayerQuitEvent;
 import pl.olafcio.avoid_impl.net.chat.converter.COFromNative;
 import pl.olafcio.avoid_impl.net.chat.converter.COToNative;
 import pl.olafcio.avoid.net.command_server.event.ServerCommandSuggestEvent;
@@ -59,6 +61,23 @@ public abstract class ServerGamePacketListenerImplMixin extends ServerCommonPack
             this.getPlayer().onUpdateAbilities();
         } else {
             original.call(instance, value);
+        }
+    }
+
+    @WrapOperation(at = @At(value = "INVOKE", target = "Lnet/minecraft/server/players/PlayerList;broadcastSystemMessage(Lnet/minecraft/network/chat/Component;Z)V"), method = "removePlayerFromWorld")
+    public void removePlayerFromWorld__broadcastSystemMessage(PlayerList instance, Component component, boolean bl, Operation<Void> original) {
+        var event = new ServerPlayerQuitEvent(
+                PlayerNative.convertFrom(getPlayer()),
+                COFromNative.from(component)
+        );
+
+        EventManager.fire(event);
+
+        if (!event.isMessageSuppressed()) {
+            if (event.isMessageChanged())
+                component = COToNative.from(event.getMessage());
+
+            original.call(instance, component, bl);
         }
     }
 
