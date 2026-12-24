@@ -1069,6 +1069,14 @@ public abstract class Entity {
         );  //at:raycast
     }
 
+    public float getYaw() {
+        return underlyingEntity.getYRot();
+    }
+
+    public float getPitch() {
+        return underlyingEntity.getXRot();
+    }
+
     //========================//
     //==== One-time tasks ====//
     //========================//
