@@ -1,0 +1,22 @@
+{
+    commandsAllowedForOtherPlayers
+    getGuestCommandAccess
+}
+
+import org.spongepowered.asm.mixin.Final;
+
+{
+    public abstract class IntegratedServerMixin2 {
+    public abstract class IntegratedServerMixin2 extends MinecraftServer {
+        IntegratedServerMixin2() {super(null,null,null,null,null,null,null,null,null,false,null);}
+}
+
+{
+    @Shadow public abstract GameType getGameTypeForOtherPlayers();
+    //@
+}
+
+{
+    getGameTypeForOtherPlayers()
+    worldData.getGameType()
+}
