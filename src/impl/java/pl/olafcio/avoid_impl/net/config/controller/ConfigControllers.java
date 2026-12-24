@@ -13,6 +13,10 @@ import pl.olafcio.avoid_impl.net.id.IdentificationNative;
 
 import java.lang.invoke.MethodHandles;
 import java.lang.reflect.Field;
+import java.lang.reflect.ParameterizedType;
+import java.util.ArrayList;
+import java.util.Collection;
+import java.util.List;
 import java.util.UUID;
 import java.util.function.Function;
 
@@ -20,9 +24,23 @@ public final class ConfigControllers {
     @ApiStatus.Internal
     private ConfigControllers() {}
 
+    @SuppressWarnings("unchecked")
+    private static <A, R> R callCasted(Function<A, R> func, Object value) {
+        return func.apply((A) value);
+    }
+
     public static ConfigController<?, ?, ?> convert(Field field) {
+        ConfigController<?, ?, ?> ret;
+
         var klass = field.getType();
-        var ret = convert(klass);
+        if (klass == ArrayList.class) {
+            var elementType = ((ParameterizedType) field.getGenericType()).getActualTypeArguments()[0];
+            var elementController = convert((Class<?>) elementType);  // TODO Is such casting correct? Probably not..
+
+            ret = new ArrayListConfigController(elementController);
+        } else {
+            ret = convert(klass);
+        }
 
         ret.field = field;
         ret.fieldYAML = field.getDeclaredAnnotation(YAML.class);
@@ -57,5 +75,32 @@ public final class ConfigControllers {
         else                                                       throw new RuntimeException("Unserializable type '%s'".formatted(klass.getName()));
 
         return ConfigController.create(x);
+    }
+
+    public static final class ArrayListConfigController extends ConfigController<ArrayList<?>, Collection<?>, List<?>> {
+        public final ConfigController<?, ?, ?> elementController;
+
+        public ArrayListConfigController(ConfigController<?, ?, ?> elementController) {
+            super(
+                    val -> convertFrom(elementController, val),
+                    ArrayListConfigController::convertTo
+            );
+
+            this.elementController = elementController;
+        }
+
+        private static ArrayList<?> convertFrom(ConfigController<?, ?, ?> elementController, Collection<?> value) {
+            var out = new ArrayList<>();
+
+            value.parallelStream()
+                 .map(nativ -> callCasted(elementController.converterFrom, nativ))
+                 .forEachOrdered(out::add);
+
+            return out;
+        }
+
+        private static List<?> convertTo(ArrayList<?> value) {
+            return value;
+        }
     }
 }

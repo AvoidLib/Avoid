@@ -3,6 +3,7 @@ package pl.olafcio.avoid_impl.net.config;
 import org.yaml.snakeyaml.Yaml;
 import pl.olafcio.avoid_common.Either;
 import pl.olafcio.avoid_impl.net.config.controller.ConfigController;
+import pl.olafcio.avoid_impl.net.config.controller.ConfigControllers;
 
 import java.io.FileInputStream;
 import java.io.FileNotFoundException;
@@ -12,6 +13,7 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
+import java.util.List;
 import java.util.Map;
 
 public record ConfigInstance<T>(
@@ -105,16 +107,25 @@ public record ConfigInstance<T>(
             if (typed == null)
                 return;
 
-            output.append(" ");
+            export(controller, typed);
+        }
 
+        @SuppressWarnings("unchecked")
+        private <A, N> void exportUnsafe(ConfigController<A, N, ?> controller, Object typed) {
+            export(controller, (A) typed);
+        }
+
+        private <A, N> void export(ConfigController<A, N, ?> controller, A typed) {
             var value = controller.converterTo.apply(typed);
             if (value instanceof String str && controller.unquoted) {
+                output.append(" ");
                 output.append(str.replace("\"", "\\\"")
                                  .replace("\n", "\\n")
                                  .replace("\r", "\\r")
                                  .replace("\b", "\\b")
                                  .replace("\f", "\\f"));
-            } else if (value instanceof String str && (str.contains("\n") || controller.fieldYAML.multiline())) {
+            } else if (value instanceof String str && (str.contains("\n") || (controller.fieldYAML != null && controller.fieldYAML.multiline()))) {
+                output.append(" ");
                 output.append("|-");
                 output.append("\n");
 
@@ -131,6 +142,7 @@ public record ConfigInstance<T>(
 
                 tab--;
             } else if (value instanceof String str) {
+                output.append(" ");
                 output.append('"');
                 output.append(str.replace("\"", "\\\"")
                                  .replace("\n", "\\n")
@@ -138,6 +150,19 @@ public record ConfigInstance<T>(
                                  .replace("\b", "\\b")
                                  .replace("\f", "\\f"));
                 output.append('"');
+            } else if (value instanceof List<?> list) {
+                tab++;
+
+                for (var member : list) {
+                    output.append("\n");
+
+                    tab();
+
+                    output.append("-");
+                    exportUnsafe(((ConfigControllers.ArrayListConfigController) controller).elementController, member);
+                }
+
+                tab--;
             } else {
                 throw new RuntimeException("Invalid exported value of key '%s' in config '%s': '%s'".formatted(controller.name, path.toAbsolutePath(), value));
             }
