@@ -1,13 +1,13 @@
 import pl.olafcio.backported.BackportedClickEvents;
 
 {
-    input.getStyle().getClickEvent() instanceof ClickEvent.ShowDialog(Holder<Dialog> dialog) ?
-    //input.getStyle().getClickEvent() instanceof ClickEvent.ShowDialog(Holder<Dialog> dialog) ?
+    style.getClickEvent() instanceof ClickEvent.ShowDialog(Holder<Dialog> dialog) ?
+    //style.getClickEvent() instanceof ClickEvent.ShowDialog(Holder<Dialog> dialog) ?
 }
 
 {
-    input.getStyle().getClickEvent() instanceof ClickEvent.Custom(Identifier id, Optional<Tag> payload) ?
-    input.getStyle().getClickEvent() instanceof BackportedClickEvents.Custom(Identifier id, Optional<Tag> payload) ?
+    style.getClickEvent() instanceof ClickEvent.Custom(Identifier id, Optional<Tag> payload) ?
+    style.getClickEvent() instanceof BackportedClickEvents.Custom(Identifier id, Optional<Tag> payload) ?
 }
 
 {
