@@ -78,6 +78,7 @@
     "GuiMixin",
     "IntegratedServerMixin2",
     "KeyboardMixin",
+    "LanguageManagerMixin",
     "LayerDefinitionsMixin",
     "LevelRendererMixin",
     "LiquidBlockRendererMixin",
