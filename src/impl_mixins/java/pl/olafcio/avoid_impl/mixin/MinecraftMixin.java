@@ -38,20 +38,24 @@ public class MinecraftMixin implements IMinecraft {
 
     @WrapMethod(method = "setScreen")
     public void setScreen(Screen screen, Operation<Void> original) {
-        if (screen != null && OVERWRITES.containsKey(screen.getClass()))
-            screen = OVERWRITES.get(screen.getClass()).get();
+        if (screen != null) {
+            if (OVERWRITES.containsKey(screen.getClass()))
+                screen = OVERWRITES.get(screen.getClass()).get();
 
-        final var scr = screen;
-        final var value = new MyScreenValue(scr);
+            final var scr = screen;
+            final var value = new MyScreenValue(scr);
 
-        ScreenOpenEvent event = new ScreenOpenEvent(value);
+            ScreenOpenEvent event = new ScreenOpenEvent(value);
 
-        EventManager.fire(event);
+            EventManager.fire(event);
 
-        if (event.isCancelled())
-            return;
+            if (event.isCancelled())
+                return;
 
-        original.call(value.mc);
+            original.call(value.mc);
+        } else {
+            original.call(screen);
+        }
     }
 
     @Unique

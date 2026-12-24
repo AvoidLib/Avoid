@@ -37,48 +37,49 @@ public class GuiMixin implements IMinecraft {
     @SuppressWarnings("MixinExtrasOperationParameters")
     @WrapMethod(method = "setScreen")
     public void setScreen(Screen screen, Operation<Void> original) {
-        if (screen != null && OVERWRITES.containsKey(screen.getClass()))
-            screen = OVERWRITES.get(screen.getClass()).get();
+        if (screen != null) {
+            if (OVERWRITES.containsKey(screen.getClass()))
+                screen = OVERWRITES.get(screen.getClass()).get();
 
-        if (screen != null && OVERWRITES.containsKey(screen.getClass()))
-            screen = OVERWRITES.get(screen.getClass()).get();
+            final var scr = screen;
+            final var value = new ScreenValue() {
+                private Screen mc = scr;
+                private pl.olafcio.avoid.net.screen.Screen avoid;
 
-        final var scr = screen;
-        final var value = new ScreenValue() {
-            private Screen mc = scr;
-            private pl.olafcio.avoid.net.screen.Screen avoid;
+                @Override
+                public pl.olafcio.avoid.net.screen.Screen getScreen() {
+                    if (avoid == null)
+                        avoid = NativeScreenNative.create((IScreen) mc);
 
-            @Override
-            public pl.olafcio.avoid.net.screen.Screen getScreen() {
-                if (avoid == null)
-                    avoid = NativeScreenNative.create((IScreen) mc);
+                    return avoid;
+                }
 
-                return avoid;
-            }
+                @Override
+                public void setScreen(pl.olafcio.avoid.net.screen.Screen screen) {
+                    avoid = screen;
+                    mc = new AvoidScreen(screen);
+                }
 
-            @Override
-            public void setScreen(pl.olafcio.avoid.net.screen.Screen screen) {
-                avoid = screen;
-                mc = new AvoidScreen(screen);
-            }
+                @Override
+                public void setScreen(ScreenMarker screen) {
+                    var in = (NativeScreen) screen.create();
 
-            @Override
-            public void setScreen(ScreenMarker screen) {
-                var in = (NativeScreen) screen.create();
+                    avoid = in;
+                    mc = in.realScreen;
+                }
+            };
 
-                avoid = in;
-                mc = in.realScreen;
-            }
-        };
+            ScreenOpenEvent event = new ScreenOpenEvent(value);
 
-        ScreenOpenEvent event = new ScreenOpenEvent(value);
+            EventManager.fire(event);
 
-        EventManager.fire(event);
+            if (event.isCancelled())
+                return;
 
-        if (event.isCancelled())
-            return;
-
-        original.call(value.mc);
+            original.call(value.mc);
+        } else {
+            original.call(screen);
+        }
     }
 
     @Shadow
