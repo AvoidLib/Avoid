@@ -140,7 +140,11 @@ public final class ModLoad
             simpleJSON.addProperty("name", metadata.name());
             simpleJSON.addProperty("version", metadata.version());
 
-            EventManager.fire(new ModBeforeLoadEvent(id, metadata, simpleJSON, jar));
+            try {
+                EventManager.fire(new ModBeforeLoadEvent(id, metadata, simpleJSON, jar));
+            } catch (Exception e) {
+                throw new RuntimeException("Failed to fire ModBeforeLoadEvent for mod: %s".formatted(mod.getModFile().getPath().toAbsolutePath()), e);
+            }
 
             if (!mod.getModFile().isLowcode()) {
                 String klassName = metadata.mainClass();
@@ -187,7 +191,12 @@ public final class ModLoad
                     metaField.set(instance, meta);
 
                     AvoidModLoader.instances.put(meta, instance);
-                    instance.onLoad();
+
+                    try {
+                        instance.onLoad();
+                    } catch (Exception e) {
+                        throw new RuntimeException("Failed to load Avoid mod: %s".formatted(mod.getModFile().getPath().toAbsolutePath()), e);
+                    }
                 } else {
                     instance = null;
                 }
@@ -200,7 +209,11 @@ public final class ModLoad
                     }
                 });
 
-                EventManager.fire(new ModLoadedEvent(meta));
+                try {
+                    EventManager.fire(new ModLoadedEvent(meta));
+                } catch (Exception e) {
+                    throw new RuntimeException("Failed to fire ModLoadedEvent for mod: %s".formatted(mod.getModFile().getPath().toAbsolutePath()), e);
+                }
             }
 //        } catch (FileNotFoundException e) {
 //            Avoid.LOGGER.warn("Failed to resolve mod .jar file symbolic link target: {}", mod.getModFile().getPath().toAbsolutePath());
