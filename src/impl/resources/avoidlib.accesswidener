@@ -30,6 +30,7 @@ accessible method net/minecraft/client/gui/components/debug/DebugScreenEntries r
 accessible field net/minecraft/client/gui/components/debug/DebugScreenEntries ENTRIES_BY_ID Ljava/util/Map;
 accessible field net/minecraft/client/gui/components/SplashRenderer splash Lnet/minecraft/network/chat/Component;
 accessible class net/minecraft/client/gui/Font$PreparedTextBuilder
+accessible method net/minecraft/client/GameNarrator narrateMessage (Ljava/lang/String;Z)V
 
 # Options
 transitive-accessible field net/minecraft/client/OptionInstance initialValue Ljava/lang/Object;
