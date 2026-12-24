@@ -188,6 +188,9 @@ sourceSets {
         } else if (sponge) {
             java      { srcDir 'src/main_loader/sponge/java'      }
             resources { srcDir 'src/main_loader/sponge/resources' }
+        } else if (paper) {
+            java      { srcDir 'src/main_loader/paper/java'      }
+            resources { srcDir 'src/main_loader/paper/resources' }
         }
 
         if ('mixinless' !in project.properties) {
