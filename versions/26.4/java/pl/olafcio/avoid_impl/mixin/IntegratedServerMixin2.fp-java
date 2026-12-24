@@ -1,0 +1,4 @@
+{
+    IntegratedServerMixin2() {super(null,null,null,null,null,null,null,null,null,false,null);}
+    IntegratedServerMixin2() {super(null,null,null,null,null,null,null,null,null,false,null,0);}
+}
