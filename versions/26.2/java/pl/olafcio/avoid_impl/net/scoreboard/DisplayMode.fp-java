@@ -1,0 +1,6 @@
+import net.minecraft.world.scores.TeamColor;
+
+{
+    return new TeamDisplayMode(DisplaySlot.teamColorToSlot(ChatFormatting.getByCode(color.getCode())));
+    return new TeamDisplayMode(TeamColor.VALUES.get(color.getIndex()).displaySlot());
+}
