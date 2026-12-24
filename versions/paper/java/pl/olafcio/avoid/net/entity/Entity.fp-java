@@ -5,43 +5,14 @@ import pl.olafcio.avoid_impl.Reflect;
     return Reflect.callR(net.minecraft.world.entity.Entity.class, "getDefaultGravity", underlyingEntity, new Class[0], new Object[0]);
 }
 
+import net.minecraft.world.damagesource.DamageSource;
+
 {
-    //at:dmgend
-    */
+    var val = __cast(ILivingEntity.class).avoid$getHurtSound(DamageNative.convertFrom(damage, isClient()
+    var val = Reflect.<net.minecraft.sounds.SoundEvent>callx(LivingEntity.class,"getHurtSound",__cast(LivingEntity.class),new Class<?>[]{DamageSource.class},DamageNative.convertFrom(damage, isClient()
 }
 
 {
-    //at:damage
-    //at:damage
-
-    if (isClient())
-        underlyingEntity.hurtClient(damage.damageSourcePosition() == null ? new DamageSource(
-                AvoidLibClient.mc.player.registryAccess().lookupOrThrow(Registries.DAMAGE_TYPE)
-                        .getOrThrow(ResourceKey.create(Registries.DAMAGE_TYPE, IdentificationNative.convert(damage.source()))),
-                damage.directEntity() == null ? null : EntityNative.convert(damage.directEntity()),
-                damage.causingEntity() == null ? null : EntityNative.convert(damage.causingEntity())
-        ) : new DamageSource(
-                AvoidLibClient.mc.player.registryAccess().lookupOrThrow(Registries.DAMAGE_TYPE)
-                                                         .getOrThrow(ResourceKey.create(Registries.DAMAGE_TYPE, IdentificationNative.convert(damage.source()))),
-                Vect3Native.convertFrom(damage.damageSourcePosition())
-        ));
-    else if (isServer())
-        underlyingEntity.hurtServer(
-                (ServerLevel) underlyingEntity.level(),
-                damage.damageSourcePosition() == null ? new DamageSource(
-                        AvoidInternal.getServer().registryAccess().lookupOrThrow(Registries.DAMAGE_TYPE)
-                                                 .getOrThrow(ResourceKey.create(Registries.DAMAGE_TYPE, IdentificationNative.convert(damage.source()))),
-                        damage.directEntity() == null ? null : EntityNative.convert(damage.directEntity()),
-                        damage.causingEntity() == null ? null : EntityNative.convert(damage.causingEntity())
-                ) : new DamageSource(
-                        AvoidInternal.getServer().registryAccess().lookupOrThrow(Registries.DAMAGE_TYPE)
-                                                 .getOrThrow(ResourceKey.create(Registries.DAMAGE_TYPE, IdentificationNative.convert(damage.source()))),
-                        Vect3Native.convertFrom(damage.damageSourcePosition())
-                ),
-                amount
-        );
-
-    //at:dmgend
-
-    /*
+    var val = __cast(ILivingEntity.class).avoid$getDeathSound();
+    var val = Reflect.<net.minecraft.sounds.SoundEvent>callx(LivingEntity.class, "getDeathSound", __cast(LivingEntity.class), new Class<?>[0]);
 }

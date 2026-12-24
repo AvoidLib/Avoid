@@ -272,6 +272,11 @@ public final class World extends pl.olafcio.avoid.net.world.World {
         this.playSound(entity, entity.x(), entity.y(), entity.z(), soundID, category, 1f, 1f);
     }
 
+    @Override
+    public void spawn(Entity entity) {
+        this.level.addFreshEntity(EntityNative.convert(entity));
+    }
+
     @ApiStatus.Experimental
     public void spawnParticle(Identification particleID, double x, double y, double z, double r, double g, double b) {
         this.level.addParticle((ParticleOptions) BuiltInRegistries.PARTICLE_TYPE.getValue(IdentificationNative.convert(particleID)), x, y, z, r, g, b);
