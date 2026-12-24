@@ -77,8 +77,15 @@ public final class COToNative {
             default -> throw new RuntimeException("Unknown Avoid component type '" + input + "'");
         }
 
+        Style dest = fromStyle(input.style());
+
+        comp.setStyle(dest);
+
+        return comp;
+    }
+
+    public static Style fromStyle(ChatStyle src) {
         Style dest = Style.EMPTY;
-        ChatStyle src = input.style();
 
         if (src.color != null) dest = dest.withColor(src.color.getRGB());
         if (src.shadow != null) dest = dest.withShadowColor(src.shadow.getRGB());
@@ -108,9 +115,6 @@ public final class COToNative {
                                                           src.hover instanceof Hover.ViewItem(ItemStack item) ? new HoverEvent.ShowItem(ItemStackNative.convert(item)) :
                                                           src.hover instanceof Hover.ViewText(BaseComponent<?> hover) ? new HoverEvent.ShowText(COToNative.from(hover)) :
                                                           null);
-
-        comp.setStyle(dest);
-
-        return comp;
+        return dest;
     }
 }
