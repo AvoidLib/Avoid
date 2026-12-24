@@ -271,6 +271,11 @@ public final class ChunkWorld extends pl.olafcio.avoid.net.world.World {
         this.playSound(entity, entity.x(), entity.y(), entity.z(), soundID, category, 1f, 1f);
     }
 
+    @Override
+    public void spawn(Entity entity) {
+        throw new RuntimeException("[World#spawn] This operation is not available on chunked worlds (some World objects you get don't have some capabilities)");
+    }
+
     @ApiStatus.Experimental
     @Override
     public void spawnParticle(Identification particleID, double x, double y, double z, double r, double g, double b) {

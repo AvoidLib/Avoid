@@ -131,6 +131,9 @@ public abstract class World {
     public abstract void playSound(Entity entity, Identification soundID, SoundCategory category);
 
     @ApiStatus.Experimental
+    public abstract void spawn(Entity entity);
+
+    @ApiStatus.Experimental
     public abstract void spawnParticle(Identification particleID, double x, double y, double z, double r, double g, double b);
 
     @ApiStatus.Experimental
