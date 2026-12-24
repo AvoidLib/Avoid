@@ -1,0 +1,6 @@
+import net.minecraft.world.scores.TeamColor;
+
+{
+    [color.getIndex()]
+    .get(TeamColor.VALUES.get(color.getIndex()))
+}

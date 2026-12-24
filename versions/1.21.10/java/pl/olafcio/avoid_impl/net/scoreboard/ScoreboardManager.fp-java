@@ -1,0 +1,9 @@
+{
+    numberFormat instanceof FixedFormat(var text)   ? new NumberFormat.Fixed(COFromNative.from(text)) :
+    numberFormat instanceof FixedFormat fixed ?   new NumberFormat.Fixed(COFromNative.from(fixed.format(0))) :
+}
+
+{
+    numberFormat instanceof StyledFormat(var style) ? new NumberFormat.Styled(convertStyle(style)) :
+    numberFormat instanceof StyledFormat styled ? new NumberFormat.Styled(convertStyle(styled.format(0).getStyle())) :
+}

@@ -1,8 +1,8 @@
 import net.minecraft.resources.ResourceLocation;
 
 {
-    if (input.getStyle().getFont() instanceof FontDescription.Resource(Identifier id)) comp.font(IdentificationNative.convertFrom(id));
-    if (input.getStyle().getFont() instanceof ResourceLocation id) comp.font(IdentificationNative.convertFrom(id));
+    if (style.getFont() instanceof FontDescription.Resource(Identifier id)) comp.withFont(IdentificationNative.convertFrom(id));
+    if (style.getFont() instanceof ResourceLocation id) comp.withFont(IdentificationNative.convertFrom(id));
 }
 
 {

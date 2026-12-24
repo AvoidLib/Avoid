@@ -15,6 +15,7 @@ import net.minecraft.server.dialog.Dialog;
 import net.minecraft.world.item.ItemStack;
 import org.jetbrains.annotations.ApiStatus;
 import org.jspecify.annotations.NullMarked;
+import pl.olafcio.avoid.net.chat.component.ChatStyle;
 import pl.olafcio.avoid_impl.internal.VResourceKey;
 import pl.olafcio.avoid.net.chat.component.BaseComponent;
 import pl.olafcio.avoid.net.chat.component.event.Click;
@@ -58,36 +59,40 @@ public final class COFromNative {
                 throw new RuntimeException("Unknown minecraft object component type '" + content.contents() + "'");
         else throw new RuntimeException("Unknown minecraft component type '" + input + "'");
 
-        if (input.getStyle().getColor() != null) comp.color(new Color(input.getStyle().getColor().getValue()));
-        if (input.getStyle().getShadowColor() != null) comp.shadow(new Color(input.getStyle().getShadowColor()));
-        if (((IStyle) (Object) input.getStyle()).avoid$shadowoffset() != null) comp.shadowOffset(((IStyle) (Object) input.getStyle()).avoid$shadowoffset());
-
-        if (input.getStyle().isBold()) comp.bold(input.getStyle().isBold());
-        if (input.getStyle().isItalic()) comp.italic(input.getStyle().isItalic());
-        if (input.getStyle().isUnderlined()) comp.underlined(input.getStyle().isUnderlined());
-        if (input.getStyle().isStrikethrough()) comp.strikethrough(input.getStyle().isStrikethrough());
-        if (input.getStyle().isObfuscated()) comp.obfuscated(input.getStyle().isObfuscated());
-
-        if (input.getStyle().getFont() instanceof FontDescription.Resource(Identifier id)) comp.font(IdentificationNative.convertFrom(id));
-
-        if (input.getStyle().getClickEvent() != null) comp.click(input.getStyle().getClickEvent() instanceof ClickEvent.OpenFile(String path) ? new Click.StartFile(path) :
-                                                                 input.getStyle().getClickEvent() instanceof ClickEvent.OpenUrl(URI url) ? new Click.StartURL(url) :
-                                                                 input.getStyle().getClickEvent() instanceof ClickEvent.CopyToClipboard(String text) ? new Click.Copy(text) :
-                                                                 input.getStyle().getClickEvent() instanceof ClickEvent.ChangePage(int page) ? new Click.SwitchPage(page) :
-                                                                 input.getStyle().getClickEvent() instanceof ClickEvent.RunCommand(String cmd) ? new Click.ChatCommand(cmd) :
-                                                                 input.getStyle().getClickEvent() instanceof ClickEvent.SuggestCommand(String msg) ? new Click.ChatSuggest(msg) :
-                                                                 input.getStyle().getClickEvent() instanceof ClickEvent.ShowDialog(Holder<Dialog> dialog) ? new Click.OpenDialog(IdentificationNative.convertFrom(VResourceKey.identifier(dialog.unwrapKey().orElseThrow()))) :
-                                                                 input.getStyle().getClickEvent() instanceof ClickEvent.Custom(Identifier id, Optional<Tag> payload) ? new Click.Misc(IdentificationNative.convertFrom(id), payload.map(NbtNative::convertFrom).orElse(null)) :
-                                                                 null);
-
-        if (input.getStyle().getHoverEvent() != null) comp.hover(input.getStyle().getHoverEvent() instanceof HoverEvent.ShowText(Component text) ? new Hover.ViewText(from(text)) :
-                                                                 input.getStyle().getHoverEvent() instanceof HoverEvent.ShowEntity(HoverEvent.EntityTooltipInfo info) ? new Hover.ViewEntity(new Hover.EntityTooltip(EntityTypeNative.convertFrom(info.type), info.uuid, info.name.map(COFromNative::from).orElse(null))) :
-                                                                 input.getStyle().getHoverEvent() instanceof HoverEvent.ShowItem(ItemStack stack) ? new Hover.ViewItem(ItemStackNative.convertFrom(stack)) :
-                                                                 null);
+        fromStyle(comp.style().fun(), input.getStyle());
 
         for (var ch : input.getSiblings())
             comp.append(from(ch));
 
         return comp;
+    }
+
+    public static void fromStyle(ChatStyle.fun comp, Style style) {
+        if (style.getColor() != null) comp.withColor(new Color(style.getColor().getValue()));
+        if (style.getShadowColor() != null) comp.withShadow(new Color(style.getShadowColor()));
+        if (((IStyle) (Object) style).avoid$shadowoffset() != null) comp.withShadowOffset(((IStyle) (Object) style).avoid$shadowoffset());
+
+        if (style.isBold()) comp.withBold(style.isBold());
+        if (style.isItalic()) comp.withItalic(style.isItalic());
+        if (style.isUnderlined()) comp.withUnderlined(style.isUnderlined());
+        if (style.isStrikethrough()) comp.withStrikethrough(style.isStrikethrough());
+        if (style.isObfuscated()) comp.withObfuscated(style.isObfuscated());
+
+        if (style.getFont() instanceof FontDescription.Resource(Identifier id)) comp.withFont(IdentificationNative.convertFrom(id));
+
+        if (style.getClickEvent() != null) comp.withClick(style.getClickEvent() instanceof ClickEvent.OpenFile(String path) ? new Click.StartFile(path) :
+                                                          style.getClickEvent() instanceof ClickEvent.OpenUrl(URI url) ? new Click.StartURL(url) :
+                                                          style.getClickEvent() instanceof ClickEvent.CopyToClipboard(String text) ? new Click.Copy(text) :
+                                                          style.getClickEvent() instanceof ClickEvent.ChangePage(int page) ? new Click.SwitchPage(page) :
+                                                          style.getClickEvent() instanceof ClickEvent.RunCommand(String cmd) ? new Click.ChatCommand(cmd) :
+                                                          style.getClickEvent() instanceof ClickEvent.SuggestCommand(String msg) ? new Click.ChatSuggest(msg) :
+                                                          style.getClickEvent() instanceof ClickEvent.ShowDialog(Holder<Dialog> dialog) ? new Click.OpenDialog(IdentificationNative.convertFrom(VResourceKey.identifier(dialog.unwrapKey().orElseThrow()))) :
+                                                          style.getClickEvent() instanceof ClickEvent.Custom(Identifier id, Optional<Tag> payload) ? new Click.Misc(IdentificationNative.convertFrom(id), payload.map(NbtNative::convertFrom).orElse(null)) :
+                                                          null);
+
+        if (style.getHoverEvent() != null) comp.withHover(style.getHoverEvent() instanceof HoverEvent.ShowText(Component text) ? new Hover.ViewText(from(text)) :
+                                                          style.getHoverEvent() instanceof HoverEvent.ShowEntity(HoverEvent.EntityTooltipInfo info) ? new Hover.ViewEntity(new Hover.EntityTooltip(EntityTypeNative.convertFrom(info.type), info.uuid, info.name.map(COFromNative::from).orElse(null))) :
+                                                          style.getHoverEvent() instanceof HoverEvent.ShowItem(ItemStack stack) ? new Hover.ViewItem(ItemStackNative.convertFrom(stack)) :
+                                                          null);
     }
 }
