@@ -586,9 +586,13 @@ if (forge) {
 if ((forge || neoforge)) {
     tasks.build.doFirst {
         // Fixed AT check (boo broken builds!)
-        var widener = (minecraft_version == "1.21.11")
-                                        ? ["src/impl/resources/avoidlib.accesswidener"]
-                                        : ["versions/${minecraft_version}/resources/avoidlib.accesswidener", "versions/${minecraft_version}/resources/avoidlib.fp-accesswidener"];
+        if (minecraft_version == "1.21.11")
+            return;
+
+        var widener = [
+                "versions/${minecraft_version}/resources/avoidlib.accesswidener",
+                "versions/${minecraft_version}/resources/avoidlib.fp-accesswidener"
+        ];
 
         for (var acw : widener) {
           var acwp = rootProject.file(acw).toPath()
