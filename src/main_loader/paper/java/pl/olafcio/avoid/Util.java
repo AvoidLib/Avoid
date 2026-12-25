@@ -24,13 +24,30 @@ import pl.olafcio.avoid.net.world.vect3.Vect3;
 import pl.olafcio.avoid_impl.AvoidInternal;
 import pl.olafcio.avoid.api.Avoid;
 
+import java.lang.reflect.Field;
 import java.util.Objects;
 
 @ApiStatus.Internal
 public final class Util {
     private Util() {}
 
+    private static Field mcfield;
+
     public static Player convert(org.bukkit.entity.Player player) {
+        try {
+            if (mcfield == null) {
+                mcfield = Class.forName("org.bukkit.craftbukkit.entity.CraftEntity")
+                               .getDeclaredField("entity");
+                mcfield.setAccessible(true);
+            }
+
+            var val = mcfield.get(player);
+            if (val != null)
+                return (Player) val;
+        } catch (Exception e) {
+            // DONT fucking throw here
+        }
+
         return AvoidInternal.getServer().getPlayerList().getPlayer(player.getUniqueId());
     }
 
