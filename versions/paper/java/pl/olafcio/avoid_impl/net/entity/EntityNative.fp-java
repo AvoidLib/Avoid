@@ -1,0 +1,29 @@
+{
+    var ientity = (IEntity) entity;
+    //var ientity = (IEntity) entity;
+}
+
+{
+    if (ientity.avoidlib$wrappedEntity() != null)
+    //if (ientity.avoidlib$wrappedEntity() != null)
+}
+
+{
+    return ientity.avoidlib$wrappedEntity();
+    //return ientity.avoidlib$wrappedEntity();
+}
+
+{
+    public static <T extends Entity> T keepTrack(T entity, IEntity mc) {
+    public static <T extends Entity> T keepTrack(T entity, Void useless) {
+}
+
+{
+    mc.avoidlib$wrappedEntity(entity);
+    //mc.avoidlib$wrappedEntity(entity);
+}
+
+{
+    ientity
+    null
+}

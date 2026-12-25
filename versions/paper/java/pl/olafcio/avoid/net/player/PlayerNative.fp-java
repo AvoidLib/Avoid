@@ -1,0 +1,19 @@
+{
+    var ientity = (IEntity) player;
+    //var ientity = (IEntity) player;
+}
+
+{
+    if (ientity.avoidlib$wrappedEntity() != null)
+    //if (ientity.avoidlib$wrappedEntity() != null)
+}
+
+{
+    return (Player) ientity.avoidlib$wrappedEntity();
+    //return (Player) ientity.avoidlib$wrappedEntity();
+}
+
+{
+    (IEntity) player
+    null
+}
