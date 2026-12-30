@@ -1,6 +1,7 @@
 package pl.olafcio.avoid.net.debug_f3.event;
 
 import org.jetbrains.annotations.ApiStatus;
+import org.jetbrains.annotations.Nullable;
 import pl.olafcio.avoid.net.chat.component.BaseComponent;
 import pl.olafcio.avoid.net.debug_f3.panel.Panel;
 import pl.olafcio.avoid.net.id.Identification;
@@ -22,6 +23,36 @@ public final class DebugHUDPanelFilterEvent {
 
     public Map<Panel, RenderPanel> panels() {
         return panels;
+    }
+
+    /**
+     * @param id The ID of the panel to get.
+     * @return Returns the {@link Panel} object for the given ID.<br/>
+     *         May be {@code null}.
+     * @since v2.5
+     */
+    @Nullable
+    public Panel getPanel(Identification id) {
+        for (var entry : panels.entrySet())
+            if (entry.getValue().id().equals(id))
+                return entry.getKey();
+
+        return null;
+    }
+
+    /**
+     * @param id The ID of the panel to get.
+     * @return Returns the {@link RenderPanel} object for the given ID.<br/>
+     *         May be {@code null}.
+     * @since v2.5
+     */
+    @Nullable
+    public RenderPanel getRenderPanel(Identification id) {
+        for (var val : panels.values())
+            if (val.id().equals(id))
+                return val;
+
+        return null;
     }
 
     @Override
