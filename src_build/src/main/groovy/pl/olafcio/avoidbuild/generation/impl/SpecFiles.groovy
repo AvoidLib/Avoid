@@ -84,34 +84,34 @@ class SpecFiles implements ITransformer {
 
                 out += """@ApiStatus.Experimental
                           public class ${name} {
-                            protected final ArrayList<Annotation> annotations
-                                      = new ArrayList<>();
+                              protected final ArrayList<Annotation> annotations
+                                        = new ArrayList<>();
                             
-                            public AnnotatedElement build() {
-                                return new AnnotatedElement() {
-                                    @Override
-                                    @SuppressWarnings("unchecked")
-                                    public <T extends Annotation> T getAnnotation(@NotNull Class<T> annotationClass) {
-                                        return (T) annotations.stream().filter(a -> a.annotationType().equals(annotationClass)).findAny().orElse(null);
-                                    }
+                              public AnnotatedElement build() {
+                                  return new AnnotatedElement() {
+                                      @Override
+                                      @SuppressWarnings("unchecked")
+                                      public <T extends Annotation> T getAnnotation(@NotNull Class<T> annotationClass) {
+                                          return (T) annotations.stream().filter(a -> a.annotationType().equals(annotationClass)).findAny().orElse(null);
+                                      }
                         
-                                    @Override
-                                    @NullMarked
-                                    public Annotation[] getAnnotations() {
-                                        return annotations.toArray(Annotation[]::new);
-                                    }
+                                      @Override
+                                      @NullMarked
+                                      public Annotation[] getAnnotations() {
+                                          return annotations.toArray(Annotation[]::new);
+                                      }
                         
-                                    @Override
-                                    @NullMarked
-                                    public Annotation[] getDeclaredAnnotations() {
-                                        return annotations.toArray(Annotation[]::new);
-                                    }
-                                };
-                            }
+                                      @Override
+                                      @NullMarked
+                                      public Annotation[] getDeclaredAnnotations() {
+                                          return annotations.toArray(Annotation[]::new);
+                                      }
+                                  };
+                              }
                             
                             ${stmt.appendix()}
 
-                          """
+                          """.replace("                          ", "")
 
                 var directory = path.getParent().resolve(stmt.outOf())
                 var files = Files.list(directory)
