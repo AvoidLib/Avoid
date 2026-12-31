@@ -1,4 +1,4 @@
-package pl.olafcio.avoid_impl.net.server.event;
+package pl.olafcio.avoid.net.server.event;
 
 import pl.olafcio.avoid.net.id.Identification;
 
