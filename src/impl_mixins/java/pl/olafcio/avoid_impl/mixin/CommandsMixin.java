@@ -34,6 +34,11 @@ import java.util.Map;
 
 import static pl.olafcio.avoid_impl.net.permission.PermissionHandlers.createAtom;
 
+///
+/// This mixin:
+/// 1. fires the {@link ServerCommandExecuteEvent},
+/// 2. registers Avoid server commands.
+///
 @Mixin(Commands.class)
 public class CommandsMixin {
     @Shadow @Final private CommandDispatcher<CommandSourceStack> dispatcher;

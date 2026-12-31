@@ -28,6 +28,11 @@ import java.util.Map;
 
 import static pl.olafcio.avoid_impl.net.permission.PermissionHandlers.createAtom;
 
+///
+/// This mixin:
+/// 1. handles Avoid {@linkplain pl.olafcio.avoid.net.payload.CustomPayload custom payloads},
+/// 2. registers Avoid client commands.
+///
 @Mixin(ClientPacketListener.class)
 public class ClientPacketListenerMixin {
     @Shadow

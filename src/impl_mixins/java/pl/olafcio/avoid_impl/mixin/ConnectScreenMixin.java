@@ -36,6 +36,9 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
 
+///
+/// This mixin fires the {@link ClientJoinServerEvent}.
+///
 @Mixin(ConnectScreen.class)
 public class ConnectScreenMixin {
     @Inject(

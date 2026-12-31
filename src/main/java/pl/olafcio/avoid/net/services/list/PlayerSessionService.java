@@ -7,6 +7,9 @@ import pl.olafcio.avoid.net.services.list.session.*;
 import java.net.InetAddress;
 import java.util.UUID;
 
+/**
+ * A service for controlling player sessions.
+ */
 public abstract class PlayerSessionService {
     public abstract void joinServer(UUID uuid, String authenticationToken, String serverID) throws AuthException;
 

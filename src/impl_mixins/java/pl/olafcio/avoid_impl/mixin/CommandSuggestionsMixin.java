@@ -30,6 +30,9 @@ import pl.olafcio.avoid_common.Either;
 import java.util.Arrays;
 import java.util.List;
 
+///
+/// This mixin fires the {@link ClientCommandSuggestEvent}.
+///
 @Mixin(CommandSuggestions.class)
 public class CommandSuggestionsMixin {
     @Shadow
