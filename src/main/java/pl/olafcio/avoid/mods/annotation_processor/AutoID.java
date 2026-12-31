@@ -9,7 +9,7 @@ import java.lang.annotation.Target;
 
 /**
  * Tells the modloader to implicitly set the target identification based on the parent mod ID and the class name.<br/>
- * This may be used with {@link AutoBlock}, {@link AutoItem}, {@link AutoEntity}, {@link AutoFluid}, {@link AutoEffect}, {@link AutoCustomPayload} or {@link AutoAdvancement}.
+ * This may be used with {@link AutoBlock}, {@link AutoItem}, {@link AutoEntity}, {@link AutoFluid}, {@link AutoEffect}, {@link AutoCustomPayload}, {@link AutoAdvancement} or {@link AutoAttribute}.
  */
 @Target(ElementType.TYPE)
 @Retention(RetentionPolicy.RUNTIME)
