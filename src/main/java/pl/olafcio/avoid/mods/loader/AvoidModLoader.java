@@ -14,7 +14,7 @@ import java.nio.file.Path;
 
 /**
  * Represents the Avoid addon loader.<br/><br/>
- * <b>NOTE:</b> If you want a Fabric/NeoForge loader API wrapper, take a look at {@link AvoidWrappedLoader}.
+ * <b>NOTE:</b> If you want a Fabric/NeoForge/platform loader API wrapper, take a look at {@link AvoidWrappedLoader}.
  */
 @ApiStatus.Experimental
 @NullMarked
