@@ -31,6 +31,7 @@ accessible field net/minecraft/client/gui/components/debug/DebugScreenEntries EN
 accessible field net/minecraft/client/gui/components/SplashRenderer splash Lnet/minecraft/network/chat/Component;
 accessible class net/minecraft/client/gui/Font$PreparedTextBuilder
 accessible method net/minecraft/client/GameNarrator narrateMessage (Ljava/lang/String;Z)V
+accessible method net/minecraft/client/gui/screens/Screen defaultHandleGameClickEvent (Lnet/minecraft/network/chat/ClickEvent;Lnet/minecraft/client/Minecraft;Lnet/minecraft/client/gui/screens/Screen;)V
 
 # Options
 transitive-accessible field net/minecraft/client/OptionInstance initialValue Ljava/lang/Object;
